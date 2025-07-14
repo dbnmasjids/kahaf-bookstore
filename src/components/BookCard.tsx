@@ -1,4 +1,3 @@
-
 import { ShoppingCart, Eye, Heart } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -18,7 +17,7 @@ interface BookCardProps {
   viewType: 'glass' | 'list';
   onAddToCart: (book: Book) => void;
   onViewDetails: (book: Book) => void;
-  glassTheme?: 'slate' | 'emerald' | 'blue' | 'purple' | 'rose' | 'amber' | 'cyan' | 'indigo' | 'pink' | 'teal';
+  glassTheme?: 'blue' | 'purple' | 'emerald' | 'rose' | 'amber' | 'cyan' | 'indigo' | 'pink' | 'teal' | 'orange';
 }
 
 export const BookCard = ({ book, viewType, onAddToCart, onViewDetails, glassTheme = 'blue' }: BookCardProps) => {
@@ -26,20 +25,6 @@ export const BookCard = ({ book, viewType, onAddToCart, onViewDetails, glassThem
 
   const getGlassThemeClasses = () => {
     const themes = {
-      slate: {
-        cardBg: "bg-slate-500/20",
-        cardHover: "hover:bg-slate-500/30",
-        buttonBg: "bg-slate-600/90 hover:bg-slate-700",
-        borderColor: "border-slate-300/30 hover:border-slate-300/50",
-        badgeBg: "bg-slate-100/90"
-      },
-      emerald: {
-        cardBg: "bg-emerald-500/20",
-        cardHover: "hover:bg-emerald-500/30",
-        buttonBg: "bg-emerald-600/90 hover:bg-emerald-700",
-        borderColor: "border-emerald-300/30 hover:border-emerald-300/50",
-        badgeBg: "bg-emerald-100/90"
-      },
       blue: {
         cardBg: "bg-blue-500/20",
         cardHover: "hover:bg-blue-500/30",
@@ -53,6 +38,13 @@ export const BookCard = ({ book, viewType, onAddToCart, onViewDetails, glassThem
         buttonBg: "bg-purple-600/90 hover:bg-purple-700",
         borderColor: "border-purple-300/30 hover:border-purple-300/50",
         badgeBg: "bg-purple-100/90"
+      },
+      emerald: {
+        cardBg: "bg-emerald-500/20",
+        cardHover: "hover:bg-emerald-500/30",
+        buttonBg: "bg-emerald-600/90 hover:bg-emerald-700",
+        borderColor: "border-emerald-300/30 hover:border-emerald-300/50",
+        badgeBg: "bg-emerald-100/90"
       },
       rose: {
         cardBg: "bg-rose-500/20",
@@ -95,10 +87,61 @@ export const BookCard = ({ book, viewType, onAddToCart, onViewDetails, glassThem
         buttonBg: "bg-teal-600/90 hover:bg-teal-700",
         borderColor: "border-teal-300/30 hover:border-teal-300/50",
         badgeBg: "bg-teal-100/90"
+      },
+      orange: {
+        cardBg: "bg-orange-500/20",
+        cardHover: "hover:bg-orange-500/30",
+        buttonBg: "bg-orange-600/90 hover:bg-orange-700",
+        borderColor: "border-orange-300/30 hover:border-orange-300/50",
+        badgeBg: "bg-orange-100/90"
       }
     };
     return themes[glassTheme];
   };
+
+  if (viewType === 'list') {
+    return (
+      <div className="bg-white/95 backdrop-blur-sm rounded-2xl p-4 sm:p-6 shadow-lg hover:shadow-xl transition-all duration-300 border border-gray-100">
+        <div className="flex gap-4 sm:gap-6">
+          <div className="w-20 sm:w-24 h-28 sm:h-32 rounded-xl overflow-hidden shadow-md flex-shrink-0">
+            <img src={book.image} alt={book.title} className="w-full h-full object-cover" />
+          </div>
+          <div className="flex-1 min-w-0">
+            <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start mb-2">
+              <h3 className="text-lg sm:text-xl font-semibold text-gray-800 mb-2 truncate">{book.title}</h3>
+              <Badge variant="secondary" className="self-start sm:ml-2 text-xs">{book.category}</Badge>
+            </div>
+            <p className="text-gray-600 text-sm mb-4 line-clamp-2">{book.description}</p>
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+              <div className="flex items-center gap-4">
+                <span className="text-xl sm:text-2xl font-bold text-blue-600">{formatPrice(book.price)}</span>
+                <span className="text-sm text-gray-500">Stock: {book.qty}</span>
+              </div>
+              <div className="flex gap-2">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => onViewDetails(book)}
+                  className="rounded-full flex-1 sm:flex-none"
+                >
+                  <Eye className="w-4 h-4 mr-1" />
+                  View
+                </Button>
+                <Button
+                  onClick={() => onAddToCart(book)}
+                  className="rounded-full bg-blue-600 hover:bg-blue-700 flex-1 sm:flex-none"
+                  size="sm"
+                >
+                  <ShoppingCart className="w-4 h-4 mr-1" />
+                  Add to Cart
+                </Button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   // Glass view with dynamic theming
   const themeClasses = getGlassThemeClasses();
