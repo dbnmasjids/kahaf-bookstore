@@ -7,8 +7,10 @@ import { Switch } from '@/components/ui/switch';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { ArrowLeft, Plus, Edit, Trash2, Save, Clock, Calendar, Users, BookOpen, TrendingUp, Palette } from 'lucide-react';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { ArrowLeft, Plus, Edit, Trash2, Save, Clock, Calendar, Users, BookOpen, TrendingUp, Palette, DollarSign, Eye, ShoppingCart } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, PieChart, Pie, Cell, LineChart, Line, ResponsiveContainer } from 'recharts';
 
 interface Book {
   id: number;
@@ -45,8 +47,22 @@ const AdminPanel = () => {
   const [lastUpdated, setLastUpdated] = useState<Date | null>(null);
   const [showDashboard, setShowDashboard] = useState(false);
   const [multiColorMode, setMultiColorMode] = useState(true);
-  const [defaultTheme, setDefaultTheme] = useState('blue');
+  const [defaultTheme, setDefaultTheme] = useState('Ink Charcoal');
   
+  // Category color mapping
+  const categoryColors = {
+    'All': { hex: '#4B4E52', name: 'Ink Charcoal' },
+    'Spirituality': { hex: '#A89DA5', name: 'Dusty Lavender' },
+    'Biography': { hex: '#6B7A8F', name: 'Slate Blue' },
+    'Inspiration': { hex: '#A8B5A2', name: 'Sage Green' },
+    'Memoir': { hex: '#B9A39B', name: 'Warm Taupe' },
+    'Parenting': { hex: '#D8C1B2', name: 'Powder Blush' },
+    'Children': { hex: '#A7BFD6', name: 'Soft Cornflower' },
+    'Family': { hex: '#D6A77A', name: 'Muted Coral' },
+    'History': { hex: '#B5B39E', name: 'Olive Mist' },
+    'Theology': { hex: '#6B645E', name: 'Warm Graphite' }
+  };
+
   // Book management state
   const [books, setBooks] = useState<Book[]>([
     {
@@ -187,18 +203,25 @@ const AdminPanel = () => {
     expiryDate: ''
   });
 
-  // Theme colors for admin selection
-  const themeColors = [
-    { name: 'blue', label: 'Ocean', bgColor: 'bg-blue-600' },
-    { name: 'purple', label: 'Cosmic', bgColor: 'bg-purple-600' },
-    { name: 'emerald', label: 'Forest', bgColor: 'bg-emerald-600' },
-    { name: 'rose', label: 'Sunset', bgColor: 'bg-rose-600' },
-    { name: 'amber', label: 'Golden', bgColor: 'bg-amber-600' },
-    { name: 'cyan', label: 'Arctic', bgColor: 'bg-cyan-600' },
-    { name: 'indigo', label: 'Royal', bgColor: 'bg-indigo-600' },
-    { name: 'pink', label: 'Bloom', bgColor: 'bg-pink-600' },
-    { name: 'teal', label: 'Marine', bgColor: 'bg-teal-600' },
-    { name: 'orange', label: 'Flame', bgColor: 'bg-orange-600' }
+  // Dashboard data
+  const categoryData = Object.entries(
+    books.reduce((acc, book) => {
+      acc[book.category] = (acc[book.category] || 0) + 1;
+      return acc;
+    }, {} as Record<string, number>)
+  ).map(([category, count]) => ({
+    name: category,
+    books: count,
+    color: categoryColors[category as keyof typeof categoryColors]?.hex || '#6B7280'
+  }));
+
+  const salesData = [
+    { month: 'Jan', sales: 65, views: 120 },
+    { month: 'Feb', sales: 59, views: 110 },
+    { month: 'Mar', sales: 80, views: 140 },
+    { month: 'Apr', sales: 81, views: 160 },
+    { month: 'May', sales: 56, views: 130 },
+    { month: 'Jun', sales: 55, views: 125 }
   ];
 
   // Update time every second
@@ -213,7 +236,7 @@ const AdminPanel = () => {
     if (editingBook) {
       setBooks(books.map(book => book.id === editingBook.id ? editingBook : book));
       setEditingBook(null);
-    } else if (newBook.title) {
+    } else if (newBook.title && newBook.category) {
       const book: Book = {
         id: Date.now(),
         title: newBook.title!,
@@ -287,160 +310,272 @@ const AdminPanel = () => {
     });
   };
 
+  const getThemeColorForCategory = (category: string) => {
+    return categoryColors[category as keyof typeof categoryColors] || categoryColors['All'];
+  };
+
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-blue-50 p-4">
+    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-blue-50 p-4" style={{ fontFamily: "'Poppins', sans-serif" }}>
       <div className="max-w-7xl mx-auto">
         {/* Header */}
-        <div className="bg-white rounded-lg shadow-lg p-6 mb-6">
+        <div className="bg-white rounded-2xl shadow-lg p-6 mb-6">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-4">
-              <Button onClick={() => navigate('/')} variant="outline" size="sm">
+              <Button onClick={() => navigate('/')} variant="outline" size="sm" className="rounded-full">
                 <ArrowLeft className="w-4 h-4 mr-2" />
                 Back to Home
               </Button>
-              <div>
-                <h1 className="text-2xl font-bold text-gray-800">Admin Panel</h1>
-                <p className="text-gray-600">Al Kahaf Bookshop Management</p>
+              <div className="flex items-center gap-3">
+                <img 
+                  src="/lovable-uploads/b224ad6e-41a1-4608-bd55-02ab3fa3bf60.png" 
+                  alt="Al Kahaf Publications" 
+                  className="h-10 w-auto"
+                />
+                <div>
+                  <h1 className="text-2xl font-bold text-gray-800">Admin Panel</h1>
+                  <p className="text-gray-600">Al Kahaf Bookshop Management</p>
+                </div>
               </div>
             </div>
-            <div className="text-right">
-              <div className="text-sm text-gray-500">Current Time</div>
-              <div className="text-lg font-mono font-semibold">{formatTime(currentTime)}</div>
-              <div className="text-xs text-gray-400">{currentTime.toLocaleDateString()}</div>
+            
+            {/* Smart Time Block */}
+            <div className="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-xl p-4 border border-blue-100">
+              <div className="flex items-center gap-2 mb-1">
+                <Clock className="w-4 h-4 text-blue-600" />
+                <span className="text-sm font-medium text-blue-800">Current Time</span>
+              </div>
+              <div className="text-2xl font-mono font-bold text-blue-900">{formatTime(currentTime)}</div>
+              <div className="text-xs text-blue-600">{currentTime.toLocaleDateString('en-GB', { 
+                weekday: 'short', 
+                day: 'numeric', 
+                month: 'short', 
+                year: 'numeric' 
+              })}</div>
             </div>
           </div>
         </div>
 
         {/* Activity Log */}
         {lastUpdated && (
-          <div className="bg-green-50 border border-green-200 rounded-lg p-4 mb-6">
+          <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-4 mb-6">
             <div className="flex items-center gap-2">
-              <Clock className="w-4 h-4 text-green-600" />
-              <span className="text-sm font-medium text-green-800">Last Updated:</span>
-              <span className="text-sm text-green-700">{formatDateTime(lastUpdated)}</span>
+              <Calendar className="w-4 h-4 text-emerald-600" />
+              <span className="text-sm font-medium text-emerald-800">Last Updated:</span>
+              <span className="text-sm text-emerald-700">{formatDateTime(lastUpdated)}</span>
             </div>
           </div>
         )}
 
         <Tabs defaultValue="books" className="space-y-6">
-          <TabsList className="grid w-full grid-cols-6 lg:w-fit">
-            <TabsTrigger value="books">Books</TabsTrigger>
-            <TabsTrigger value="store">Store Info</TabsTrigger>
-            <TabsTrigger value="discounts">Discounts</TabsTrigger>
-            <TabsTrigger value="colors">Color Mode</TabsTrigger>
-            <TabsTrigger value="dashboard">
-              <div className="flex items-center gap-2">
-                <Switch checked={showDashboard} onCheckedChange={setShowDashboard} />
-                <span>Dashboard</span>
-              </div>
-            </TabsTrigger>
+          <TabsList className="grid w-full grid-cols-5 lg:w-fit bg-white rounded-xl shadow-sm border">
+            <TabsTrigger value="books" className="rounded-lg">Books</TabsTrigger>
+            <TabsTrigger value="store" className="rounded-lg">Store Info</TabsTrigger>
+            <TabsTrigger value="discounts" className="rounded-lg">Discounts</TabsTrigger>
+            <TabsTrigger value="colors" className="rounded-lg">Color Mode</TabsTrigger>
+            <TabsTrigger value="dashboard" className="rounded-lg">Dashboard</TabsTrigger>
           </TabsList>
 
           {/* Books Management */}
           <TabsContent value="books">
             <div className="grid gap-6">
               {/* Add New Book */}
-              <Card>
-                <CardHeader>
+              <Card className="shadow-lg border-0 bg-white rounded-2xl">
+                <CardHeader className="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-t-2xl">
                   <CardTitle className="flex items-center gap-2">
                     <Plus className="w-5 h-5" />
                     Add New Book
                   </CardTitle>
                 </CardHeader>
-                <CardContent className="grid md:grid-cols-2 gap-4">
-                  <Input
-                    placeholder="Book Title"
-                    value={newBook.title}
-                    onChange={(e) => setNewBook({...newBook, title: e.target.value})}
-                  />
-                  <Input
-                    placeholder="Category"
-                    value={newBook.category}
-                    onChange={(e) => setNewBook({...newBook, category: e.target.value})}
-                  />
-                  <Input
-                    type="number"
-                    placeholder="Price (ZMW)"
-                    value={newBook.price}
-                    onChange={(e) => setNewBook({...newBook, price: Number(e.target.value)})}
-                  />
-                  <Input
-                    type="number"
-                    placeholder="Stock Quantity"
-                    value={newBook.qty}
-                    onChange={(e) => setNewBook({...newBook, qty: Number(e.target.value)})}
-                  />
-                  <Input
-                    placeholder="Image URL"
-                    value={newBook.image}
-                    onChange={(e) => setNewBook({...newBook, image: e.target.value})}
-                  />
-                  <div className="md:col-span-2">
-                    <Textarea
-                      placeholder="Book Description"
-                      value={newBook.description}
-                      onChange={(e) => setNewBook({...newBook, description: e.target.value})}
-                    />
+                <CardContent className="p-6">
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-2">Book Title</label>
+                      <Input
+                        placeholder="Enter book title"
+                        value={newBook.title}
+                        onChange={(e) => setNewBook({...newBook, title: e.target.value})}
+                        className="rounded-xl"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-2">Theme Category</label>
+                      <Select 
+                        value={newBook.category} 
+                        onValueChange={(value) => setNewBook({...newBook, category: value})}
+                      >
+                        <SelectTrigger 
+                          className="rounded-xl"
+                          style={newBook.category ? {
+                            backgroundColor: `${getThemeColorForCategory(newBook.category).hex}15`,
+                            borderColor: `${getThemeColorForCategory(newBook.category).hex}40`
+                          } : {}}
+                        >
+                          <SelectValue placeholder="Select theme category" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          {Object.entries(categoryColors).filter(([key]) => key !== 'All').map(([key, color]) => (
+                            <SelectItem key={key} value={key}>
+                              <div className="flex items-center gap-2">
+                                <div 
+                                  className="w-3 h-3 rounded-full"
+                                  style={{ backgroundColor: color.hex }}
+                                />
+                                <span>{key}</span>
+                                <span className="text-xs text-gray-500">({color.name})</span>
+                              </div>
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-2">Price (ZMW)</label>
+                      <Input
+                        type="number"
+                        placeholder="0"
+                        value={newBook.price}
+                        onChange={(e) => setNewBook({...newBook, price: Number(e.target.value)})}
+                        className="rounded-xl"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-2">Quantity (Qty)</label>
+                      <Input
+                        type="number"
+                        placeholder="0"
+                        value={newBook.qty}
+                        onChange={(e) => setNewBook({...newBook, qty: Number(e.target.value)})}
+                        className="rounded-xl"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-2">Image URL</label>
+                      <Input
+                        placeholder="https://example.com/image.jpg"
+                        value={newBook.image}
+                        onChange={(e) => setNewBook({...newBook, image: e.target.value})}
+                        className="rounded-xl"
+                      />
+                    </div>
+                    <div className="md:col-span-2">
+                      <label className="block text-sm font-medium text-gray-700 mb-1">Book Description</label>
+                      <Textarea
+                        placeholder="Enter book description"
+                        value={newBook.description}
+                        onChange={(e) => setNewBook({...newBook, description: e.target.value})}
+                        className="rounded-xl"
+                        rows={3}
+                      />
+                    </div>
+                    <Button onClick={handleSaveBook} className="md:col-span-2 rounded-xl">
+                      <Save className="w-4 h-4 mr-2" />
+                      Add Book
+                    </Button>
                   </div>
-                  <Button onClick={handleSaveBook} className="md:col-span-2">
-                    <Save className="w-4 h-4 mr-2" />
-                    Add Book
-                  </Button>
                 </CardContent>
               </Card>
 
               {/* Existing Books */}
-              <Card>
-                <CardHeader>
+              <Card className="shadow-lg border-0 bg-white rounded-2xl">
+                <CardHeader className="bg-gradient-to-r from-green-50 to-emerald-50 rounded-t-2xl">
                   <CardTitle className="flex items-center gap-2">
                     <BookOpen className="w-5 h-5" />
                     Manage Books ({books.length})
                   </CardTitle>
                 </CardHeader>
-                <CardContent>
+                <CardContent className="p-6">
                   <div className="space-y-4">
                     {books.map((book) => (
-                      <div key={book.id} className="border rounded-lg p-4">
+                      <div 
+                        key={book.id} 
+                        className="border rounded-xl p-4"
+                        style={{
+                          borderColor: `${getThemeColorForCategory(book.category).hex}30`,
+                          backgroundColor: `${getThemeColorForCategory(book.category).hex}05`
+                        }}
+                      >
                         {editingBook?.id === book.id ? (
                           <div className="grid md:grid-cols-2 gap-4">
-                            <Input
-                              value={editingBook.title}
-                              onChange={(e) => setEditingBook({...editingBook, title: e.target.value})}
-                            />
-                            <Input
-                              value={editingBook.category}
-                              onChange={(e) => setEditingBook({...editingBook, category: e.target.value})}
-                            />
-                            <Input
-                              type="number"
-                              value={editingBook.price}
-                              onChange={(e) => setEditingBook({...editingBook, price: Number(e.target.value)})}
-                            />
-                            <Input
-                              type="number"
-                              value={editingBook.qty}
-                              onChange={(e) => setEditingBook({...editingBook, qty: Number(e.target.value)})}
-                            />
+                            <div>
+                              <label className="block text-sm font-medium text-gray-700 mb-1">Title</label>
+                              <Input
+                                value={editingBook.title}
+                                onChange={(e) => setEditingBook({...editingBook, title: e.target.value})}
+                                className="rounded-lg"
+                              />
+                            </div>
+                            <div>
+                              <label className="block text-sm font-medium text-gray-700 mb-1">Theme</label>
+                              <Select 
+                                value={editingBook.category} 
+                                onValueChange={(value) => setEditingBook({...editingBook, category: value})}
+                              >
+                                <SelectTrigger className="rounded-lg">
+                                  <SelectValue />
+                                </SelectTrigger>
+                                <SelectContent>
+                                  {Object.entries(categoryColors).filter(([key]) => key !== 'All').map(([key, color]) => (
+                                    <SelectItem key={key} value={key}>
+                                      <div className="flex items-center gap-2">
+                                        <div 
+                                          className="w-3 h-3 rounded-full"
+                                          style={{ backgroundColor: color.hex }}
+                                        />
+                                        <span>{key}</span>
+                                      </div>
+                                    </SelectItem>
+                                  ))}
+                                </SelectContent>
+                              </Select>
+                            </div>
+                            <div>
+                              <label className="block text-sm font-medium text-gray-700 mb-1">Price</label>
+                              <Input
+                                type="number"
+                                value={editingBook.price}
+                                onChange={(e) => setEditingBook({...editingBook, price: Number(e.target.value)})}
+                                className="rounded-lg"
+                              />
+                            </div>
+                            <div>
+                              <label className="block text-sm font-medium text-gray-700 mb-1">Qty</label>
+                              <Input
+                                type="number"
+                                value={editingBook.qty}
+                                onChange={(e) => setEditingBook({...editingBook, qty: Number(e.target.value)})}
+                                className="rounded-lg"
+                              />
+                            </div>
                             <div className="md:col-span-2">
+                              <label className="block text-sm font-medium text-gray-700 mb-1">Description</label>
                               <Textarea
                                 value={editingBook.description}
                                 onChange={(e) => setEditingBook({...editingBook, description: e.target.value})}
+                                className="rounded-lg"
                               />
                             </div>
                             <div className="flex gap-2">
-                              <Button onClick={handleSaveBook} size="sm">Save</Button>
-                              <Button onClick={() => setEditingBook(null)} variant="outline" size="sm">Cancel</Button>
+                              <Button onClick={handleSaveBook} size="sm" className="rounded-lg">Save</Button>
+                              <Button onClick={() => setEditingBook(null)} variant="outline" size="sm" className="rounded-lg">Cancel</Button>
                             </div>
                           </div>
                         ) : (
                           <div className="flex items-center justify-between">
                             <div className="flex-1">
                               <div className="flex items-center gap-3">
-                                <img src={book.image} alt={book.title} className="w-12 h-16 object-cover rounded" />
+                                <img src={book.image} alt={book.title} className="w-12 h-16 object-cover rounded-lg" />
                                 <div>
                                   <h3 className="font-semibold">{book.title}</h3>
                                   <div className="flex items-center gap-2 text-sm text-gray-600">
-                                    <Badge variant="secondary">{book.category}</Badge>
+                                    <Badge 
+                                      variant="secondary"
+                                      style={{
+                                        backgroundColor: `${getThemeColorForCategory(book.category).hex}20`,
+                                        color: getThemeColorForCategory(book.category).hex
+                                      }}
+                                    >
+                                      {book.category}
+                                    </Badge>
                                     <span>ZMW {book.price}</span>
                                     <span>Stock: {book.qty}</span>
                                   </div>
@@ -448,10 +583,10 @@ const AdminPanel = () => {
                               </div>
                             </div>
                             <div className="flex gap-2">
-                              <Button onClick={() => setEditingBook(book)} size="sm" variant="outline">
+                              <Button onClick={() => setEditingBook(book)} size="sm" variant="outline" className="rounded-lg">
                                 <Edit className="w-4 h-4" />
                               </Button>
-                              <Button onClick={() => handleDeleteBook(book.id)} size="sm" variant="destructive">
+                              <Button onClick={() => handleDeleteBook(book.id)} size="sm" variant="destructive" className="rounded-lg">
                                 <Trash2 className="w-4 h-4" />
                               </Button>
                             </div>
@@ -467,43 +602,65 @@ const AdminPanel = () => {
 
           {/* Store Info */}
           <TabsContent value="store">
-            <Card>
-              <CardHeader>
+            <Card className="shadow-lg border-0 bg-white rounded-2xl">
+              <CardHeader className="bg-gradient-to-r from-purple-50 to-pink-50 rounded-t-2xl">
                 <CardTitle>Store Information</CardTitle>
                 <CardDescription>Update store details and global information</CardDescription>
               </CardHeader>
-              <CardContent className="space-y-4">
-                <div className="grid md:grid-cols-2 gap-4">
-                  <Input
-                    placeholder="Store Name"
-                    value={storeInfo.name}
-                    onChange={(e) => setStoreInfo({...storeInfo, name: e.target.value})}
-                  />
-                  <Input
-                    placeholder="Email"
-                    value={storeInfo.email}
-                    onChange={(e) => setStoreInfo({...storeInfo, email: e.target.value})}
-                  />
-                  <Input
-                    placeholder="Phone"
-                    value={storeInfo.phone}
-                    onChange={(e) => setStoreInfo({...storeInfo, phone: e.target.value})}
-                  />
-                  <Input
-                    placeholder="Address"
-                    value={storeInfo.address}
-                    onChange={(e) => setStoreInfo({...storeInfo, address: e.target.value})}
-                  />
+              <CardContent className="p-6">
+                <div className="space-y-4">
+                  <div className="grid md:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-2">Store Name</label>
+                      <Input
+                        placeholder="Store Name"
+                        value={storeInfo.name}
+                        onChange={(e) => setStoreInfo({...storeInfo, name: e.target.value})}
+                        className="rounded-xl"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                      <Input
+                        placeholder="Email"
+                        value={storeInfo.email}
+                        onChange={(e) => setStoreInfo({...storeInfo, email: e.target.value})}
+                        className="rounded-xl"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-2">Phone</label>
+                      <Input
+                        placeholder="Phone"
+                        value={storeInfo.phone}
+                        onChange={(e) => setStoreInfo({...storeInfo, phone: e.target.value})}
+                        className="rounded-xl"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-2">Address</label>
+                      <Input
+                        placeholder="Address"
+                        value={storeInfo.address}
+                        onChange={(e) => setStoreInfo({...storeInfo, address: e.target.value})}
+                        className="rounded-xl"
+                      />
+                    </div>
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">Store Description</label>
+                    <Textarea
+                      placeholder="Store Description"
+                      value={storeInfo.description}
+                      onChange={(e) => setStoreInfo({...storeInfo, description: e.target.value})}
+                      className="rounded-xl"
+                    />
+                  </div>
+                  <Button onClick={handleUpdateStoreInfo} className="rounded-xl">
+                    <Save className="w-4 h-4 mr-2" />
+                    Update Store Info
+                  </Button>
                 </div>
-                <Textarea
-                  placeholder="Store Description"
-                  value={storeInfo.description}
-                  onChange={(e) => setStoreInfo({...storeInfo, description: e.target.value})}
-                />
-                <Button onClick={handleUpdateStoreInfo}>
-                  <Save className="w-4 h-4 mr-2" />
-                  Update Store Info
-                </Button>
               </CardContent>
             </Card>
           </TabsContent>
@@ -511,59 +668,79 @@ const AdminPanel = () => {
           {/* Discount Codes */}
           <TabsContent value="discounts">
             <div className="grid gap-6">
-              <Card>
-                <CardHeader>
+              <Card className="shadow-lg border-0 bg-white rounded-2xl">
+                <CardHeader className="bg-gradient-to-r from-orange-50 to-yellow-50 rounded-t-2xl">
                   <CardTitle>Create Discount Code</CardTitle>
                 </CardHeader>
-                <CardContent className="grid md:grid-cols-2 gap-4">
-                  <Input
-                    placeholder="Discount Code"
-                    value={newDiscount.code}
-                    onChange={(e) => setNewDiscount({...newDiscount, code: e.target.value})}
-                  />
-                  <select
-                    className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
-                    value={newDiscount.bookId}
-                    onChange={(e) => setNewDiscount({...newDiscount, bookId: Number(e.target.value)})}
-                  >
-                    <option value={0}>Select Book</option>
-                    {books.map(book => (
-                      <option key={book.id} value={book.id}>{book.title}</option>
-                    ))}
-                  </select>
-                  <Input
-                    type="number"
-                    placeholder="Discount Amount"
-                    value={newDiscount.discount}
-                    onChange={(e) => setNewDiscount({...newDiscount, discount: Number(e.target.value)})}
-                  />
-                  <div className="flex items-center space-x-2">
-                    <Switch
-                      checked={newDiscount.isPercentage}
-                      onCheckedChange={(checked) => setNewDiscount({...newDiscount, isPercentage: checked})}
-                    />
-                    <span className="text-sm">Percentage</span>
+                <CardContent className="p-6">
+                  <div className="grid md:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-2">Discount Code</label>
+                      <Input
+                        placeholder="DISCOUNT10"
+                        value={newDiscount.code}
+                        onChange={(e) => setNewDiscount({...newDiscount, code: e.target.value})}
+                        className="rounded-xl"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-2">Select Book</label>
+                      <Select
+                        value={newDiscount.bookId.toString()}
+                        onValueChange={(value) => setNewDiscount({...newDiscount, bookId: Number(value)})}
+                      >
+                        <SelectTrigger className="rounded-xl">
+                          <SelectValue placeholder="Select Book" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          {books.map(book => (
+                            <SelectItem key={book.id} value={book.id.toString()}>{book.title}</SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-2">Discount Amount</label>
+                      <Input
+                        type="number"
+                        placeholder="10"
+                        value={newDiscount.discount}
+                        onChange={(e) => setNewDiscount({...newDiscount, discount: Number(e.target.value)})}
+                        className="rounded-xl"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-2">Expiry Date</label>
+                      <Input
+                        type="date"
+                        value={newDiscount.expiryDate}
+                        onChange={(e) => setNewDiscount({...newDiscount, expiryDate: e.target.value})}
+                        className="rounded-xl"
+                      />
+                    </div>
+                    <div className="flex items-center space-x-2">
+                      <Switch
+                        checked={newDiscount.isPercentage}
+                        onCheckedChange={(checked) => setNewDiscount({...newDiscount, isPercentage: checked})}
+                      />
+                      <span className="text-sm font-medium">Percentage Discount</span>
+                    </div>
+                    <Button onClick={handleSaveDiscount} className="rounded-xl">Create Discount</Button>
                   </div>
-                  <Input
-                    type="date"
-                    value={newDiscount.expiryDate}
-                    onChange={(e) => setNewDiscount({...newDiscount, expiryDate: e.target.value})}
-                  />
-                  <Button onClick={handleSaveDiscount}>Create Discount</Button>
                 </CardContent>
               </Card>
 
-              <Card>
+              <Card className="shadow-lg border-0 bg-white rounded-2xl">
                 <CardHeader>
                   <CardTitle>Active Discount Codes</CardTitle>
                 </CardHeader>
-                <CardContent>
+                <CardContent className="p-6">
                   {discountCodes.length === 0 ? (
                     <p className="text-gray-500">No discount codes created yet.</p>
                   ) : (
                     <div className="space-y-2">
                       {discountCodes.map(discount => (
-                        <div key={discount.id} className="flex items-center justify-between p-3 border rounded">
+                        <div key={discount.id} className="flex items-center justify-between p-3 border rounded-xl">
                           <div>
                             <span className="font-mono font-semibold">{discount.code}</span>
                             <span className="ml-2 text-sm text-gray-600">
@@ -584,54 +761,57 @@ const AdminPanel = () => {
 
           {/* Color Mode Management */}
           <TabsContent value="colors">
-            <Card>
-              <CardHeader>
+            <Card className="shadow-lg border-0 bg-white rounded-2xl">
+              <CardHeader className="bg-gradient-to-r from-indigo-50 to-purple-50 rounded-t-2xl">
                 <CardTitle className="flex items-center gap-2">
                   <Palette className="w-5 h-5" />
                   Color Mode Settings
                 </CardTitle>
                 <CardDescription>Control theme color functionality for customers</CardDescription>
               </CardHeader>
-              <CardContent className="space-y-6">
-                <div className="flex items-center space-x-2">
-                  <Switch
-                    checked={multiColorMode}
-                    onCheckedChange={setMultiColorMode}
-                  />
-                  <div>
-                    <label className="text-sm font-medium">Enable Multi-Color Themes</label>
-                    <p className="text-xs text-gray-500">
-                      Allow customers to switch between different color themes
-                    </p>
-                  </div>
-                </div>
-
-                {!multiColorMode && (
-                  <div>
-                    <label className="text-sm font-medium mb-3 block">Default Theme Color</label>
-                    <div className="grid grid-cols-5 gap-3">
-                      {themeColors.map((theme) => (
-                        <button
-                          key={theme.name}
-                          onClick={() => setDefaultTheme(theme.name)}
-                          className={`p-3 rounded-lg text-white text-xs font-medium transition-all ${theme.bgColor} ${
-                            defaultTheme === theme.name ? 'ring-2 ring-offset-2 ring-gray-500 scale-105' : 'hover:scale-105'
-                          }`}
-                        >
-                          {theme.label}
-                        </button>
-                      ))}
+              <CardContent className="p-6">
+                <div className="space-y-6">
+                  <div className="flex items-center space-x-2">
+                    <Switch
+                      checked={multiColorMode}
+                      onCheckedChange={setMultiColorMode}
+                    />
+                    <div>
+                      <label className="text-sm font-medium">Enable Multi-Color Themes</label>
+                      <p className="text-xs text-gray-500">
+                        Allow customers to switch between different color themes
+                      </p>
                     </div>
                   </div>
-                )}
 
-                <div className="border-t pt-4">
-                  <h4 className="font-medium mb-2">Current Settings</h4>
-                  <div className="text-sm text-gray-600 space-y-1">
-                    <p>Multi-Color Mode: <span className="font-medium">{multiColorMode ? 'Enabled' : 'Disabled'}</span></p>
-                    {!multiColorMode && (
-                      <p>Default Theme: <span className="font-medium capitalize">{defaultTheme}</span></p>
-                    )}
+                  {!multiColorMode && (
+                    <div>
+                      <label className="text-sm font-medium mb-3 block">Default Theme Color</label>
+                      <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
+                        {Object.entries(categoryColors).filter(([key]) => key !== 'All').map(([key, color]) => (
+                          <button
+                            key={key}
+                            onClick={() => setDefaultTheme(color.name)}
+                            className={`p-3 rounded-xl text-white text-xs font-medium transition-all ${
+                              defaultTheme === color.name ? 'ring-2 ring-offset-2 ring-gray-500 scale-105' : 'hover:scale-105'
+                            }`}
+                            style={{ backgroundColor: color.hex }}
+                          >
+                            {color.name}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  <div className="border-t pt-4">
+                    <h4 className="font-medium mb-2">Current Settings</h4>
+                    <div className="text-sm text-gray-600 space-y-1">
+                      <p>Multi-Color Mode: <span className="font-medium">{multiColorMode ? 'Enabled' : 'Disabled'}</span></p>
+                      {!multiColorMode && (
+                        <p>Default Theme: <span className="font-medium">{defaultTheme}</span></p>
+                      )}
+                    </div>
                   </div>
                 </div>
               </CardContent>
@@ -639,52 +819,149 @@ const AdminPanel = () => {
           </TabsContent>
 
           {/* Dashboard */}
-          {showDashboard && (
-            <TabsContent value="dashboard">
-              <div className="grid md:grid-cols-3 gap-6">
-                <Card>
+          <TabsContent value="dashboard">
+            <div className="grid gap-6">
+              {/* Key Metrics Cards */}
+              <div className="grid md:grid-cols-4 gap-4">
+                <Card className="shadow-lg border-0 bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl">
                   <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                     <CardTitle className="text-sm font-medium">Total Books</CardTitle>
-                    <BookOpen className="h-4 w-4 text-muted-foreground" />
+                    <BookOpen className="h-4 w-4 text-blue-600" />
                   </CardHeader>
                   <CardContent>
-                    <div className="text-2xl font-bold">{books.length}</div>
-                    <p className="text-xs text-muted-foreground">
+                    <div className="text-2xl font-bold text-blue-900">{books.length}</div>
+                    <p className="text-xs text-blue-600">
                       {books.reduce((sum, book) => sum + book.qty, 0)} total stock
                     </p>
                   </CardContent>
                 </Card>
 
-                <Card>
+                <Card className="shadow-lg border-0 bg-gradient-to-br from-green-50 to-green-100 rounded-2xl">
                   <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                     <CardTitle className="text-sm font-medium">Categories</CardTitle>
-                    <TrendingUp className="h-4 w-4 text-muted-foreground" />
+                    <TrendingUp className="h-4 w-4 text-green-600" />
                   </CardHeader>
                   <CardContent>
-                    <div className="text-2xl font-bold">
+                    <div className="text-2xl font-bold text-green-900">
                       {new Set(books.map(book => book.category)).size}
                     </div>
-                    <p className="text-xs text-muted-foreground">
+                    <p className="text-xs text-green-600">
                       Unique categories
                     </p>
                   </CardContent>
                 </Card>
 
-                <Card>
+                <Card className="shadow-lg border-0 bg-gradient-to-br from-purple-50 to-purple-100 rounded-2xl">
                   <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                    <CardTitle className="text-sm font-medium">Discount Codes</CardTitle>
-                    <Users className="h-4 w-4 text-muted-foreground" />
+                    <CardTitle className="text-sm font-medium">Avg. Price</CardTitle>
+                    <DollarSign className="h-4 w-4 text-purple-600" />
                   </CardHeader>
                   <CardContent>
-                    <div className="text-2xl font-bold">{discountCodes.length}</div>
-                    <p className="text-xs text-muted-foreground">
+                    <div className="text-2xl font-bold text-purple-900">
+                      ZMW {Math.round(books.reduce((sum, book) => sum + book.price, 0) / books.length)}
+                    </div>
+                    <p className="text-xs text-purple-600">
+                      Average book price
+                    </p>
+                  </CardContent>
+                </Card>
+
+                <Card className="shadow-lg border-0 bg-gradient-to-br from-orange-50 to-orange-100 rounded-2xl">
+                  <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                    <CardTitle className="text-sm font-medium">Discounts</CardTitle>
+                    <Users className="h-4 w-4 text-orange-600" />
+                  </CardHeader>
+                  <CardContent>
+                    <div className="text-2xl font-bold text-orange-900">{discountCodes.length}</div>
+                    <p className="text-xs text-orange-600">
                       Active promotions
                     </p>
                   </CardContent>
                 </Card>
               </div>
-            </TabsContent>
-          )}
+
+              {/* Charts */}
+              <div className="grid md:grid-cols-2 gap-6">
+                <Card className="shadow-lg border-0 bg-white rounded-2xl">
+                  <CardHeader>
+                    <CardTitle>Books by Category</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <ResponsiveContainer width="100%" height={300}>
+                      <PieChart>
+                        <Pie
+                          data={categoryData}
+                          cx="50%"
+                          cy="50%"
+                          outerRadius={80}
+                          fill="#8884d8"
+                          dataKey="books"
+                          label={(entry) => entry.name}
+                        >
+                          {categoryData.map((entry, index) => (
+                            <Cell key={`cell-${index}`} fill={entry.color} />
+                          ))}
+                        </Pie>
+                        <Tooltip />
+                      </PieChart>
+                    </ResponsiveContainer>
+                  </CardContent>
+                </Card>
+
+                <Card className="shadow-lg border-0 bg-white rounded-2xl">
+                  <CardHeader>
+                    <CardTitle>Sales Trends</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <ResponsiveContainer width="100%" height={300}>
+                      <LineChart data={salesData}>
+                        <CartesianGrid strokeDasharray="3 3" />
+                        <XAxis dataKey="month" />
+                        <YAxis />
+                        <Tooltip />
+                        <Line type="monotone" dataKey="sales" stroke="#3B82F6" strokeWidth={2} />
+                        <Line type="monotone" dataKey="views" stroke="#10B981" strokeWidth={2} />
+                      </LineChart>
+                    </ResponsiveContainer>
+                  </CardContent>
+                </Card>
+              </div>
+
+              {/* Top Books Info */}
+              <Card className="shadow-lg border-0 bg-white rounded-2xl">
+                <CardHeader>
+                  <CardTitle>Top Categories Summary</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="grid md:grid-cols-3 gap-4">
+                    {categoryData.slice(0, 3).map((category, index) => (
+                      <div 
+                        key={category.name}
+                        className="p-4 rounded-xl border-2"
+                        style={{ 
+                          borderColor: category.color,
+                          backgroundColor: `${category.color}10`
+                        }}
+                      >
+                        <div className="flex items-center justify-between">
+                          <div>
+                            <h3 className="font-semibold">{category.name}</h3>
+                            <p className="text-sm text-gray-600">{category.books} books</p>
+                          </div>
+                          <div 
+                            className="w-8 h-8 rounded-full flex items-center justify-center text-white font-bold"
+                            style={{ backgroundColor: category.color }}
+                          >
+                            #{index + 1}
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+          </TabsContent>
         </Tabs>
       </div>
     </div>

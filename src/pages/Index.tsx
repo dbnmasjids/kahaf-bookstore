@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { BookCard } from '@/components/BookCard';
@@ -146,8 +145,21 @@ const Index = () => {
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
-  const [glassTheme, setGlassTheme] = useState<'blue' | 'purple' | 'emerald' | 'rose' | 'amber' | 'cyan' | 'indigo' | 'pink' | 'teal' | 'orange'>('blue');
   const { toast } = useToast();
+
+  // Category color mapping
+  const categoryColors = {
+    'All': { hex: '#4B4E52', name: 'Ink Charcoal' },
+    'Spirituality': { hex: '#A89DA5', name: 'Dusty Lavender' },
+    'Biography': { hex: '#6B7A8F', name: 'Slate Blue' },
+    'Inspiration': { hex: '#A8B5A2', name: 'Sage Green' },
+    'Memoir': { hex: '#B9A39B', name: 'Warm Taupe' },
+    'Parenting': { hex: '#D8C1B2', name: 'Powder Blush' },
+    'Children': { hex: '#A7BFD6', name: 'Soft Cornflower' },
+    'Family': { hex: '#D6A77A', name: 'Muted Coral' },
+    'History': { hex: '#B5B39E', name: 'Olive Mist' },
+    'Theology': { hex: '#6B645E', name: 'Warm Graphite' }
+  };
 
   const categories = ['All', ...Array.from(new Set(books.map(book => book.category)))];
   
@@ -207,118 +219,57 @@ const Index = () => {
     });
   };
 
-  const getGlassThemeClasses = () => {
-    const themes = {
-      blue: {
-        background: "bg-gradient-to-br from-blue-900 via-indigo-900 to-purple-900",
-        cardBg: "bg-blue-500/20",
-        cardHover: "hover:bg-blue-500/30",
-        buttonBg: "bg-blue-600/90 hover:bg-blue-700",
-        borderColor: "border-blue-300/30 hover:border-blue-300/50"
-      },
-      purple: {
-        background: "bg-gradient-to-br from-purple-900 via-violet-900 to-pink-900",
-        cardBg: "bg-purple-500/20",
-        cardHover: "hover:bg-purple-500/30",
-        buttonBg: "bg-purple-600/90 hover:bg-purple-700",
-        borderColor: "border-purple-300/30 hover:border-purple-300/50"
-      },
-      emerald: {
-        background: "bg-gradient-to-br from-emerald-900 via-teal-900 to-cyan-900",
-        cardBg: "bg-emerald-500/20",
-        cardHover: "hover:bg-emerald-500/30",
-        buttonBg: "bg-emerald-600/90 hover:bg-emerald-700",
-        borderColor: "border-emerald-300/30 hover:border-emerald-300/50"
-      },
-      rose: {
-        background: "bg-gradient-to-br from-rose-900 via-pink-900 to-red-900",
-        cardBg: "bg-rose-500/20",
-        cardHover: "hover:bg-rose-500/30",
-        buttonBg: "bg-rose-600/90 hover:bg-rose-700",
-        borderColor: "border-rose-300/30 hover:border-rose-300/50"
-      },
-      amber: {
-        background: "bg-gradient-to-br from-amber-900 via-yellow-900 to-orange-900",
-        cardBg: "bg-amber-500/20",
-        cardHover: "hover:bg-amber-500/30",
-        buttonBg: "bg-amber-600/90 hover:bg-amber-700",
-        borderColor: "border-amber-300/30 hover:border-amber-300/50"
-      },
-      cyan: {
-        background: "bg-gradient-to-br from-cyan-900 via-blue-900 to-slate-900",
-        cardBg: "bg-cyan-500/20",
-        cardHover: "hover:bg-cyan-500/30",
-        buttonBg: "bg-cyan-600/90 hover:bg-cyan-700",
-        borderColor: "border-cyan-300/30 hover:border-cyan-300/50"
-      },
-      indigo: {
-        background: "bg-gradient-to-br from-indigo-900 via-purple-900 to-blue-900",
-        cardBg: "bg-indigo-500/20",
-        cardHover: "hover:bg-indigo-500/30",
-        buttonBg: "bg-indigo-600/90 hover:bg-indigo-700",
-        borderColor: "border-indigo-300/30 hover:border-indigo-300/50"
-      },
-      pink: {
-        background: "bg-gradient-to-br from-pink-900 via-rose-900 to-red-900",
-        cardBg: "bg-pink-500/20",
-        cardHover: "hover:bg-pink-500/30",
-        buttonBg: "bg-pink-600/90 hover:bg-pink-700",
-        borderColor: "border-pink-300/30 hover:border-pink-300/50"
-      },
-      teal: {
-        background: "bg-gradient-to-br from-teal-900 via-emerald-900 to-green-900",
-        cardBg: "bg-teal-500/20",
-        cardHover: "hover:bg-teal-500/30",
-        buttonBg: "bg-teal-600/90 hover:bg-teal-700",
-        borderColor: "border-teal-300/30 hover:border-teal-300/50"
-      },
-      orange: {
-        background: "bg-gradient-to-br from-orange-900 via-red-900 to-pink-900",
-        cardBg: "bg-orange-500/20",
-        cardHover: "hover:bg-orange-500/30",
-        buttonBg: "bg-orange-600/90 hover:bg-orange-700",
-        borderColor: "border-orange-300/30 hover:border-orange-300/50"
-      }
+  const getBackgroundStyle = () => {
+    if (viewType === 'glass') {
+      const selectedColor = categoryColors[selectedCategory as keyof typeof categoryColors];
+      return {
+        background: `linear-gradient(135deg, ${selectedColor.hex}15, ${selectedColor.hex}25, ${selectedColor.hex}35)`,
+        minHeight: '100vh'
+      };
+    }
+    return {};
+  };
+
+  const getGlassCardStyle = () => {
+    if (viewType === 'glass') {
+      const selectedColor = categoryColors[selectedCategory as keyof typeof categoryColors];
+      return {
+        backgroundColor: `${selectedColor.hex}20`,
+        backdropFilter: 'blur(20px)',
+        border: `1px solid ${selectedColor.hex}30`
+      };
+    }
+    return {};
+  };
+
+  const getListCardStyle = (category: string) => {
+    const categoryColor = categoryColors[category as keyof typeof categoryColors];
+    return {
+      border: `2px solid ${categoryColor.hex}`,
     };
-    return themes[glassTheme];
   };
 
-  const getBackgroundClass = () => {
-    if (viewType === 'glass') {
-      return `min-h-screen ${getGlassThemeClasses().background} relative`;
-    }
-    return "min-h-screen bg-gradient-to-br from-gray-50 to-blue-50";
+  const getBadgeStyle = (category: string) => {
+    const categoryColor = categoryColors[category as keyof typeof categoryColors];
+    return {
+      backgroundColor: `${categoryColor.hex}20`,
+      color: categoryColor.hex,
+      borderColor: `${categoryColor.hex}40`
+    };
   };
-
-  const getContainerClass = () => {
-    if (viewType === 'glass') {
-      return "relative z-10";
-    }
-    return "";
-  };
-
-  const themeColors = [
-    { name: 'blue', label: 'Ocean', bgColor: 'bg-blue-600', textColor: 'text-white' },
-    { name: 'purple', label: 'Cosmic', bgColor: 'bg-purple-600', textColor: 'text-white' },
-    { name: 'emerald', label: 'Forest', bgColor: 'bg-emerald-600', textColor: 'text-white' },
-    { name: 'rose', label: 'Sunset', bgColor: 'bg-rose-600', textColor: 'text-white' },
-    { name: 'amber', label: 'Golden', bgColor: 'bg-amber-600', textColor: 'text-white' },
-    { name: 'cyan', label: 'Arctic', bgColor: 'bg-cyan-600', textColor: 'text-white' },
-    { name: 'indigo', label: 'Royal', bgColor: 'bg-indigo-600', textColor: 'text-white' },
-    { name: 'pink', label: 'Bloom', bgColor: 'bg-pink-600', textColor: 'text-white' },
-    { name: 'teal', label: 'Marine', bgColor: 'bg-teal-600', textColor: 'text-white' },
-    { name: 'orange', label: 'Flame', bgColor: 'bg-orange-600', textColor: 'text-white' }
-  ];
 
   const handleAdminAccess = () => {
     navigate('/admin');
   };
 
   return (
-    <div className={getBackgroundClass()}>
+    <div 
+      className={viewType === 'glass' ? '' : 'min-h-screen bg-gradient-to-br from-gray-50 to-blue-50'}
+      style={getBackgroundStyle()}
+    >
       {viewType === 'glass' && (
         <div
-          className="absolute inset-0 opacity-20"
+          className="absolute inset-0 opacity-10"
           style={{
             backgroundImage: `url(/lovable-uploads/246547cb-e4be-48ef-9930-05804ffea222.png)`,
             backgroundSize: 'cover',
@@ -328,7 +279,7 @@ const Index = () => {
         />
       )}
       
-      <div className={getContainerClass()}>
+      <div className="relative z-10">
         {/* Header */}
         <header 
           className="sticky top-0 z-40 backdrop-blur-md bg-white/90 border-b border-gray-200"
@@ -385,29 +336,6 @@ const Index = () => {
                 Elegant List
               </Button>
             </div>
-
-            {/* Theme Color Buttons - Only show for glass view */}
-            {viewType === 'glass' && (
-              <div className="flex gap-2 items-center flex-wrap">
-                <span className="text-sm text-white/80 font-medium hidden sm:block">Theme:</span>
-                <div className="flex gap-2 flex-wrap">
-                  {themeColors.map((theme) => (
-                    <button
-                      key={theme.name}
-                      onClick={() => setGlassTheme(theme.name as any)}
-                      className={`px-3 py-1.5 rounded-full text-xs font-medium transition-all duration-300 ${theme.bgColor} ${theme.textColor} ${
-                        glassTheme === theme.name 
-                          ? 'scale-110 shadow-lg ring-2 ring-white/50' 
-                          : 'hover:scale-105 opacity-80 hover:opacity-100'
-                      }`}
-                      title={theme.label}
-                    >
-                      {theme.label}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )}
             
             <div className="flex flex-col sm:flex-row gap-4 w-full lg:w-auto">
               <div className="relative flex-1 lg:w-80">
@@ -423,17 +351,28 @@ const Index = () => {
           </div>
 
           {/* Categories */}
-          <div className="flex flex-wrap gap-2 mb-8">
-            {categories.map(category => (
-              <Badge
-                key={category}
-                variant={selectedCategory === category ? 'default' : 'secondary'}
-                className="cursor-pointer px-3 sm:px-4 py-2 rounded-full hover:scale-105 transition-transform text-xs sm:text-sm"
-                onClick={() => setSelectedCategory(category)}
-              >
-                {category}
-              </Badge>
-            ))}
+          <div className="flex flex-wrap gap-3 mb-8">
+            {categories.map(category => {
+              const categoryColor = categoryColors[category as keyof typeof categoryColors];
+              return (
+                <button
+                  key={category}
+                  onClick={() => setSelectedCategory(category)}
+                  className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 border-2 ${
+                    selectedCategory === category 
+                      ? 'text-white shadow-lg scale-105' 
+                      : 'text-gray-700 hover:scale-105 bg-white/80 backdrop-blur-sm'
+                  }`}
+                  style={{
+                    backgroundColor: selectedCategory === category ? categoryColor.hex : 'rgba(255,255,255,0.8)',
+                    borderColor: categoryColor.hex,
+                    color: selectedCategory === category ? 'white' : categoryColor.hex
+                  }}
+                >
+                  {category}
+                </button>
+              );
+            })}
           </div>
 
           {/* Books Grid */}
@@ -449,7 +388,9 @@ const Index = () => {
                 viewType={viewType}
                 onAddToCart={handleAddToCart}
                 onViewDetails={setSelectedBook}
-                glassTheme={glassTheme}
+                glassCardStyle={getGlassCardStyle()}
+                listCardStyle={getListCardStyle(book.category)}
+                badgeStyle={getBadgeStyle(book.category)}
               />
             ))}
           </div>
