@@ -53,6 +53,48 @@ export const BookCard = ({ book, viewType, onAddToCart, onViewDetails, glassThem
         buttonBg: "bg-rose-600/90 hover:bg-rose-700",
         borderColor: "border-rose-300/30 hover:border-rose-300/50",
         badgeBg: "bg-rose-100/90"
+      },
+      amber: {
+        cardBg: "bg-amber-500/20",
+        cardHover: "hover:bg-amber-500/30",
+        buttonBg: "bg-amber-600/90 hover:bg-amber-700",
+        borderColor: "border-amber-300/30 hover:border-amber-300/50",
+        badgeBg: "bg-amber-100/90"
+      },
+      cyan: {
+        cardBg: "bg-cyan-500/20",
+        cardHover: "hover:bg-cyan-500/30",
+        buttonBg: "bg-cyan-600/90 hover:bg-cyan-700",
+        borderColor: "border-cyan-300/30 hover:border-cyan-300/50",
+        badgeBg: "bg-cyan-100/90"
+      },
+      indigo: {
+        cardBg: "bg-indigo-500/20",
+        cardHover: "hover:bg-indigo-500/30",
+        buttonBg: "bg-indigo-600/90 hover:bg-indigo-700",
+        borderColor: "border-indigo-300/30 hover:border-indigo-300/50",
+        badgeBg: "bg-indigo-100/90"
+      },
+      pink: {
+        cardBg: "bg-pink-500/20",
+        cardHover: "hover:bg-pink-500/30",
+        buttonBg: "bg-pink-600/90 hover:bg-pink-700",
+        borderColor: "border-pink-300/30 hover:border-pink-300/50",
+        badgeBg: "bg-pink-100/90"
+      },
+      teal: {
+        cardBg: "bg-teal-500/20",
+        cardHover: "hover:bg-teal-500/30",
+        buttonBg: "bg-teal-600/90 hover:bg-teal-700",
+        borderColor: "border-teal-300/30 hover:border-teal-300/50",
+        badgeBg: "bg-teal-100/90"
+      },
+      orange: {
+        cardBg: "bg-orange-500/20",
+        cardHover: "hover:bg-orange-500/30",
+        buttonBg: "bg-orange-600/90 hover:bg-orange-700",
+        borderColor: "border-orange-300/30 hover:border-orange-300/50",
+        badgeBg: "bg-orange-100/90"
       }
     };
     return themes[glassTheme];

@@ -1,5 +1,6 @@
 
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { BookCard } from '@/components/BookCard';
 import { BookDetailsModal } from '@/components/BookDetailsModal';
 import { CartSidebar } from '@/components/CartSidebar';
@@ -139,12 +140,13 @@ const books: Book[] = [
 ];
 
 const Index = () => {
+  const navigate = useNavigate();
   const [viewType, setViewType] = useState<'glass' | 'list'>('glass');
   const [selectedBook, setSelectedBook] = useState<Book | null>(null);
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
-  const [glassTheme, setGlassTheme] = useState<'blue' | 'purple' | 'emerald' | 'rose'>('blue');
+  const [glassTheme, setGlassTheme] = useState<'blue' | 'purple' | 'emerald' | 'rose' | 'amber' | 'cyan' | 'indigo' | 'pink' | 'teal' | 'orange'>('blue');
   const { toast } = useToast();
 
   const categories = ['All', ...Array.from(new Set(books.map(book => book.category)))];
@@ -234,6 +236,48 @@ const Index = () => {
         cardHover: "hover:bg-rose-500/30",
         buttonBg: "bg-rose-600/90 hover:bg-rose-700",
         borderColor: "border-rose-300/30 hover:border-rose-300/50"
+      },
+      amber: {
+        background: "bg-gradient-to-br from-amber-900 via-yellow-900 to-orange-900",
+        cardBg: "bg-amber-500/20",
+        cardHover: "hover:bg-amber-500/30",
+        buttonBg: "bg-amber-600/90 hover:bg-amber-700",
+        borderColor: "border-amber-300/30 hover:border-amber-300/50"
+      },
+      cyan: {
+        background: "bg-gradient-to-br from-cyan-900 via-blue-900 to-slate-900",
+        cardBg: "bg-cyan-500/20",
+        cardHover: "hover:bg-cyan-500/30",
+        buttonBg: "bg-cyan-600/90 hover:bg-cyan-700",
+        borderColor: "border-cyan-300/30 hover:border-cyan-300/50"
+      },
+      indigo: {
+        background: "bg-gradient-to-br from-indigo-900 via-purple-900 to-blue-900",
+        cardBg: "bg-indigo-500/20",
+        cardHover: "hover:bg-indigo-500/30",
+        buttonBg: "bg-indigo-600/90 hover:bg-indigo-700",
+        borderColor: "border-indigo-300/30 hover:border-indigo-300/50"
+      },
+      pink: {
+        background: "bg-gradient-to-br from-pink-900 via-rose-900 to-red-900",
+        cardBg: "bg-pink-500/20",
+        cardHover: "hover:bg-pink-500/30",
+        buttonBg: "bg-pink-600/90 hover:bg-pink-700",
+        borderColor: "border-pink-300/30 hover:border-pink-300/50"
+      },
+      teal: {
+        background: "bg-gradient-to-br from-teal-900 via-emerald-900 to-green-900",
+        cardBg: "bg-teal-500/20",
+        cardHover: "hover:bg-teal-500/30",
+        buttonBg: "bg-teal-600/90 hover:bg-teal-700",
+        borderColor: "border-teal-300/30 hover:border-teal-300/50"
+      },
+      orange: {
+        background: "bg-gradient-to-br from-orange-900 via-red-900 to-pink-900",
+        cardBg: "bg-orange-500/20",
+        cardHover: "hover:bg-orange-500/30",
+        buttonBg: "bg-orange-600/90 hover:bg-orange-700",
+        borderColor: "border-orange-300/30 hover:border-orange-300/50"
       }
     };
     return themes[glassTheme];
@@ -254,11 +298,21 @@ const Index = () => {
   };
 
   const themeColors = [
-    { name: 'blue', color: 'from-blue-600 to-indigo-600', label: 'Ocean' },
-    { name: 'purple', color: 'from-purple-600 to-violet-600', label: 'Cosmic' },
-    { name: 'emerald', color: 'from-emerald-600 to-teal-600', label: 'Forest' },
-    { name: 'rose', color: 'from-rose-600 to-pink-600', label: 'Sunset' }
+    { name: 'blue', label: 'Ocean', bgColor: 'bg-blue-600', textColor: 'text-white' },
+    { name: 'purple', label: 'Cosmic', bgColor: 'bg-purple-600', textColor: 'text-white' },
+    { name: 'emerald', label: 'Forest', bgColor: 'bg-emerald-600', textColor: 'text-white' },
+    { name: 'rose', label: 'Sunset', bgColor: 'bg-rose-600', textColor: 'text-white' },
+    { name: 'amber', label: 'Golden', bgColor: 'bg-amber-600', textColor: 'text-white' },
+    { name: 'cyan', label: 'Arctic', bgColor: 'bg-cyan-600', textColor: 'text-white' },
+    { name: 'indigo', label: 'Royal', bgColor: 'bg-indigo-600', textColor: 'text-white' },
+    { name: 'pink', label: 'Bloom', bgColor: 'bg-pink-600', textColor: 'text-white' },
+    { name: 'teal', label: 'Marine', bgColor: 'bg-teal-600', textColor: 'text-white' },
+    { name: 'orange', label: 'Flame', bgColor: 'bg-orange-600', textColor: 'text-white' }
   ];
+
+  const handleAdminAccess = () => {
+    navigate('/admin');
+  };
 
   return (
     <div className={getBackgroundClass()}>
@@ -276,7 +330,10 @@ const Index = () => {
       
       <div className={getContainerClass()}>
         {/* Header */}
-        <header className="sticky top-0 z-40 backdrop-blur-md bg-white/90 border-b border-gray-200">
+        <header 
+          className="sticky top-0 z-40 backdrop-blur-md bg-white/90 border-b border-gray-200"
+          onDoubleClick={handleAdminAccess}
+        >
           <div className="container mx-auto px-4 sm:px-6 py-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3 sm:gap-4">
@@ -329,22 +386,24 @@ const Index = () => {
               </Button>
             </div>
 
-            {/* Theme Color Selector - Only show for glass view */}
+            {/* Theme Color Buttons - Only show for glass view */}
             {viewType === 'glass' && (
-              <div className="flex gap-2 items-center">
+              <div className="flex gap-2 items-center flex-wrap">
                 <span className="text-sm text-white/80 font-medium hidden sm:block">Theme:</span>
-                <div className="flex gap-2">
+                <div className="flex gap-2 flex-wrap">
                   {themeColors.map((theme) => (
                     <button
                       key={theme.name}
                       onClick={() => setGlassTheme(theme.name as any)}
-                      className={`w-8 h-8 rounded-full bg-gradient-to-br ${theme.color} border-2 transition-all duration-300 ${
+                      className={`px-3 py-1.5 rounded-full text-xs font-medium transition-all duration-300 ${theme.bgColor} ${theme.textColor} ${
                         glassTheme === theme.name 
-                          ? 'border-white scale-110 shadow-lg' 
-                          : 'border-white/30 hover:border-white/60 hover:scale-105'
+                          ? 'scale-110 shadow-lg ring-2 ring-white/50' 
+                          : 'hover:scale-105 opacity-80 hover:opacity-100'
                       }`}
                       title={theme.label}
-                    />
+                    >
+                      {theme.label}
+                    </button>
                   ))}
                 </div>
               </div>
@@ -405,7 +464,10 @@ const Index = () => {
         </div>
 
         {/* Footer */}
-        <footer className="bg-gray-900 text-white py-12 mt-16">
+        <footer 
+          className="bg-gray-900 text-white py-12 mt-16"
+          onDoubleClick={handleAdminAccess}
+        >
           <div className="container mx-auto px-4 sm:px-6">
             <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-8">
               <div>
