@@ -1,4 +1,3 @@
-
 import { ShoppingCart, Eye, Heart } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -18,7 +17,7 @@ interface BookCardProps {
   viewType: 'glass' | 'list';
   onAddToCart: (book: Book) => void;
   onViewDetails: (book: Book) => void;
-  glassTheme?: 'blue' | 'purple' | 'emerald' | 'rose';
+  glassTheme?: 'blue' | 'purple' | 'emerald' | 'rose' | 'amber' | 'cyan' | 'indigo' | 'pink' | 'teal' | 'orange';
 }
 
 export const BookCard = ({ book, viewType, onAddToCart, onViewDetails, glassTheme = 'blue' }: BookCardProps) => {
