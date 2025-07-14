@@ -6,7 +6,7 @@ import { CartSidebar } from '@/components/CartSidebar';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
-import { Search, Grid3X3, List, Sparkles, MapPin, Phone, Mail } from 'lucide-react';
+import { Search, List, Sparkles, MapPin, Phone, Mail } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 
 interface Book {
@@ -139,11 +139,12 @@ const books: Book[] = [
 ];
 
 const Index = () => {
-  const [viewType, setViewType] = useState<'grid' | 'glass' | 'list'>('grid');
+  const [viewType, setViewType] = useState<'glass' | 'list'>('glass');
   const [selectedBook, setSelectedBook] = useState<Book | null>(null);
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
+  const [glassTheme, setGlassTheme] = useState<'blue' | 'purple' | 'emerald' | 'rose'>('blue');
   const { toast } = useToast();
 
   const categories = ['All', ...Array.from(new Set(books.map(book => book.category)))];
@@ -204,9 +205,43 @@ const Index = () => {
     });
   };
 
+  const getGlassThemeClasses = () => {
+    const themes = {
+      blue: {
+        background: "bg-gradient-to-br from-blue-900 via-indigo-900 to-purple-900",
+        cardBg: "bg-blue-500/20",
+        cardHover: "hover:bg-blue-500/30",
+        buttonBg: "bg-blue-600/90 hover:bg-blue-700",
+        borderColor: "border-blue-300/30 hover:border-blue-300/50"
+      },
+      purple: {
+        background: "bg-gradient-to-br from-purple-900 via-violet-900 to-pink-900",
+        cardBg: "bg-purple-500/20",
+        cardHover: "hover:bg-purple-500/30",
+        buttonBg: "bg-purple-600/90 hover:bg-purple-700",
+        borderColor: "border-purple-300/30 hover:border-purple-300/50"
+      },
+      emerald: {
+        background: "bg-gradient-to-br from-emerald-900 via-teal-900 to-cyan-900",
+        cardBg: "bg-emerald-500/20",
+        cardHover: "hover:bg-emerald-500/30",
+        buttonBg: "bg-emerald-600/90 hover:bg-emerald-700",
+        borderColor: "border-emerald-300/30 hover:border-emerald-300/50"
+      },
+      rose: {
+        background: "bg-gradient-to-br from-rose-900 via-pink-900 to-red-900",
+        cardBg: "bg-rose-500/20",
+        cardHover: "hover:bg-rose-500/30",
+        buttonBg: "bg-rose-600/90 hover:bg-rose-700",
+        borderColor: "border-rose-300/30 hover:border-rose-300/50"
+      }
+    };
+    return themes[glassTheme];
+  };
+
   const getBackgroundClass = () => {
     if (viewType === 'glass') {
-      return "min-h-screen bg-gradient-to-br from-blue-900 via-indigo-900 to-purple-900 relative";
+      return `min-h-screen ${getGlassThemeClasses().background} relative`;
     }
     return "min-h-screen bg-gradient-to-br from-gray-50 to-blue-50";
   };
@@ -217,6 +252,13 @@ const Index = () => {
     }
     return "";
   };
+
+  const themeColors = [
+    { name: 'blue', color: 'from-blue-600 to-indigo-600', label: 'Ocean' },
+    { name: 'purple', color: 'from-purple-600 to-violet-600', label: 'Cosmic' },
+    { name: 'emerald', color: 'from-emerald-600 to-teal-600', label: 'Forest' },
+    { name: 'rose', color: 'from-rose-600 to-pink-600', label: 'Sunset' }
+  ];
 
   return (
     <div className={getBackgroundClass()}>
@@ -235,22 +277,22 @@ const Index = () => {
       <div className={getContainerClass()}>
         {/* Header */}
         <header className="sticky top-0 z-40 backdrop-blur-md bg-white/90 border-b border-gray-200">
-          <div className="container mx-auto px-6 py-4">
+          <div className="container mx-auto px-4 sm:px-6 py-4">
             <div className="flex items-center justify-between">
-              <div className="flex items-center gap-4">
+              <div className="flex items-center gap-3 sm:gap-4">
                 <img 
                   src="/lovable-uploads/b224ad6e-41a1-4608-bd55-02ab3fa3bf60.png" 
                   alt="Al Kahaf Publications" 
-                  className="h-12 w-auto"
+                  className="h-10 sm:h-12 w-auto"
                 />
                 <div>
-                  <h1 className="text-2xl font-bold text-gray-800">Al Kahaf Bookshop</h1>
-                  <p className="text-sm text-gray-600">Islamic Books & Publications</p>
+                  <h1 className="text-lg sm:text-2xl font-bold text-gray-800">Al Kahaf Bookshop</h1>
+                  <p className="text-xs sm:text-sm text-gray-600">Islamic Books & Publications</p>
                 </div>
               </div>
               
-              <div className="flex items-center gap-4">
-                <div className="hidden md:flex items-center gap-3 text-sm text-gray-600">
+              <div className="flex items-center gap-2 sm:gap-4">
+                <div className="hidden lg:flex items-center gap-3 text-sm text-gray-600">
                   <div className="flex items-center gap-1">
                     <MapPin className="w-4 h-4" />
                     <span>Chilimbulu Rd, Lusaka</span>
@@ -266,17 +308,9 @@ const Index = () => {
         </header>
 
         {/* View Toggle & Search */}
-        <div className="container mx-auto px-6 py-8">
+        <div className="container mx-auto px-4 sm:px-6 py-6 sm:py-8">
           <div className="flex flex-col lg:flex-row gap-6 items-start lg:items-center justify-between mb-8">
             <div className="flex flex-wrap gap-3">
-              <Button
-                variant={viewType === 'grid' ? 'default' : 'outline'}
-                onClick={() => setViewType('grid')}
-                className="rounded-full"
-              >
-                <Grid3X3 className="w-4 h-4 mr-2" />
-                Classic Grid
-              </Button>
               <Button
                 variant={viewType === 'glass' ? 'default' : 'outline'}
                 onClick={() => setViewType('glass')}
@@ -294,6 +328,27 @@ const Index = () => {
                 Elegant List
               </Button>
             </div>
+
+            {/* Theme Color Selector - Only show for glass view */}
+            {viewType === 'glass' && (
+              <div className="flex gap-2 items-center">
+                <span className="text-sm text-white/80 font-medium hidden sm:block">Theme:</span>
+                <div className="flex gap-2">
+                  {themeColors.map((theme) => (
+                    <button
+                      key={theme.name}
+                      onClick={() => setGlassTheme(theme.name as any)}
+                      className={`w-8 h-8 rounded-full bg-gradient-to-br ${theme.color} border-2 transition-all duration-300 ${
+                        glassTheme === theme.name 
+                          ? 'border-white scale-110 shadow-lg' 
+                          : 'border-white/30 hover:border-white/60 hover:scale-105'
+                      }`}
+                      title={theme.label}
+                    />
+                  ))}
+                </div>
+              </div>
+            )}
             
             <div className="flex flex-col sm:flex-row gap-4 w-full lg:w-auto">
               <div className="relative flex-1 lg:w-80">
@@ -314,7 +369,7 @@ const Index = () => {
               <Badge
                 key={category}
                 variant={selectedCategory === category ? 'default' : 'secondary'}
-                className="cursor-pointer px-4 py-2 rounded-full hover:scale-105 transition-transform"
+                className="cursor-pointer px-3 sm:px-4 py-2 rounded-full hover:scale-105 transition-transform text-xs sm:text-sm"
                 onClick={() => setSelectedCategory(category)}
               >
                 {category}
@@ -323,7 +378,7 @@ const Index = () => {
           </div>
 
           {/* Books Grid */}
-          <div className={`grid gap-6 ${
+          <div className={`grid gap-4 sm:gap-6 ${
             viewType === 'list' 
               ? 'grid-cols-1' 
               : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4'
@@ -335,33 +390,34 @@ const Index = () => {
                 viewType={viewType}
                 onAddToCart={handleAddToCart}
                 onViewDetails={setSelectedBook}
+                glassTheme={glassTheme}
               />
             ))}
           </div>
 
           {filteredBooks.length === 0 && (
             <div className="text-center py-16">
-              <div className="text-6xl mb-4">📚</div>
-              <h3 className="text-xl font-semibold text-gray-600 mb-2">No books found</h3>
-              <p className="text-gray-500">Try adjusting your search or category filter</p>
+              <div className="text-4xl sm:text-6xl mb-4">📚</div>
+              <h3 className="text-lg sm:text-xl font-semibold text-gray-600 mb-2">No books found</h3>
+              <p className="text-sm sm:text-base text-gray-500">Try adjusting your search or category filter</p>
             </div>
           )}
         </div>
 
         {/* Footer */}
         <footer className="bg-gray-900 text-white py-12 mt-16">
-          <div className="container mx-auto px-6">
-            <div className="grid md:grid-cols-3 gap-8">
+          <div className="container mx-auto px-4 sm:px-6">
+            <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-8">
               <div>
                 <div className="flex items-center gap-3 mb-4">
                   <img 
                     src="/lovable-uploads/b224ad6e-41a1-4608-bd55-02ab3fa3bf60.png" 
                     alt="Al Kahaf Publications" 
-                    className="h-10 w-auto"
+                    className="h-8 sm:h-10 w-auto"
                   />
                   <div>
-                    <h3 className="font-bold text-lg">Al Kahaf Bookshop</h3>
-                    <p className="text-sm text-gray-400">Islamic Books & Publications</p>
+                    <h3 className="font-bold text-base sm:text-lg">Al Kahaf Bookshop</h3>
+                    <p className="text-xs sm:text-sm text-gray-400">Islamic Books & Publications</p>
                   </div>
                 </div>
                 <p className="text-gray-400 text-sm">
@@ -400,7 +456,7 @@ const Index = () => {
             </div>
             
             <div className="border-t border-gray-800 mt-8 pt-8 text-center text-sm text-gray-400">
-              <p>&copy; 2024 Al Kahaf Publications. All rights reserved.</p>
+              <p>&copy; 2025 Al Kahaf Publications. All rights reserved.</p>
             </div>
           </div>
         </footer>
