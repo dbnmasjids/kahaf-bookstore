@@ -25,14 +25,37 @@ export const CartSidebar = ({ cartItems, onUpdateQuantity, onRemoveItem, onCheck
 
   const formatPrice = (price: number) => `ZMW ${price.toLocaleString()}`;
 
+  // Mature blue color to match the site theme
+  const matureBlue = '#4A5C7A';
+  const matureBlueHover = '#5A6B89';
+
   return (
     <Sheet>
       <SheetTrigger asChild>
-        <Button className="fixed top-6 right-6 z-50 rounded-full bg-blue-600 hover:bg-blue-700 shadow-lg">
+        <Button 
+          className="fixed top-6 right-6 z-50 rounded-full shadow-lg"
+          style={{
+            backgroundColor: matureBlue,
+            color: 'white'
+          }}
+          onMouseEnter={(e) => {
+            e.currentTarget.style.backgroundColor = matureBlueHover;
+          }}
+          onMouseLeave={(e) => {
+            e.currentTarget.style.backgroundColor = matureBlue;
+          }}
+        >
           <ShoppingCart className="w-5 h-5 mr-2" />
           Cart
           {itemCount > 0 && (
-            <Badge variant="secondary" className="ml-2 bg-white text-blue-600">
+            <Badge 
+              variant="secondary" 
+              className="ml-2"
+              style={{
+                backgroundColor: 'white',
+                color: matureBlue
+              }}
+            >
               {itemCount}
             </Badge>
           )}
@@ -60,7 +83,7 @@ export const CartSidebar = ({ cartItems, onUpdateQuantity, onRemoveItem, onCheck
                 </div>
                 <div className="flex-1">
                   <h4 className="font-medium text-gray-800 mb-1 text-sm">{item.title}</h4>
-                  <p className="text-blue-600 font-semibold mb-2">{formatPrice(item.price)}</p>
+                  <p className="font-semibold mb-2" style={{ color: matureBlue }}>{formatPrice(item.price)}</p>
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
                       <Button
@@ -98,7 +121,10 @@ export const CartSidebar = ({ cartItems, onUpdateQuantity, onRemoveItem, onCheck
         
         {cartItems.length > 0 && (
           <div className="mt-6 pt-6 border-t">
-            <div className="bg-blue-50 rounded-2xl p-4 mb-4">
+            <div 
+              className="rounded-2xl p-4 mb-4"
+              style={{ backgroundColor: `${matureBlue}10` }}
+            >
               <div className="flex justify-between items-center mb-2">
                 <span className="text-gray-600">Subtotal:</span>
                 <span className="font-semibold">{formatPrice(total)}</span>
@@ -111,7 +137,10 @@ export const CartSidebar = ({ cartItems, onUpdateQuantity, onRemoveItem, onCheck
               </div>
               <div className="border-t pt-2 flex justify-between items-center">
                 <span className="text-lg font-bold">Total:</span>
-                <span className="text-xl font-bold text-blue-600">
+                <span 
+                  className="text-xl font-bold"
+                  style={{ color: matureBlue }}
+                >
                   {formatPrice(total + (total >= 500 ? 0 : 50))}
                 </span>
               </div>
@@ -119,8 +148,17 @@ export const CartSidebar = ({ cartItems, onUpdateQuantity, onRemoveItem, onCheck
             
             <Button
               onClick={onCheckout}
-              className="w-full rounded-2xl bg-blue-600 hover:bg-blue-700 text-white py-4 text-lg font-medium"
+              className="w-full rounded-2xl text-white py-4 text-lg font-medium"
               size="lg"
+              style={{
+                backgroundColor: matureBlue
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.backgroundColor = matureBlueHover;
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.backgroundColor = matureBlue;
+              }}
             >
               Proceed to Checkout
             </Button>

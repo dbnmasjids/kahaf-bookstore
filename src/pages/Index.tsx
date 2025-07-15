@@ -148,18 +148,17 @@ const Index = () => {
   const [showQuickLinksModal, setShowQuickLinksModal] = useState<string | null>(null);
   const { toast } = useToast();
 
-  // Category color mapping with darker shades
   const categoryColors = {
-    'All': { hex: '#4B4E52', name: 'Ink Charcoal', dark: '#2A2D30', darker: '#1A1D20' },
-    'Spirituality': { hex: '#A89DA5', name: 'Dusty Lavender', dark: '#6B5F65', darker: '#4B3F45' },
-    'Biography': { hex: '#6B7A8F', name: 'Slate Blue', dark: '#3E4A5C', darker: '#2E3A4C' },
-    'Inspiration': { hex: '#A8B5A2', name: 'Sage Green', dark: '#6B7862', darker: '#4B5842' },
-    'Memoir': { hex: '#B9A39B', name: 'Warm Taupe', dark: '#7C655B', darker: '#5C453B' },
-    'Parenting': { hex: '#D8C1B2', name: 'Powder Blush', dark: '#9B8472', darker: '#7B6452' },
-    'Children': { hex: '#A7BFD6', name: 'Soft Cornflower', dark: '#6A7F96', darker: '#4A5F76' },
-    'Family': { hex: '#D6A77A', name: 'Muted Coral', dark: '#996E3A', darker: '#794E2A' },
-    'History': { hex: '#B5B39E', name: 'Olive Mist', dark: '#78765E', darker: '#58563E' },
-    'Theology': { hex: '#6B645E', name: 'Warm Graphite', dark: '#3E3A36', darker: '#2E2A26' }
+    'All': { hex: '#4A5C7A', name: 'Mature Steel', dark: '#3A4C6A', darker: '#2A3C5A' },
+    'Spirituality': { hex: '#8B7C93', name: 'Muted Lavender', dark: '#6B5C73', darker: '#4B3C53' },
+    'Biography': { hex: '#5D6B7E', name: 'Sophisticated Slate', dark: '#4D5B6E', darker: '#3D4B5E' },
+    'Inspiration': { hex: '#7A8B6F', name: 'Refined Sage', dark: '#6A7B5F', darker: '#5A6B4F' },
+    'Memoir': { hex: '#9B8079', name: 'Warm Stone', dark: '#8B7069', darker: '#7B6059' },
+    'Parenting': { hex: '#C4A590', name: 'Soft Camel', dark: '#B49580', darker: '#A48570' },
+    'Children': { hex: '#8BA4C4', name: 'Gentle Blue', dark: '#7B94B4', darker: '#6B84A4' },
+    'Family': { hex: '#B8956B', name: 'Earthy Gold', dark: '#A8855B', darker: '#98754B' },
+    'History': { hex: '#999580', name: 'Muted Olive', dark: '#898570', darker: '#797560' },
+    'Theology': { hex: '#6B645E', name: 'Warm Graphite', dark: '#5B5450', darker: '#4B4440' }
   };
 
   const categories = ['All', ...Array.from(new Set(books.map(book => book.category)))];
@@ -224,7 +223,7 @@ const Index = () => {
     if (viewType === 'glass') {
       const selectedColor = categoryColors[selectedCategory as keyof typeof categoryColors];
       return {
-        background: `linear-gradient(135deg, ${selectedColor.darker}40, ${selectedColor.darker}60, ${selectedColor.darker}80)`,
+        background: `linear-gradient(135deg, ${selectedColor.darker}60, ${selectedColor.darker}80, ${selectedColor.hex}40)`,
         minHeight: '100vh'
       };
     }
@@ -235,7 +234,7 @@ const Index = () => {
     if (viewType === 'glass') {
       const selectedColor = categoryColors[selectedCategory as keyof typeof categoryColors];
       return {
-        backgroundColor: `${selectedColor.hex}25`,
+        backgroundColor: `${selectedColor.hex}15`,
         backdropFilter: 'blur(20px)',
         border: `2px solid ${selectedColor.hex}`,
         color: selectedColor.dark
@@ -403,7 +402,6 @@ For questions about these terms, contact us at info@alkahafbooks.zm`
       )}
       
       <div className="relative z-10">
-        {/* Header */}
         <header 
           className="sticky top-0 z-40 backdrop-blur-md bg-white/90 border-b border-gray-200"
           onDoubleClick={handleAdminAccess}
@@ -438,7 +436,6 @@ For questions about these terms, contact us at info@alkahafbooks.zm`
           </div>
         </header>
 
-        {/* View Toggle & Search */}
         <div className="container mx-auto px-4 sm:px-6 py-6 sm:py-8">
           <div className="flex flex-col lg:flex-row gap-6 items-start lg:items-center justify-between mb-8">
             <div className="flex flex-wrap gap-3">
@@ -473,7 +470,6 @@ For questions about these terms, contact us at info@alkahafbooks.zm`
             </div>
           </div>
 
-          {/* Categories - Updated Button Design */}
           <div className="flex flex-wrap gap-3 mb-8">
             {categories.map(category => {
               const categoryColor = categoryColors[category as keyof typeof categoryColors];
@@ -484,30 +480,22 @@ For questions about these terms, contact us at info@alkahafbooks.zm`
                   onClick={() => setSelectedCategory(category)}
                   className={`px-6 py-3 rounded-full text-sm font-medium transition-all duration-300 border-2 hover:scale-105 ${
                     isSelected 
-                      ? 'scale-105 shadow-lg text-white' 
-                      : 'bg-white/90 backdrop-blur-sm hover:shadow-md hover:text-white'
+                      ? 'scale-105 shadow-lg' 
+                      : 'shadow-md hover:shadow-lg'
                   }`}
                   style={{
-                    backgroundColor: isSelected ? categoryColor.dark : 'rgba(255,255,255,0.9)',
+                    backgroundColor: isSelected ? 'white' : categoryColor.dark,
                     borderColor: categoryColor.hex,
-                    color: isSelected ? 'white' : categoryColor.dark,
-                    ...(isSelected ? {} : {
-                      ':hover': {
-                        backgroundColor: categoryColor.dark,
-                        color: 'white'
-                      }
-                    })
+                    color: isSelected ? categoryColor.dark : 'white',
                   }}
                   onMouseEnter={(e) => {
                     if (!isSelected) {
-                      e.currentTarget.style.backgroundColor = categoryColor.dark;
-                      e.currentTarget.style.color = 'white';
+                      e.currentTarget.style.backgroundColor = `${categoryColor.hex}60`;
                     }
                   }}
                   onMouseLeave={(e) => {
                     if (!isSelected) {
-                      e.currentTarget.style.backgroundColor = 'rgba(255,255,255,0.9)';
-                      e.currentTarget.style.color = categoryColor.dark;
+                      e.currentTarget.style.backgroundColor = categoryColor.dark;
                     }
                   }}
                 >
@@ -517,7 +505,6 @@ For questions about these terms, contact us at info@alkahafbooks.zm`
             })}
           </div>
 
-          {/* Books Grid */}
           <div className={`grid gap-4 sm:gap-6 ${
             viewType === 'list' 
               ? 'grid-cols-1' 
@@ -531,8 +518,9 @@ For questions about these terms, contact us at info@alkahafbooks.zm`
                 onAddToCart={handleAddToCart}
                 onViewDetails={setSelectedBook}
                 glassCardStyle={getGlassCardStyle()}
-                listCardStyle={getListCardStyle(book.category)}
-                badgeStyle={getBadgeStyle(book.category)}
+                listCardStyle={{}}
+                badgeStyle={{}}
+                categoryColor={categoryColors[book.category as keyof typeof categoryColors]}
               />
             ))}
           </div>
@@ -546,7 +534,6 @@ For questions about these terms, contact us at info@alkahafbooks.zm`
           )}
         </div>
 
-        {/* Footer */}
         <footer 
           className="bg-gray-900 text-white py-12 mt-16"
           onDoubleClick={handleAdminAccess}
@@ -611,7 +598,6 @@ For questions about these terms, contact us at info@alkahafbooks.zm`
         </footer>
       </div>
 
-      {/* Quick Links Modal */}
       {showQuickLinksModal && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
           <div className="bg-white rounded-2xl max-w-2xl w-full max-h-[80vh] overflow-y-auto">
@@ -635,7 +621,6 @@ For questions about these terms, contact us at info@alkahafbooks.zm`
         </div>
       )}
 
-      {/* Modals & Sidebars */}
       <BookDetailsModal
         book={selectedBook}
         isOpen={!!selectedBook}
