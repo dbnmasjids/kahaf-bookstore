@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { AdminApiPanel } from '@/components/AdminApiPanel';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
@@ -48,6 +49,7 @@ const AdminPanel = () => {
   const [multiColorMode, setMultiColorMode] = useState(true);
   const [defaultTheme, setDefaultTheme] = useState('Ink Charcoal');
   const [dragActive, setDragActive] = useState(false);
+  const [showApiPanel, setShowApiPanel] = useState(false);
   
   // Category color mapping with darker shades
   const categoryColors = {
@@ -357,8 +359,12 @@ const AdminPanel = () => {
     { month: 'Jun', sales: 55, views: 125 }
   ];
 
+  const handleHeaderDoubleClick = () => {
+    setShowApiPanel(true);
+  };
+
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-blue-50 font-poppins" style={{ fontFamily: "'Poppins', sans-serif" }}>
+    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-blue-50" style={{ fontFamily: "'Poppins', -apple-system, BlinkMacSystemFont, sans-serif" }}>
       <div className="max-w-7xl mx-auto p-4">
         {/* Header */}
         <div className="bg-white rounded-2xl shadow-lg p-6 mb-6">
@@ -368,7 +374,10 @@ const AdminPanel = () => {
                 <ArrowLeft className="w-4 h-4 mr-2" />
                 Back to Home
               </Button>
-              <div className="flex items-center gap-3">
+              <div 
+                className="flex items-center gap-3 cursor-pointer"
+                onDoubleClick={handleHeaderDoubleClick}
+              >
                 <img 
                   src="/lovable-uploads/b224ad6e-41a1-4608-bd55-02ab3fa3bf60.png" 
                   alt="Al Kahaf Publications" 
@@ -382,21 +391,26 @@ const AdminPanel = () => {
             </div>
             
             {/* Enhanced Smart Time Block */}
-            <div className="bg-gradient-to-br from-indigo-50 via-blue-50 to-purple-50 rounded-2xl p-6 border border-indigo-100 shadow-md">
-              <div className="flex items-center gap-2 mb-2">
-                <Clock className="w-5 h-5 text-indigo-600" />
-                <span className="text-sm font-semibold text-indigo-800 tracking-wide">Current Time</span>
+            <div className="bg-gradient-to-br from-indigo-50 via-blue-50 to-purple-50 rounded-3xl p-8 border-2 border-indigo-200 shadow-xl backdrop-blur-sm">
+              <div className="flex items-center gap-3 mb-3">
+                <div className="p-2 bg-indigo-100 rounded-full">
+                  <Clock className="w-5 h-5 text-indigo-700" />
+                </div>
+                <span className="text-sm font-bold text-indigo-900 tracking-wider uppercase">Current Time</span>
               </div>
-              <div className="text-3xl font-mono font-black text-indigo-900 tracking-tight leading-none mb-1">
+              <div className="text-4xl font-black text-indigo-900 tracking-tighter leading-none mb-2" style={{ fontFamily: "'Poppins', monospace" }}>
                 {formatTime(currentTime)}
               </div>
-              <div className="text-xs text-indigo-600 font-medium tracking-wide">
+              <div className="text-sm text-indigo-700 font-semibold tracking-wide">
                 {currentTime.toLocaleDateString('en-GB', { 
-                  weekday: 'short', 
+                  weekday: 'long', 
                   day: 'numeric', 
-                  month: 'short', 
+                  month: 'long', 
                   year: 'numeric' 
                 })}
+              </div>
+              <div className="mt-2 px-3 py-1 bg-indigo-100 rounded-full text-xs text-indigo-800 font-medium text-center">
+                Live Updates
               </div>
             </div>
           </div>
@@ -1055,13 +1069,19 @@ const AdminPanel = () => {
       </div>
       
       {/* Admin Panel Footer */}
-      <footer className="bg-gray-900 text-white py-8 mt-16">
+      <footer className="bg-gray-900 text-white py-8 mt-16 rounded-2xl">
         <div className="max-w-7xl mx-auto px-4">
           <div className="text-center text-sm text-gray-400">
             <p>&copy; 2025 Al Kahaf Bookstore. Admin Panel.</p>
           </div>
         </div>
       </footer>
+
+      {/* API Panel */}
+      <AdminApiPanel 
+        isOpen={showApiPanel} 
+        onClose={() => setShowApiPanel(false)} 
+      />
     </div>
   );
 };

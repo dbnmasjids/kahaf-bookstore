@@ -49,7 +49,7 @@ export const BookCard = ({
               <h3 className="text-lg sm:text-xl font-semibold text-gray-800 mb-2 truncate">{book.title}</h3>
               <Badge 
                 variant="secondary" 
-                className="self-start sm:ml-2 text-xs border"
+                className="self-start sm:ml-2 text-xs border font-medium"
                 style={badgeStyle}
               >
                 {book.category}
@@ -66,14 +66,14 @@ export const BookCard = ({
                   variant="outline"
                   size="sm"
                   onClick={() => onViewDetails(book)}
-                  className="rounded-full flex-1 sm:flex-none"
+                  className="rounded-full flex-1 sm:flex-none border-blue-600 text-blue-600 hover:bg-blue-600 hover:text-white"
                 >
                   <Eye className="w-4 h-4 mr-1" />
                   View
                 </Button>
                 <Button
                   onClick={() => onAddToCart(book)}
-                  className="rounded-full bg-blue-600 hover:bg-blue-700 flex-1 sm:flex-none"
+                  className="rounded-full bg-blue-700 hover:bg-blue-800 flex-1 sm:flex-none"
                   size="sm"
                 >
                   <ShoppingCart className="w-4 h-4 mr-1" />
@@ -101,7 +101,7 @@ export const BookCard = ({
           </div>
           <Badge 
             variant="secondary" 
-            className="mb-2 text-gray-700 text-xs backdrop-blur-sm"
+            className="mb-2 text-gray-700 text-xs backdrop-blur-sm font-medium"
             style={{ backgroundColor: 'rgba(255,255,255,0.2)', color: 'white' }}
           >
             {book.category}

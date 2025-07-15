@@ -145,20 +145,21 @@ const Index = () => {
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
+  const [showQuickLinksModal, setShowQuickLinksModal] = useState<string | null>(null);
   const { toast } = useToast();
 
   // Category color mapping with darker shades
   const categoryColors = {
-    'All': { hex: '#4B4E52', name: 'Ink Charcoal', dark: '#2A2D30' },
-    'Spirituality': { hex: '#A89DA5', name: 'Dusty Lavender', dark: '#6B5F65' },
-    'Biography': { hex: '#6B7A8F', name: 'Slate Blue', dark: '#3E4A5C' },
-    'Inspiration': { hex: '#A8B5A2', name: 'Sage Green', dark: '#6B7862' },
-    'Memoir': { hex: '#B9A39B', name: 'Warm Taupe', dark: '#7C655B' },
-    'Parenting': { hex: '#D8C1B2', name: 'Powder Blush', dark: '#9B8472' },
-    'Children': { hex: '#A7BFD6', name: 'Soft Cornflower', dark: '#6A7F96' },
-    'Family': { hex: '#D6A77A', name: 'Muted Coral', dark: '#996E3A' },
-    'History': { hex: '#B5B39E', name: 'Olive Mist', dark: '#78765E' },
-    'Theology': { hex: '#6B645E', name: 'Warm Graphite', dark: '#3E3A36' }
+    'All': { hex: '#4B4E52', name: 'Ink Charcoal', dark: '#2A2D30', darker: '#1A1D20' },
+    'Spirituality': { hex: '#A89DA5', name: 'Dusty Lavender', dark: '#6B5F65', darker: '#4B3F45' },
+    'Biography': { hex: '#6B7A8F', name: 'Slate Blue', dark: '#3E4A5C', darker: '#2E3A4C' },
+    'Inspiration': { hex: '#A8B5A2', name: 'Sage Green', dark: '#6B7862', darker: '#4B5842' },
+    'Memoir': { hex: '#B9A39B', name: 'Warm Taupe', dark: '#7C655B', darker: '#5C453B' },
+    'Parenting': { hex: '#D8C1B2', name: 'Powder Blush', dark: '#9B8472', darker: '#7B6452' },
+    'Children': { hex: '#A7BFD6', name: 'Soft Cornflower', dark: '#6A7F96', darker: '#4A5F76' },
+    'Family': { hex: '#D6A77A', name: 'Muted Coral', dark: '#996E3A', darker: '#794E2A' },
+    'History': { hex: '#B5B39E', name: 'Olive Mist', dark: '#78765E', darker: '#58563E' },
+    'Theology': { hex: '#6B645E', name: 'Warm Graphite', dark: '#3E3A36', darker: '#2E2A26' }
   };
 
   const categories = ['All', ...Array.from(new Set(books.map(book => book.category)))];
@@ -223,7 +224,7 @@ const Index = () => {
     if (viewType === 'glass') {
       const selectedColor = categoryColors[selectedCategory as keyof typeof categoryColors];
       return {
-        background: `linear-gradient(135deg, ${selectedColor.dark}15, ${selectedColor.dark}25, ${selectedColor.dark}35)`,
+        background: `linear-gradient(135deg, ${selectedColor.darker}40, ${selectedColor.darker}60, ${selectedColor.darker}80)`,
         minHeight: '100vh'
       };
     }
@@ -234,9 +235,10 @@ const Index = () => {
     if (viewType === 'glass') {
       const selectedColor = categoryColors[selectedCategory as keyof typeof categoryColors];
       return {
-        backgroundColor: `${selectedColor.hex}20`,
+        backgroundColor: `${selectedColor.hex}25`,
         backdropFilter: 'blur(20px)',
-        border: `1px solid ${selectedColor.hex}30`
+        border: `2px solid ${selectedColor.hex}`,
+        color: selectedColor.dark
       };
     }
     return {};
@@ -246,6 +248,7 @@ const Index = () => {
     const categoryColor = categoryColors[category as keyof typeof categoryColors];
     return {
       border: `2px solid ${categoryColor.hex}`,
+      backgroundColor: `${categoryColor.hex}08`
     };
   };
 
@@ -253,13 +256,133 @@ const Index = () => {
     const categoryColor = categoryColors[category as keyof typeof categoryColors];
     return {
       backgroundColor: `${categoryColor.hex}20`,
-      color: categoryColor.dark,
-      borderColor: `${categoryColor.hex}40`
+      color: categoryColor.darker,
+      borderColor: `${categoryColor.hex}60`,
+      border: `1px solid ${categoryColor.hex}60`
     };
   };
 
   const handleAdminAccess = () => {
     navigate('/admin');
+  };
+
+  const getQuickLinkContent = (link: string) => {
+    const content = {
+      'About Us': {
+        title: 'About Al Kahaf Bookstore',
+        content: `Al Kahaf Bookstore is Zambia's premier destination for authentic Islamic literature and educational materials. Founded with the vision of spreading knowledge and promoting spiritual growth, we curate a comprehensive collection of books covering Islamic theology, history, biographies, family guidance, and children's literature.
+
+Our mission is to make quality Islamic texts accessible to the Zambian Muslim community and beyond. We believe that knowledge is a light that illuminates the path to understanding, and through our carefully selected books, we aim to support spiritual development, family values, and educational excellence.
+
+Located in the heart of Lusaka on Chilimbulu Road, Al Kahaf Bookstore serves as more than just a bookshop – it's a community hub where knowledge seekers can find resources that enrich their faith, understanding, and daily practice.`
+      },
+      'Shipping Info': {
+        title: 'Shipping Information',
+        content: `We offer reliable shipping services across Zambia and selected international destinations.
+
+**Domestic Shipping (Within Zambia):**
+- Lusaka Metro Area: ZMW 25 (1-2 business days)
+- Other Major Cities: ZMW 45 (2-4 business days)
+- Rural Areas: ZMW 65 (3-7 business days)
+- Free shipping on orders over ZMW 500
+
+**International Shipping:**
+- SADC Countries: Starting from ZMW 150 (5-10 business days)
+- Other International: Contact us for quote
+
+**Processing Time:**
+- Orders are typically processed within 1-2 business days
+- Special orders may take 3-5 business days
+
+**Packaging:**
+All books are carefully packaged to ensure they arrive in perfect condition, with protective wrapping and secure boxing.`
+      },
+      'Return Policy': {
+        title: 'Return & Exchange Policy',
+        content: `We want you to be completely satisfied with your purchase from Al Kahaf Bookstore.
+
+**Return Eligibility:**
+- Items can be returned within 14 days of delivery
+- Books must be in original condition (unread, unmarked)
+- Original packaging and receipt required
+
+**Return Process:**
+1. Contact us within 14 days of delivery
+2. Package items securely with original materials
+3. Include copy of purchase receipt
+4. Ship to our returns address (provided upon request)
+
+**Refunds:**
+- Full refund issued within 5-7 business days after inspection
+- Return shipping costs are customer's responsibility unless item was damaged/defective
+- Refunds processed to original payment method
+
+**Exchanges:**
+- Available for defective or damaged items
+- We cover return and replacement shipping for our errors`
+      },
+      'Privacy Policy': {
+        title: 'Privacy Policy',
+        content: `Al Kahaf Bookstore is committed to protecting your privacy and personal information.
+
+**Information We Collect:**
+- Contact details (name, email, phone, address) for order processing
+- Payment information (securely processed, not stored)
+- Browsing preferences to improve your experience
+
+**How We Use Your Information:**
+- Process and fulfill your orders
+- Communicate about your purchases and account
+- Send promotional materials (with your consent)
+- Improve our services and website functionality
+
+**Information Sharing:**
+- We never sell or rent your personal information
+- Information shared only with trusted shipping partners for delivery
+- Legal compliance when required by law
+
+**Data Security:**
+- Industry-standard encryption for all sensitive data
+- Secure payment processing through certified providers
+- Regular security audits and updates
+
+**Your Rights:**
+- Access, update, or delete your personal information
+- Opt-out of marketing communications
+- Request data portability or correction`
+      },
+      'Terms of Service': {
+        title: 'Terms of Service',
+        content: `Welcome to Al Kahaf Bookstore. By using our services, you agree to these terms.
+
+**Use of Service:**
+- Our website and services are for personal, non-commercial use
+- You must provide accurate information when making purchases
+- Prohibited uses include fraud, spam, or illegal activities
+
+**Orders and Payment:**
+- All prices are in Zambian Kwacha (ZMW) unless specified
+- Payment required at time of order
+- We reserve the right to cancel orders for any reason
+
+**Intellectual Property:**
+- All content on our website is our property or used with permission
+- Product descriptions and images are for reference only
+- Authors and publishers retain rights to book content
+
+**Limitation of Liability:**
+- We provide books "as is" without warranty beyond publisher guarantees
+- Not liable for indirect, incidental, or consequential damages
+- Maximum liability limited to purchase price of items
+
+**Governing Law:**
+These terms are governed by the laws of the Republic of Zambia.
+
+**Contact:**
+For questions about these terms, contact us at info@alkahafbooks.zm`
+      }
+    };
+    return content[link as keyof typeof content] || { title: link, content: 'Information coming soon.' };
   };
 
   return (
@@ -350,41 +473,46 @@ const Index = () => {
             </div>
           </div>
 
-          {/* Categories - New Hover-Only Button Design */}
+          {/* Categories - Updated Button Design */}
           <div className="flex flex-wrap gap-3 mb-8">
             {categories.map(category => {
               const categoryColor = categoryColors[category as keyof typeof categoryColors];
+              const isSelected = selectedCategory === category;
               return (
-                <div key={category} className="group relative">
-                  <button
-                    onClick={() => setSelectedCategory(category)}
-                    className={`px-6 py-3 rounded-full text-sm font-medium transition-all duration-300 border-2 hover:scale-105 ${
-                      selectedCategory === category 
-                        ? 'scale-105 shadow-lg' 
-                        : 'bg-white/80 backdrop-blur-sm hover:shadow-md'
-                    }`}
-                    style={{
-                      backgroundColor: selectedCategory === category ? categoryColor.dark : 'rgba(255,255,255,0.8)',
-                      borderColor: categoryColor.hex,
-                      color: selectedCategory === category ? 'white' : categoryColor.dark
-                    }}
-                  >
-                    {category}
-                  </button>
-                  
-                  {/* Hover-only buttons */}
-                  <div 
-                    className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none rounded-full"
-                    style={{
-                      backgroundColor: categoryColor.dark,
-                      color: 'white'
-                    }}
-                  >
-                    <div className="flex items-center justify-center h-full px-6 py-3 text-sm font-medium">
-                      {category}
-                    </div>
-                  </div>
-                </div>
+                <button
+                  key={category}
+                  onClick={() => setSelectedCategory(category)}
+                  className={`px-6 py-3 rounded-full text-sm font-medium transition-all duration-300 border-2 hover:scale-105 ${
+                    isSelected 
+                      ? 'scale-105 shadow-lg text-white' 
+                      : 'bg-white/90 backdrop-blur-sm hover:shadow-md hover:text-white'
+                  }`}
+                  style={{
+                    backgroundColor: isSelected ? categoryColor.dark : 'rgba(255,255,255,0.9)',
+                    borderColor: categoryColor.hex,
+                    color: isSelected ? 'white' : categoryColor.dark,
+                    ...(isSelected ? {} : {
+                      ':hover': {
+                        backgroundColor: categoryColor.dark,
+                        color: 'white'
+                      }
+                    })
+                  }}
+                  onMouseEnter={(e) => {
+                    if (!isSelected) {
+                      e.currentTarget.style.backgroundColor = categoryColor.dark;
+                      e.currentTarget.style.color = 'white';
+                    }
+                  }}
+                  onMouseLeave={(e) => {
+                    if (!isSelected) {
+                      e.currentTarget.style.backgroundColor = 'rgba(255,255,255,0.9)';
+                      e.currentTarget.style.color = categoryColor.dark;
+                    }
+                  }}
+                >
+                  {category}
+                </button>
               );
             })}
           </div>
@@ -463,11 +591,15 @@ const Index = () => {
               <div>
                 <h4 className="font-semibold mb-4">Quick Links</h4>
                 <div className="space-y-2 text-sm text-gray-400">
-                  <p>About Us</p>
-                  <p>Shipping Info</p>
-                  <p>Return Policy</p>
-                  <p>Privacy Policy</p>
-                  <p>Terms of Service</p>
+                  {['About Us', 'Shipping Info', 'Return Policy', 'Privacy Policy', 'Terms of Service'].map((link) => (
+                    <button
+                      key={link}
+                      onClick={() => setShowQuickLinksModal(link)}
+                      className="block text-left hover:text-white transition-colors cursor-pointer"
+                    >
+                      {link}
+                    </button>
+                  ))}
                 </div>
               </div>
             </div>
@@ -478,6 +610,30 @@ const Index = () => {
           </div>
         </footer>
       </div>
+
+      {/* Quick Links Modal */}
+      {showQuickLinksModal && (
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+          <div className="bg-white rounded-2xl max-w-2xl w-full max-h-[80vh] overflow-y-auto">
+            <div className="p-6">
+              <div className="flex justify-between items-center mb-4">
+                <h2 className="text-2xl font-bold text-gray-800">
+                  {getQuickLinkContent(showQuickLinksModal).title}
+                </h2>
+                <button
+                  onClick={() => setShowQuickLinksModal(null)}
+                  className="text-gray-500 hover:text-gray-700 text-2xl"
+                >
+                  ×
+                </button>
+              </div>
+              <div className="prose text-gray-600 text-sm leading-relaxed whitespace-pre-line">
+                {getQuickLinkContent(showQuickLinksModal).content}
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Modals & Sidebars */}
       <BookDetailsModal
