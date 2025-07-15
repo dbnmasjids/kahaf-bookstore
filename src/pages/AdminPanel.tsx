@@ -1,16 +1,53 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Textarea } from '@/components/ui/textarea';
-import { Switch } from '@/components/ui/switch';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { ArrowLeft, Plus, Edit, Trash2, Save, Clock, Calendar, Users, BookOpen, TrendingUp, Palette, DollarSign, Eye, ShoppingCart } from 'lucide-react';
+import { 
+  ArrowLeft, 
+  Plus, 
+  Edit, 
+  Trash2, 
+  Save, 
+  X, 
+  Upload,
+  FolderOpen,
+  Clock,
+  BookOpen,
+  TrendingUp,
+  Users,
+  DollarSign
+} from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
-import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, PieChart, Pie, Cell, LineChart, Line, ResponsiveContainer } from 'recharts';
+import {
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  ResponsiveContainer,
+  PieChart,
+  Pie,
+  Cell,
+  LineChart,
+  Line
+} from 'recharts';
+
+// Category color mapping
+const categoryColors = {
+  'All': { hex: '#4B4E52', name: 'Ink Charcoal' },
+  'Spirituality': { hex: '#A89DA5', name: 'Dusty Lavender' },
+  'Biography': { hex: '#6B7A8F', name: 'Slate Blue' },
+  'Inspiration': { hex: '#A8B5A2', name: 'Sage Green' },
+  'Memoir': { hex: '#B9A39B', name: 'Warm Taupe' },
+  'Parenting': { hex: '#D8C1B2', name: 'Powder Blush' },
+  'Children': { hex: '#A7BFD6', name: 'Soft Cornflower' },
+  'Family': { hex: '#D6A77A', name: 'Muted Coral' },
+  'History': { hex: '#B5B39E', name: 'Olive Mist' },
+  'Theology': { hex: '#6B645E', name: 'Warm Graphite' }
+};
 
 interface Book {
   id: number;
@@ -22,50 +59,8 @@ interface Book {
   category: string;
 }
 
-interface DiscountCode {
-  id: string;
-  code: string;
-  bookId: number;
-  discount: number;
-  isPercentage: boolean;
-  expiryDate: string;
-  isActive: boolean;
-}
-
-interface StoreInfo {
-  name: string;
-  address: string;
-  phone: string;
-  email: string;
-  description: string;
-}
-
-const AdminPanel = () => {
-  const navigate = useNavigate();
-  const { toast } = useToast();
-  const [currentTime, setCurrentTime] = useState(new Date());
-  const [lastUpdated, setLastUpdated] = useState<Date | null>(null);
-  const [showDashboard, setShowDashboard] = useState(false);
-  const [multiColorMode, setMultiColorMode] = useState(true);
-  const [defaultTheme, setDefaultTheme] = useState('Ink Charcoal');
-  
-  // Category color mapping
-  const categoryColors = {
-    'All': { hex: '#4B4E52', name: 'Ink Charcoal' },
-    'Spirituality': { hex: '#A89DA5', name: 'Dusty Lavender' },
-    'Biography': { hex: '#6B7A8F', name: 'Slate Blue' },
-    'Inspiration': { hex: '#A8B5A2', name: 'Sage Green' },
-    'Memoir': { hex: '#B9A39B', name: 'Warm Taupe' },
-    'Parenting': { hex: '#D8C1B2', name: 'Powder Blush' },
-    'Children': { hex: '#A7BFD6', name: 'Soft Cornflower' },
-    'Family': { hex: '#D6A77A', name: 'Muted Coral' },
-    'History': { hex: '#B5B39E', name: 'Olive Mist' },
-    'Theology': { hex: '#6B645E', name: 'Warm Graphite' }
-  };
-
-  // Book management state
-  const [books, setBooks] = useState<Book[]>([
-    {
+const initialBooks: Book[] = [
+  {
     id: 1,
     title: "Prophetic Etiquettes",
     description: "A practical handbook focusing on how to both deliver and receive spiritual prophecy in a grounded, humble manner. Emphasizes character, moderation, and maturity over flashy spiritual displays.",
@@ -173,56 +168,27 @@ const AdminPanel = () => {
     image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=600&fit=crop",
     category: "Theology"
   }
-  ]);
+];
+
+const AdminPanel = () => {
+  const navigate = useNavigate();
+  const { toast } = useToast();
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  
+  const [books, setBooks] = useState<Book[]>(initialBooks);
+  const [showForm, setShowForm] = useState(false);
   const [editingBook, setEditingBook] = useState<Book | null>(null);
-  const [newBook, setNewBook] = useState<Partial<Book>>({
+  const [newBook, setNewBook] = useState<Book>({
+    id: Date.now(),
     title: '',
     description: '',
     price: 0,
     qty: 0,
     image: '',
-    category: ''
+    category: 'Spirituality'
   });
-
-  // Store info state
-  const [storeInfo, setStoreInfo] = useState<StoreInfo>({
-    name: 'Al Kahaf Bookshop',
-    address: 'Chilimbulu Rd, Lusaka, Zambia',
-    phone: '+260 XXX XXX XXX',
-    email: 'info@alkahafbooks.zm',
-    description: 'Your trusted source for authentic Islamic books and educational materials in Zambia.'
-  });
-
-  // Discount codes state
-  const [discountCodes, setDiscountCodes] = useState<DiscountCode[]>([]);
-  const [newDiscount, setNewDiscount] = useState({
-    code: '',
-    bookId: 0,
-    discount: 0,
-    isPercentage: true,
-    expiryDate: ''
-  });
-
-  // Dashboard data
-  const categoryData = Object.entries(
-    books.reduce((acc, book) => {
-      acc[book.category] = (acc[book.category] || 0) + 1;
-      return acc;
-    }, {} as Record<string, number>)
-  ).map(([category, count]) => ({
-    name: category,
-    books: count,
-    color: categoryColors[category as keyof typeof categoryColors]?.hex || '#6B7280'
-  }));
-
-  const salesData = [
-    { month: 'Jan', sales: 65, views: 120 },
-    { month: 'Feb', sales: 59, views: 110 },
-    { month: 'Mar', sales: 80, views: 140 },
-    { month: 'Apr', sales: 81, views: 160 },
-    { month: 'May', sales: 56, views: 130 },
-    { month: 'Jun', sales: 55, views: 125 }
-  ];
+  
+  const [currentTime, setCurrentTime] = useState(new Date());
 
   // Update time every second
   useEffect(() => {
@@ -232,738 +198,503 @@ const AdminPanel = () => {
     return () => clearInterval(timer);
   }, []);
 
-  const handleSaveBook = () => {
-    if (editingBook) {
-      setBooks(books.map(book => book.id === editingBook.id ? editingBook : book));
-      setEditingBook(null);
-    } else if (newBook.title && newBook.category) {
-      const book: Book = {
-        id: Date.now(),
-        title: newBook.title!,
-        description: newBook.description!,
-        price: newBook.price!,
-        qty: newBook.qty!,
-        image: newBook.image || 'https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=400&h=600&fit=crop',
-        category: newBook.category!
-      };
-      setBooks([...books, book]);
-      setNewBook({ title: '', description: '', price: 0, qty: 0, image: '', category: '' });
-    }
-    setLastUpdated(new Date());
-    toast({
-      title: "Success",
-      description: "Book information updated successfully",
+  const formatTime = (date: Date) => {
+    return {
+      time: date.toLocaleTimeString('en-US', { 
+        hour12: false,
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit'
+      }),
+      date: date.toLocaleDateString('en-US', {
+        weekday: 'short',
+        year: 'numeric',
+        month: 'short',
+        day: 'numeric'
+      })
+    };
+  };
+
+  const handleAddNew = () => {
+    setShowForm(true);
+    setEditingBook(null);
+    setNewBook({
+      id: Date.now(),
+      title: '',
+      description: '',
+      price: 0,
+      qty: 0,
+      image: '',
+      category: 'Spirituality'
     });
   };
 
-  const handleDeleteBook = (id: number) => {
-    setBooks(books.filter(book => book.id !== id));
-    setLastUpdated(new Date());
+  const handleEdit = (book: Book) => {
+    setShowForm(false);
+    setEditingBook(book);
+  };
+
+  const handleDelete = (id: number) => {
+    setBooks(prev => prev.filter(book => book.id !== id));
     toast({
       title: "Book Deleted",
-      description: "Book has been removed from inventory",
+      description: "The book has been successfully deleted.",
     });
   };
 
-  const handleSaveDiscount = () => {
-    if (newDiscount.code && newDiscount.bookId && newDiscount.discount) {
-      const discount: DiscountCode = {
-        id: Date.now().toString(),
-        ...newDiscount,
-        isActive: true
-      };
-      setDiscountCodes([...discountCodes, discount]);
-      setNewDiscount({ code: '', bookId: 0, discount: 0, isPercentage: true, expiryDate: '' });
+  const handleSave = () => {
+    if (editingBook) {
+      // Update existing book
+      setBooks(prev => prev.map(book =>
+        book.id === editingBook.id ? editingBook : book
+      ));
       toast({
-        title: "Discount Created",
-        description: `Discount code "${discount.code}" has been created`,
+        title: "Book Updated",
+        description: "The book has been successfully updated.",
       });
+      setEditingBook(null);
+    } else {
+      // Add new book
+      setBooks(prev => [...prev, { ...newBook, id: Date.now() }]);
+      toast({
+        title: "Book Added",
+        description: "The book has been successfully added.",
+      });
+      setShowForm(false);
+    }
+    // Reset form
+    setNewBook({
+      id: Date.now(),
+      title: '',
+      description: '',
+      price: 0,
+      qty: 0,
+      image: '',
+      category: 'Spirituality'
+    });
+    setShowForm(false);
+  };
+
+  const handleCancel = () => {
+    setShowForm(false);
+    setEditingBook(null);
+  };
+
+  const handleImageUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const result = e.target?.result as string;
+        setEditingBook(prev => prev ? { ...prev, image: result } : null);
+        setNewBook(prev => ({ ...prev, image: result }));
+      };
+      reader.readAsDataURL(file);
     }
   };
 
-  const handleUpdateStoreInfo = () => {
-    setLastUpdated(new Date());
-    toast({
-      title: "Store Info Updated",
-      description: "Store information has been updated successfully",
-    });
+  const openFileDialog = () => {
+    fileInputRef.current?.click();
   };
 
-  const formatTime = (date: Date) => {
-    return date.toLocaleTimeString('en-GB', { 
-      hour12: false,
-      hour: '2-digit',
-      minute: '2-digit',
-      second: '2-digit'
-    });
-  };
+  // Sample data for charts
+  const salesData = [
+    { month: 'Jan', sales: 65 },
+    { month: 'Feb', sales: 78 },
+    { month: 'Mar', sales: 90 },
+    { month: 'Apr', sales: 81 },
+    { month: 'May', sales: 95 },
+    { month: 'Jun', sales: 108 }
+  ];
 
-  const formatDateTime = (date: Date) => {
-    return date.toLocaleString('en-GB', {
-      weekday: 'long',
-      year: 'numeric',
-      month: 'long',
-      day: 'numeric',
-      hour: '2-digit',
-      minute: '2-digit',
-      second: '2-digit'
-    });
-  };
+  const categoryData = Object.keys(categoryColors).slice(1).map(category => ({
+    name: category,
+    value: Math.floor(Math.random() * 30) + 10,
+    color: categoryColors[category as keyof typeof categoryColors].hex
+  }));
 
-  const getThemeColorForCategory = (category: string) => {
-    return categoryColors[category as keyof typeof categoryColors] || categoryColors['All'];
-  };
+  const { time, date } = formatTime(currentTime);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-blue-50 p-4" style={{ fontFamily: "'Poppins', sans-serif" }}>
-      <div className="max-w-7xl mx-auto">
-        {/* Header */}
-        <div className="bg-white rounded-2xl shadow-lg p-6 mb-6">
+    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-blue-50 font-poppins">
+      {/* Header */}
+      <header className="bg-white/95 backdrop-blur-sm border-b border-gray-200 sticky top-0 z-50">
+        <div className="container mx-auto px-4 sm:px-6 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-4">
-              <Button onClick={() => navigate('/')} variant="outline" size="sm" className="rounded-full">
-                <ArrowLeft className="w-4 h-4 mr-2" />
-                Back to Home
-              </Button>
-              <div className="flex items-center gap-3">
-                <img 
-                  src="/lovable-uploads/b224ad6e-41a1-4608-bd55-02ab3fa3bf60.png" 
-                  alt="Al Kahaf Publications" 
-                  className="h-10 w-auto"
-                />
-                <div>
-                  <h1 className="text-2xl font-bold text-gray-800">Admin Panel</h1>
-                  <p className="text-gray-600">Al Kahaf Bookshop Management</p>
-                </div>
+              <img 
+                src="/lovable-uploads/b224ad6e-41a1-4608-bd55-02ab3fa3bf60.png" 
+                alt="Al Kahaf Publications" 
+                className="h-10 w-auto"
+              />
+              <div>
+                <h1 className="text-2xl font-bold text-gray-800">Admin Panel</h1>
+                <p className="text-sm text-gray-600">Al Kahaf Bookstore Management</p>
               </div>
             </div>
             
-            {/* Smart Time Block */}
-            <div className="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-xl p-4 border border-blue-100">
-              <div className="flex items-center gap-2 mb-1">
-                <Clock className="w-4 h-4 text-blue-600" />
-                <span className="text-sm font-medium text-blue-800">Current Time</span>
+            <div className="flex items-center gap-4">
+              {/* Enhanced Time Block */}
+              <div className="bg-gradient-to-r from-blue-600 to-purple-600 text-white px-6 py-3 rounded-xl shadow-lg">
+                <div className="flex items-center gap-3">
+                  <Clock className="w-5 h-5" />
+                  <div className="text-right">
+                    <div className="text-2xl font-bold font-mono tracking-wider">{time}</div>
+                    <div className="text-xs opacity-90 font-medium">{date}</div>
+                  </div>
+                </div>
               </div>
-              <div className="text-2xl font-mono font-bold text-blue-900">{formatTime(currentTime)}</div>
-              <div className="text-xs text-blue-600">{currentTime.toLocaleDateString('en-GB', { 
-                weekday: 'short', 
-                day: 'numeric', 
-                month: 'short', 
-                year: 'numeric' 
-              })}</div>
+              
+              <Button
+                onClick={() => navigate('/')}
+                variant="outline"
+                className="rounded-full"
+              >
+                <ArrowLeft className="w-4 h-4 mr-2" />
+                Back to Store
+              </Button>
             </div>
           </div>
         </div>
+      </header>
 
-        {/* Activity Log */}
-        {lastUpdated && (
-          <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-4 mb-6">
-            <div className="flex items-center gap-2">
-              <Calendar className="w-4 h-4 text-emerald-600" />
-              <span className="text-sm font-medium text-emerald-800">Last Updated:</span>
-              <span className="text-sm text-emerald-700">{formatDateTime(lastUpdated)}</span>
-            </div>
-          </div>
-        )}
-
-        <Tabs defaultValue="books" className="space-y-6">
-          <TabsList className="grid w-full grid-cols-5 lg:w-fit bg-white rounded-xl shadow-sm border">
-            <TabsTrigger value="books" className="rounded-lg">Books</TabsTrigger>
-            <TabsTrigger value="store" className="rounded-lg">Store Info</TabsTrigger>
-            <TabsTrigger value="discounts" className="rounded-lg">Discounts</TabsTrigger>
-            <TabsTrigger value="colors" className="rounded-lg">Color Mode</TabsTrigger>
-            <TabsTrigger value="dashboard" className="rounded-lg">Dashboard</TabsTrigger>
-          </TabsList>
-
-          {/* Books Management */}
-          <TabsContent value="books">
-            <div className="grid gap-6">
-              {/* Add New Book */}
-              <Card className="shadow-lg border-0 bg-white rounded-2xl">
-                <CardHeader className="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-t-2xl">
-                  <CardTitle className="flex items-center gap-2">
-                    <Plus className="w-5 h-5" />
-                    Add New Book
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="p-6">
-                  <div className="grid md:grid-cols-2 gap-6">
-                    <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">Book Title</label>
-                      <Input
-                        placeholder="Enter book title"
-                        value={newBook.title}
-                        onChange={(e) => setNewBook({...newBook, title: e.target.value})}
-                        className="rounded-xl"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">Theme Category</label>
-                      <Select 
-                        value={newBook.category} 
-                        onValueChange={(value) => setNewBook({...newBook, category: value})}
-                      >
-                        <SelectTrigger 
-                          className="rounded-xl"
-                          style={newBook.category ? {
-                            backgroundColor: `${getThemeColorForCategory(newBook.category).hex}15`,
-                            borderColor: `${getThemeColorForCategory(newBook.category).hex}40`
-                          } : {}}
-                        >
-                          <SelectValue placeholder="Select theme category" />
-                        </SelectTrigger>
-                        <SelectContent>
-                          {Object.entries(categoryColors).filter(([key]) => key !== 'All').map(([key, color]) => (
-                            <SelectItem key={key} value={key}>
-                              <div className="flex items-center gap-2">
-                                <div 
-                                  className="w-3 h-3 rounded-full"
-                                  style={{ backgroundColor: color.hex }}
-                                />
-                                <span>{key}</span>
-                                <span className="text-xs text-gray-500">({color.name})</span>
-                              </div>
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
-                    </div>
-                    <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">Price (ZMW)</label>
-                      <Input
-                        type="number"
-                        placeholder="0"
-                        value={newBook.price}
-                        onChange={(e) => setNewBook({...newBook, price: Number(e.target.value)})}
-                        className="rounded-xl"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">Quantity (Qty)</label>
-                      <Input
-                        type="number"
-                        placeholder="0"
-                        value={newBook.qty}
-                        onChange={(e) => setNewBook({...newBook, qty: Number(e.target.value)})}
-                        className="rounded-xl"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">Image URL</label>
-                      <Input
-                        placeholder="https://example.com/image.jpg"
-                        value={newBook.image}
-                        onChange={(e) => setNewBook({...newBook, image: e.target.value})}
-                        className="rounded-xl"
-                      />
-                    </div>
-                    <div className="md:col-span-2">
-                      <label className="block text-sm font-medium text-gray-700 mb-1">Book Description</label>
-                      <Textarea
-                        placeholder="Enter book description"
-                        value={newBook.description}
-                        onChange={(e) => setNewBook({...newBook, description: e.target.value})}
-                        className="rounded-xl"
-                        rows={3}
-                      />
-                    </div>
-                    <Button onClick={handleSaveBook} className="md:col-span-2 rounded-xl">
-                      <Save className="w-4 h-4 mr-2" />
-                      Add Book
-                    </Button>
-                  </div>
-                </CardContent>
-              </Card>
-
-              {/* Existing Books */}
-              <Card className="shadow-lg border-0 bg-white rounded-2xl">
-                <CardHeader className="bg-gradient-to-r from-green-50 to-emerald-50 rounded-t-2xl">
-                  <CardTitle className="flex items-center gap-2">
-                    <BookOpen className="w-5 h-5" />
-                    Manage Books ({books.length})
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="p-6">
-                  <div className="space-y-4">
-                    {books.map((book) => (
-                      <div 
-                        key={book.id} 
-                        className="border rounded-xl p-4"
-                        style={{
-                          borderColor: `${getThemeColorForCategory(book.category).hex}30`,
-                          backgroundColor: `${getThemeColorForCategory(book.category).hex}05`
-                        }}
-                      >
-                        {editingBook?.id === book.id ? (
-                          <div className="grid md:grid-cols-2 gap-4">
-                            <div>
-                              <label className="block text-sm font-medium text-gray-700 mb-1">Title</label>
-                              <Input
-                                value={editingBook.title}
-                                onChange={(e) => setEditingBook({...editingBook, title: e.target.value})}
-                                className="rounded-lg"
-                              />
-                            </div>
-                            <div>
-                              <label className="block text-sm font-medium text-gray-700 mb-1">Theme</label>
-                              <Select 
-                                value={editingBook.category} 
-                                onValueChange={(value) => setEditingBook({...editingBook, category: value})}
-                              >
-                                <SelectTrigger className="rounded-lg">
-                                  <SelectValue />
-                                </SelectTrigger>
-                                <SelectContent>
-                                  {Object.entries(categoryColors).filter(([key]) => key !== 'All').map(([key, color]) => (
-                                    <SelectItem key={key} value={key}>
-                                      <div className="flex items-center gap-2">
-                                        <div 
-                                          className="w-3 h-3 rounded-full"
-                                          style={{ backgroundColor: color.hex }}
-                                        />
-                                        <span>{key}</span>
-                                      </div>
-                                    </SelectItem>
-                                  ))}
-                                </SelectContent>
-                              </Select>
-                            </div>
-                            <div>
-                              <label className="block text-sm font-medium text-gray-700 mb-1">Price</label>
-                              <Input
-                                type="number"
-                                value={editingBook.price}
-                                onChange={(e) => setEditingBook({...editingBook, price: Number(e.target.value)})}
-                                className="rounded-lg"
-                              />
-                            </div>
-                            <div>
-                              <label className="block text-sm font-medium text-gray-700 mb-1">Qty</label>
-                              <Input
-                                type="number"
-                                value={editingBook.qty}
-                                onChange={(e) => setEditingBook({...editingBook, qty: Number(e.target.value)})}
-                                className="rounded-lg"
-                              />
-                            </div>
-                            <div className="md:col-span-2">
-                              <label className="block text-sm font-medium text-gray-700 mb-1">Description</label>
-                              <Textarea
-                                value={editingBook.description}
-                                onChange={(e) => setEditingBook({...editingBook, description: e.target.value})}
-                                className="rounded-lg"
-                              />
-                            </div>
-                            <div className="flex gap-2">
-                              <Button onClick={handleSaveBook} size="sm" className="rounded-lg">Save</Button>
-                              <Button onClick={() => setEditingBook(null)} variant="outline" size="sm" className="rounded-lg">Cancel</Button>
-                            </div>
-                          </div>
-                        ) : (
-                          <div className="flex items-center justify-between">
-                            <div className="flex-1">
-                              <div className="flex items-center gap-3">
-                                <img src={book.image} alt={book.title} className="w-12 h-16 object-cover rounded-lg" />
-                                <div>
-                                  <h3 className="font-semibold">{book.title}</h3>
-                                  <div className="flex items-center gap-2 text-sm text-gray-600">
-                                    <Badge 
-                                      variant="secondary"
-                                      style={{
-                                        backgroundColor: `${getThemeColorForCategory(book.category).hex}20`,
-                                        color: getThemeColorForCategory(book.category).hex
-                                      }}
-                                    >
-                                      {book.category}
-                                    </Badge>
-                                    <span>ZMW {book.price}</span>
-                                    <span>Stock: {book.qty}</span>
-                                  </div>
-                                </div>
-                              </div>
-                            </div>
-                            <div className="flex gap-2">
-                              <Button onClick={() => setEditingBook(book)} size="sm" variant="outline" className="rounded-lg">
-                                <Edit className="w-4 h-4" />
-                              </Button>
-                              <Button onClick={() => handleDeleteBook(book.id)} size="sm" variant="destructive" className="rounded-lg">
-                                <Trash2 className="w-4 h-4" />
-                              </Button>
-                            </div>
-                          </div>
-                        )}
-                      </div>
-                    ))}
-                  </div>
-                </CardContent>
-              </Card>
-            </div>
-          </TabsContent>
-
-          {/* Store Info */}
-          <TabsContent value="store">
-            <Card className="shadow-lg border-0 bg-white rounded-2xl">
-              <CardHeader className="bg-gradient-to-r from-purple-50 to-pink-50 rounded-t-2xl">
-                <CardTitle>Store Information</CardTitle>
-                <CardDescription>Update store details and global information</CardDescription>
-              </CardHeader>
+      <div className="container mx-auto px-4 sm:px-6 py-8">
+        {/* Dashboard */}
+        <div className="mb-8">
+          <h2 className="text-2xl font-bold text-gray-800 mb-6">Dashboard Overview</h2>
+          
+          {/* Key Metrics */}
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+            <Card className="bg-gradient-to-r from-blue-500 to-blue-600 text-white">
               <CardContent className="p-6">
-                <div className="space-y-4">
-                  <div className="grid md:grid-cols-2 gap-4">
-                    <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">Store Name</label>
-                      <Input
-                        placeholder="Store Name"
-                        value={storeInfo.name}
-                        onChange={(e) => setStoreInfo({...storeInfo, name: e.target.value})}
-                        className="rounded-xl"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">Email</label>
-                      <Input
-                        placeholder="Email"
-                        value={storeInfo.email}
-                        onChange={(e) => setStoreInfo({...storeInfo, email: e.target.value})}
-                        className="rounded-xl"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">Phone</label>
-                      <Input
-                        placeholder="Phone"
-                        value={storeInfo.phone}
-                        onChange={(e) => setStoreInfo({...storeInfo, phone: e.target.value})}
-                        className="rounded-xl"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">Address</label>
-                      <Input
-                        placeholder="Address"
-                        value={storeInfo.address}
-                        onChange={(e) => setStoreInfo({...storeInfo, address: e.target.value})}
-                        className="rounded-xl"
-                      />
-                    </div>
-                  </div>
+                <div className="flex items-center justify-between">
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">Store Description</label>
-                    <Textarea
-                      placeholder="Store Description"
-                      value={storeInfo.description}
-                      onChange={(e) => setStoreInfo({...storeInfo, description: e.target.value})}
-                      className="rounded-xl"
+                    <p className="text-blue-100 text-sm">Total Books</p>
+                    <p className="text-3xl font-bold">{books.length}</p>
+                  </div>
+                  <BookOpen className="w-10 h-10 text-blue-200" />
+                </div>
+              </CardContent>
+            </Card>
+            
+            <Card className="bg-gradient-to-r from-green-500 to-green-600 text-white">
+              <CardContent className="p-6">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="text-green-100 text-sm">Total Sales</p>
+                    <p className="text-3xl font-bold">ZMW 12.5K</p>
+                  </div>
+                  <DollarSign className="w-10 h-10 text-green-200" />
+                </div>
+              </CardContent>
+            </Card>
+            
+            <Card className="bg-gradient-to-r from-purple-500 to-purple-600 text-white">
+              <CardContent className="p-6">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="text-purple-100 text-sm">Active Users</p>
+                    <p className="text-3xl font-bold">1,247</p>
+                  </div>
+                  <Users className="w-10 h-10 text-purple-200" />
+                </div>
+              </CardContent>
+            </Card>
+            
+            <Card className="bg-gradient-to-r from-orange-500 to-orange-600 text-white">
+              <CardContent className="p-6">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="text-orange-100 text-sm">Growth</p>
+                    <p className="text-3xl font-bold">+23%</p>
+                  </div>
+                  <TrendingUp className="w-10 h-10 text-orange-200" />
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+
+          {/* Charts */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+            <Card>
+              <CardHeader>
+                <CardTitle>Monthly Sales</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <ResponsiveContainer width="100%" height={300}>
+                  <BarChart data={salesData}>
+                    <CartesianGrid strokeDasharray="3 3" />
+                    <XAxis dataKey="month" />
+                    <YAxis />
+                    <Tooltip />
+                    <Bar dataKey="sales" fill="#3B82F6" />
+                  </BarChart>
+                </ResponsiveContainer>
+              </CardContent>
+            </Card>
+            
+            <Card>
+              <CardHeader>
+                <CardTitle>Books by Category</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <ResponsiveContainer width="100%" height={300}>
+                  <PieChart>
+                    <Pie
+                      data={categoryData}
+                      cx="50%"
+                      cy="50%"
+                      outerRadius={100}
+                      fill="#8884d8"
+                      dataKey="value"
+                      label={({ name, value }) => `${name}: ${value}`}
+                    >
+                      {categoryData.map((entry, index) => (
+                        <Cell key={`cell-${index}`} fill={entry.color} />
+                      ))}
+                    </Pie>
+                    <Tooltip />
+                  </PieChart>
+                </ResponsiveContainer>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+
+        {/* Book Management */}
+        <Card className="mb-8">
+          <CardHeader>
+            <div className="flex justify-between items-center">
+              <CardTitle className="text-xl">Book Management</CardTitle>
+              <Button onClick={handleAddNew} className="rounded-full bg-blue-600 hover:bg-blue-700">
+                <Plus className="w-4 h-4 mr-2" />
+                Add New Book
+              </Button>
+            </div>
+          </CardHeader>
+          <CardContent>
+            {/* Add/Edit Form */}
+            {(showForm || editingBook) && (
+              <div className="bg-gray-50 p-6 rounded-xl mb-6 border-2 border-dashed border-gray-300">
+                <h3 className="text-lg font-semibold mb-4 text-gray-800">
+                  {editingBook ? 'Edit Book' : 'Add New Book'}
+                </h3>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                      Title
+                    </label>
+                    <Input
+                      placeholder="Enter book title"
+                      value={editingBook ? editingBook.title : newBook.title}
+                      onChange={(e) => editingBook 
+                        ? setEditingBook({...editingBook, title: e.target.value})
+                        : setNewBook({...newBook, title: e.target.value})
+                      }
+                      className="rounded-lg"
                     />
                   </div>
-                  <Button onClick={handleUpdateStoreInfo} className="rounded-xl">
+                  
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                      Theme
+                    </label>
+                    <select
+                      value={editingBook ? editingBook.category : newBook.category}
+                      onChange={(e) => editingBook
+                        ? setEditingBook({...editingBook, category: e.target.value})
+                        : setNewBook({...newBook, category: e.target.value})
+                      }
+                      className="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                      style={{
+                        backgroundColor: categoryColors[(editingBook ? editingBook.category : newBook.category) as keyof typeof categoryColors]?.hex + '10',
+                        borderColor: categoryColors[(editingBook ? editingBook.category : newBook.category) as keyof typeof categoryColors]?.hex + '50'
+                      }}
+                    >
+                      {Object.keys(categoryColors).slice(1).map(category => (
+                        <option key={category} value={category}>
+                          {category} - {categoryColors[category as keyof typeof categoryColors].name}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                      Price (ZMW)
+                    </label>
+                    <Input
+                      type="number"
+                      placeholder="Enter price"
+                      value={editingBook ? editingBook.price : newBook.price}
+                      onChange={(e) => editingBook
+                        ? setEditingBook({...editingBook, price: Number(e.target.value)})
+                        : setNewBook({...newBook, price: Number(e.target.value)})
+                      }
+                      className="rounded-lg"
+                    />
+                  </div>
+                  
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                      Quantity (Qty)
+                    </label>
+                    <Input
+                      type="number"
+                      placeholder="Enter quantity"
+                      value={editingBook ? editingBook.qty : newBook.qty}
+                      onChange={(e) => editingBook
+                        ? setEditingBook({...editingBook, qty: Number(e.target.value)})
+                        : setNewBook({...newBook, qty: Number(e.target.value)})
+                      }
+                      className="rounded-lg"
+                    />
+                  </div>
+                  
+                  <div className="md:col-span-2">
+                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                      Description
+                    </label>
+                    <textarea
+                      placeholder="Enter book description"
+                      value={editingBook ? editingBook.description : newBook.description}
+                      onChange={(e) => editingBook
+                        ? setEditingBook({...editingBook, description: e.target.value})
+                        : setNewBook({...newBook, description: e.target.value})
+                      }
+                      className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 resize-vertical min-h-[100px]"
+                    />
+                  </div>
+                  
+                  <div className="md:col-span-2">
+                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                      Image
+                    </label>
+                    <div className="flex gap-4 items-center">
+                      <Input
+                        placeholder="Enter image URL"
+                        value={editingBook ? editingBook.image : newBook.image}
+                        onChange={(e) => editingBook
+                          ? setEditingBook({...editingBook, image: e.target.value})
+                          : setNewBook({...newBook, image: e.target.value})
+                        }
+                        className="rounded-lg flex-1"
+                      />
+                      <Button
+                        type="button"
+                        onClick={openFileDialog}
+                        variant="outline"
+                        className="rounded-lg"
+                      >
+                        <Upload className="w-4 h-4 mr-2" />
+                        Upload
+                      </Button>
+                      <Button
+                        type="button"
+                        onClick={openFileDialog}
+                        variant="outline"
+                        className="rounded-lg"
+                      >
+                        <FolderOpen className="w-4 h-4 mr-2" />
+                        Browse
+                      </Button>
+                    </div>
+                    <input
+                      ref={fileInputRef}
+                      type="file"
+                      accept="image/*"
+                      onChange={handleImageUpload}
+                      className="hidden"
+                    />
+                  </div>
+                </div>
+                
+                <div className="flex gap-3 mt-6">
+                  <Button onClick={handleSave} className="rounded-full bg-green-600 hover:bg-green-700">
                     <Save className="w-4 h-4 mr-2" />
-                    Update Store Info
+                    Save Book
+                  </Button>
+                  <Button onClick={handleCancel} variant="outline" className="rounded-full">
+                    <X className="w-4 h-4 mr-2" />
+                    Cancel
                   </Button>
                 </div>
-              </CardContent>
-            </Card>
-          </TabsContent>
+              </div>
+            )}
 
-          {/* Discount Codes */}
-          <TabsContent value="discounts">
-            <div className="grid gap-6">
-              <Card className="shadow-lg border-0 bg-white rounded-2xl">
-                <CardHeader className="bg-gradient-to-r from-orange-50 to-yellow-50 rounded-t-2xl">
-                  <CardTitle>Create Discount Code</CardTitle>
-                </CardHeader>
-                <CardContent className="p-6">
-                  <div className="grid md:grid-cols-2 gap-4">
-                    <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">Discount Code</label>
-                      <Input
-                        placeholder="DISCOUNT10"
-                        value={newDiscount.code}
-                        onChange={(e) => setNewDiscount({...newDiscount, code: e.target.value})}
-                        className="rounded-xl"
+            {/* Books List */}
+            <div className="space-y-4">
+              {books.map(book => {
+                const categoryColor = categoryColors[book.category as keyof typeof categoryColors];
+                const darkerColor = categoryColor ? `${categoryColor.hex}CC` : '#4B4E52CC';
+                
+                return (
+                  <div 
+                    key={book.id} 
+                    className="bg-white p-4 rounded-xl shadow-sm hover:shadow-md transition-shadow border-2"
+                    style={{ borderColor: categoryColor?.hex + '40' || '#4B4E5240' }}
+                  >
+                    <div className="flex items-center gap-4">
+                      <img 
+                        src={book.image} 
+                        alt={book.title}
+                        className="w-16 h-20 object-cover rounded-lg shadow"
                       />
-                    </div>
-                    <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">Select Book</label>
-                      <Select
-                        value={newDiscount.bookId.toString()}
-                        onValueChange={(value) => setNewDiscount({...newDiscount, bookId: Number(value)})}
-                      >
-                        <SelectTrigger className="rounded-xl">
-                          <SelectValue placeholder="Select Book" />
-                        </SelectTrigger>
-                        <SelectContent>
-                          {books.map(book => (
-                            <SelectItem key={book.id} value={book.id.toString()}>{book.title}</SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
-                    </div>
-                    <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">Discount Amount</label>
-                      <Input
-                        type="number"
-                        placeholder="10"
-                        value={newDiscount.discount}
-                        onChange={(e) => setNewDiscount({...newDiscount, discount: Number(e.target.value)})}
-                        className="rounded-xl"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">Expiry Date</label>
-                      <Input
-                        type="date"
-                        value={newDiscount.expiryDate}
-                        onChange={(e) => setNewDiscount({...newDiscount, expiryDate: e.target.value})}
-                        className="rounded-xl"
-                      />
-                    </div>
-                    <div className="flex items-center space-x-2">
-                      <Switch
-                        checked={newDiscount.isPercentage}
-                        onCheckedChange={(checked) => setNewDiscount({...newDiscount, isPercentage: checked})}
-                      />
-                      <span className="text-sm font-medium">Percentage Discount</span>
-                    </div>
-                    <Button onClick={handleSaveDiscount} className="rounded-xl">Create Discount</Button>
-                  </div>
-                </CardContent>
-              </Card>
-
-              <Card className="shadow-lg border-0 bg-white rounded-2xl">
-                <CardHeader>
-                  <CardTitle>Active Discount Codes</CardTitle>
-                </CardHeader>
-                <CardContent className="p-6">
-                  {discountCodes.length === 0 ? (
-                    <p className="text-gray-500">No discount codes created yet.</p>
-                  ) : (
-                    <div className="space-y-2">
-                      {discountCodes.map(discount => (
-                        <div key={discount.id} className="flex items-center justify-between p-3 border rounded-xl">
-                          <div>
-                            <span className="font-mono font-semibold">{discount.code}</span>
-                            <span className="ml-2 text-sm text-gray-600">
-                              {discount.discount}{discount.isPercentage ? '%' : ' ZMW'} off
-                            </span>
-                          </div>
-                          <Badge variant={new Date(discount.expiryDate) > new Date() ? 'default' : 'destructive'}>
-                            {new Date(discount.expiryDate) > new Date() ? 'Active' : 'Expired'}
+                      <div className="flex-1">
+                        <div className="flex items-start justify-between mb-2">
+                          <h4 className="font-semibold text-gray-800">{book.title}</h4>
+                          <Badge 
+                            style={{ 
+                              backgroundColor: categoryColor?.hex + '20',
+                              color: darkerColor,
+                              borderColor: categoryColor?.hex + '40'
+                            }}
+                            className="border"
+                          >
+                            {book.category}
                           </Badge>
                         </div>
-                      ))}
-                    </div>
-                  )}
-                </CardContent>
-              </Card>
-            </div>
-          </TabsContent>
-
-          {/* Color Mode Management */}
-          <TabsContent value="colors">
-            <Card className="shadow-lg border-0 bg-white rounded-2xl">
-              <CardHeader className="bg-gradient-to-r from-indigo-50 to-purple-50 rounded-t-2xl">
-                <CardTitle className="flex items-center gap-2">
-                  <Palette className="w-5 h-5" />
-                  Color Mode Settings
-                </CardTitle>
-                <CardDescription>Control theme color functionality for customers</CardDescription>
-              </CardHeader>
-              <CardContent className="p-6">
-                <div className="space-y-6">
-                  <div className="flex items-center space-x-2">
-                    <Switch
-                      checked={multiColorMode}
-                      onCheckedChange={setMultiColorMode}
-                    />
-                    <div>
-                      <label className="text-sm font-medium">Enable Multi-Color Themes</label>
-                      <p className="text-xs text-gray-500">
-                        Allow customers to switch between different color themes
-                      </p>
-                    </div>
-                  </div>
-
-                  {!multiColorMode && (
-                    <div>
-                      <label className="text-sm font-medium mb-3 block">Default Theme Color</label>
-                      <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
-                        {Object.entries(categoryColors).filter(([key]) => key !== 'All').map(([key, color]) => (
-                          <button
-                            key={key}
-                            onClick={() => setDefaultTheme(color.name)}
-                            className={`p-3 rounded-xl text-white text-xs font-medium transition-all ${
-                              defaultTheme === color.name ? 'ring-2 ring-offset-2 ring-gray-500 scale-105' : 'hover:scale-105'
-                            }`}
-                            style={{ backgroundColor: color.hex }}
-                          >
-                            {color.name}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-
-                  <div className="border-t pt-4">
-                    <h4 className="font-medium mb-2">Current Settings</h4>
-                    <div className="text-sm text-gray-600 space-y-1">
-                      <p>Multi-Color Mode: <span className="font-medium">{multiColorMode ? 'Enabled' : 'Disabled'}</span></p>
-                      {!multiColorMode && (
-                        <p>Default Theme: <span className="font-medium">{defaultTheme}</span></p>
-                      )}
-                    </div>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          </TabsContent>
-
-          {/* Dashboard */}
-          <TabsContent value="dashboard">
-            <div className="grid gap-6">
-              {/* Key Metrics Cards */}
-              <div className="grid md:grid-cols-4 gap-4">
-                <Card className="shadow-lg border-0 bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl">
-                  <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                    <CardTitle className="text-sm font-medium">Total Books</CardTitle>
-                    <BookOpen className="h-4 w-4 text-blue-600" />
-                  </CardHeader>
-                  <CardContent>
-                    <div className="text-2xl font-bold text-blue-900">{books.length}</div>
-                    <p className="text-xs text-blue-600">
-                      {books.reduce((sum, book) => sum + book.qty, 0)} total stock
-                    </p>
-                  </CardContent>
-                </Card>
-
-                <Card className="shadow-lg border-0 bg-gradient-to-br from-green-50 to-green-100 rounded-2xl">
-                  <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                    <CardTitle className="text-sm font-medium">Categories</CardTitle>
-                    <TrendingUp className="h-4 w-4 text-green-600" />
-                  </CardHeader>
-                  <CardContent>
-                    <div className="text-2xl font-bold text-green-900">
-                      {new Set(books.map(book => book.category)).size}
-                    </div>
-                    <p className="text-xs text-green-600">
-                      Unique categories
-                    </p>
-                  </CardContent>
-                </Card>
-
-                <Card className="shadow-lg border-0 bg-gradient-to-br from-purple-50 to-purple-100 rounded-2xl">
-                  <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                    <CardTitle className="text-sm font-medium">Avg. Price</CardTitle>
-                    <DollarSign className="h-4 w-4 text-purple-600" />
-                  </CardHeader>
-                  <CardContent>
-                    <div className="text-2xl font-bold text-purple-900">
-                      ZMW {Math.round(books.reduce((sum, book) => sum + book.price, 0) / books.length)}
-                    </div>
-                    <p className="text-xs text-purple-600">
-                      Average book price
-                    </p>
-                  </CardContent>
-                </Card>
-
-                <Card className="shadow-lg border-0 bg-gradient-to-br from-orange-50 to-orange-100 rounded-2xl">
-                  <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                    <CardTitle className="text-sm font-medium">Discounts</CardTitle>
-                    <Users className="h-4 w-4 text-orange-600" />
-                  </CardHeader>
-                  <CardContent>
-                    <div className="text-2xl font-bold text-orange-900">{discountCodes.length}</div>
-                    <p className="text-xs text-orange-600">
-                      Active promotions
-                    </p>
-                  </CardContent>
-                </Card>
-              </div>
-
-              {/* Charts */}
-              <div className="grid md:grid-cols-2 gap-6">
-                <Card className="shadow-lg border-0 bg-white rounded-2xl">
-                  <CardHeader>
-                    <CardTitle>Books by Category</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <ResponsiveContainer width="100%" height={300}>
-                      <PieChart>
-                        <Pie
-                          data={categoryData}
-                          cx="50%"
-                          cy="50%"
-                          outerRadius={80}
-                          fill="#8884d8"
-                          dataKey="books"
-                          label={(entry) => entry.name}
-                        >
-                          {categoryData.map((entry, index) => (
-                            <Cell key={`cell-${index}`} fill={entry.color} />
-                          ))}
-                        </Pie>
-                        <Tooltip />
-                      </PieChart>
-                    </ResponsiveContainer>
-                  </CardContent>
-                </Card>
-
-                <Card className="shadow-lg border-0 bg-white rounded-2xl">
-                  <CardHeader>
-                    <CardTitle>Sales Trends</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <ResponsiveContainer width="100%" height={300}>
-                      <LineChart data={salesData}>
-                        <CartesianGrid strokeDasharray="3 3" />
-                        <XAxis dataKey="month" />
-                        <YAxis />
-                        <Tooltip />
-                        <Line type="monotone" dataKey="sales" stroke="#3B82F6" strokeWidth={2} />
-                        <Line type="monotone" dataKey="views" stroke="#10B981" strokeWidth={2} />
-                      </LineChart>
-                    </ResponsiveContainer>
-                  </CardContent>
-                </Card>
-              </div>
-
-              {/* Top Books Info */}
-              <Card className="shadow-lg border-0 bg-white rounded-2xl">
-                <CardHeader>
-                  <CardTitle>Top Categories Summary</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="grid md:grid-cols-3 gap-4">
-                    {categoryData.slice(0, 3).map((category, index) => (
-                      <div 
-                        key={category.name}
-                        className="p-4 rounded-xl border-2"
-                        style={{ 
-                          borderColor: category.color,
-                          backgroundColor: `${category.color}10`
-                        }}
-                      >
-                        <div className="flex items-center justify-between">
-                          <div>
-                            <h3 className="font-semibold">{category.name}</h3>
-                            <p className="text-sm text-gray-600">{category.books} books</p>
-                          </div>
-                          <div 
-                            className="w-8 h-8 rounded-full flex items-center justify-center text-white font-bold"
-                            style={{ backgroundColor: category.color }}
-                          >
-                            #{index + 1}
-                          </div>
+                        <p className="text-sm text-gray-600 mb-2 line-clamp-2">{book.description}</p>
+                        <div className="flex items-center gap-4 text-sm text-gray-500">
+                          <span>Price: ZMW {book.price}</span>
+                          <span>Stock: {book.qty}</span>
                         </div>
                       </div>
-                    ))}
+                      <div className="flex gap-2">
+                        <Button
+                          onClick={() => handleEdit(book)}
+                          variant="outline"
+                          size="sm"
+                          className="rounded-full"
+                        >
+                          <Edit className="w-4 h-4" />
+                        </Button>
+                        <Button
+                          onClick={() => handleDelete(book.id)}
+                          variant="destructive"
+                          size="sm"
+                          className="rounded-full"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </Button>
+                      </div>
+                    </div>
                   </div>
-                </CardContent>
-              </Card>
+                );
+              })}
             </div>
-          </TabsContent>
-        </Tabs>
+          </CardContent>
+        </Card>
       </div>
+
+      {/* Footer */}
+      <footer className="bg-gray-900 text-white py-8 mt-16">
+        <div className="container mx-auto px-4 sm:px-6 text-center">
+          <p className="text-sm text-gray-400">
+            &copy; 2025 Al Kahaf Bookstore. Admin Panel
+          </p>
+        </div>
+      </footer>
     </div>
   );
 };
