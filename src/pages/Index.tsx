@@ -147,18 +147,18 @@ const Index = () => {
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const { toast } = useToast();
 
-  // Category color mapping
+  // Category color mapping with darker shades
   const categoryColors = {
-    'All': { hex: '#4B4E52', name: 'Ink Charcoal' },
-    'Spirituality': { hex: '#A89DA5', name: 'Dusty Lavender' },
-    'Biography': { hex: '#6B7A8F', name: 'Slate Blue' },
-    'Inspiration': { hex: '#A8B5A2', name: 'Sage Green' },
-    'Memoir': { hex: '#B9A39B', name: 'Warm Taupe' },
-    'Parenting': { hex: '#D8C1B2', name: 'Powder Blush' },
-    'Children': { hex: '#A7BFD6', name: 'Soft Cornflower' },
-    'Family': { hex: '#D6A77A', name: 'Muted Coral' },
-    'History': { hex: '#B5B39E', name: 'Olive Mist' },
-    'Theology': { hex: '#6B645E', name: 'Warm Graphite' }
+    'All': { hex: '#4B4E52', name: 'Ink Charcoal', dark: '#2A2D30' },
+    'Spirituality': { hex: '#A89DA5', name: 'Dusty Lavender', dark: '#6B5F65' },
+    'Biography': { hex: '#6B7A8F', name: 'Slate Blue', dark: '#3E4A5C' },
+    'Inspiration': { hex: '#A8B5A2', name: 'Sage Green', dark: '#6B7862' },
+    'Memoir': { hex: '#B9A39B', name: 'Warm Taupe', dark: '#7C655B' },
+    'Parenting': { hex: '#D8C1B2', name: 'Powder Blush', dark: '#9B8472' },
+    'Children': { hex: '#A7BFD6', name: 'Soft Cornflower', dark: '#6A7F96' },
+    'Family': { hex: '#D6A77A', name: 'Muted Coral', dark: '#996E3A' },
+    'History': { hex: '#B5B39E', name: 'Olive Mist', dark: '#78765E' },
+    'Theology': { hex: '#6B645E', name: 'Warm Graphite', dark: '#3E3A36' }
   };
 
   const categories = ['All', ...Array.from(new Set(books.map(book => book.category)))];
@@ -223,7 +223,7 @@ const Index = () => {
     if (viewType === 'glass') {
       const selectedColor = categoryColors[selectedCategory as keyof typeof categoryColors];
       return {
-        background: `linear-gradient(135deg, ${selectedColor.hex}15, ${selectedColor.hex}25, ${selectedColor.hex}35)`,
+        background: `linear-gradient(135deg, ${selectedColor.dark}15, ${selectedColor.dark}25, ${selectedColor.dark}35)`,
         minHeight: '100vh'
       };
     }
@@ -253,7 +253,7 @@ const Index = () => {
     const categoryColor = categoryColors[category as keyof typeof categoryColors];
     return {
       backgroundColor: `${categoryColor.hex}20`,
-      color: categoryColor.hex,
+      color: categoryColor.dark,
       borderColor: `${categoryColor.hex}40`
     };
   };
@@ -294,7 +294,7 @@ const Index = () => {
                   className="h-10 sm:h-12 w-auto"
                 />
                 <div>
-                  <h1 className="text-lg sm:text-2xl font-bold text-gray-800">Al Kahaf Bookshop</h1>
+                  <h1 className="text-lg sm:text-2xl font-bold text-gray-800">Al Kahaf Bookstore</h1>
                   <p className="text-xs sm:text-sm text-gray-600">Islamic Books & Publications</p>
                 </div>
               </div>
@@ -350,27 +350,41 @@ const Index = () => {
             </div>
           </div>
 
-          {/* Categories */}
+          {/* Categories - New Hover-Only Button Design */}
           <div className="flex flex-wrap gap-3 mb-8">
             {categories.map(category => {
               const categoryColor = categoryColors[category as keyof typeof categoryColors];
               return (
-                <button
-                  key={category}
-                  onClick={() => setSelectedCategory(category)}
-                  className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 border-2 ${
-                    selectedCategory === category 
-                      ? 'text-white shadow-lg scale-105' 
-                      : 'text-gray-700 hover:scale-105 bg-white/80 backdrop-blur-sm'
-                  }`}
-                  style={{
-                    backgroundColor: selectedCategory === category ? categoryColor.hex : 'rgba(255,255,255,0.8)',
-                    borderColor: categoryColor.hex,
-                    color: selectedCategory === category ? 'white' : categoryColor.hex
-                  }}
-                >
-                  {category}
-                </button>
+                <div key={category} className="group relative">
+                  <button
+                    onClick={() => setSelectedCategory(category)}
+                    className={`px-6 py-3 rounded-full text-sm font-medium transition-all duration-300 border-2 hover:scale-105 ${
+                      selectedCategory === category 
+                        ? 'scale-105 shadow-lg' 
+                        : 'bg-white/80 backdrop-blur-sm hover:shadow-md'
+                    }`}
+                    style={{
+                      backgroundColor: selectedCategory === category ? categoryColor.dark : 'rgba(255,255,255,0.8)',
+                      borderColor: categoryColor.hex,
+                      color: selectedCategory === category ? 'white' : categoryColor.dark
+                    }}
+                  >
+                    {category}
+                  </button>
+                  
+                  {/* Hover-only buttons */}
+                  <div 
+                    className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none rounded-full"
+                    style={{
+                      backgroundColor: categoryColor.dark,
+                      color: 'white'
+                    }}
+                  >
+                    <div className="flex items-center justify-center h-full px-6 py-3 text-sm font-medium">
+                      {category}
+                    </div>
+                  </div>
+                </div>
               );
             })}
           </div>
@@ -419,7 +433,7 @@ const Index = () => {
                     className="h-8 sm:h-10 w-auto"
                   />
                   <div>
-                    <h3 className="font-bold text-base sm:text-lg">Al Kahaf Bookshop</h3>
+                    <h3 className="font-bold text-base sm:text-lg">Al Kahaf Bookstore</h3>
                     <p className="text-xs sm:text-sm text-gray-400">Islamic Books & Publications</p>
                   </div>
                 </div>
@@ -459,7 +473,7 @@ const Index = () => {
             </div>
             
             <div className="border-t border-gray-800 mt-8 pt-8 text-center text-sm text-gray-400">
-              <p>&copy; 2025 Al Kahaf Publications. All rights reserved.</p>
+              <p>&copy; 2025 Al Kahaf Bookstore. All rights reserved.</p>
             </div>
           </div>
         </footer>

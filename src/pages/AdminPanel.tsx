@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -8,7 +8,7 @@ import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { ArrowLeft, Plus, Edit, Trash2, Save, Clock, Calendar, Users, BookOpen, TrendingUp, Palette, DollarSign, Eye, ShoppingCart } from 'lucide-react';
+import { ArrowLeft, Plus, Edit, Trash2, Save, Clock, Calendar, Users, BookOpen, TrendingUp, Palette, DollarSign, Upload, Image } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, PieChart, Pie, Cell, LineChart, Line, ResponsiveContainer } from 'recharts';
 
@@ -45,25 +45,24 @@ const AdminPanel = () => {
   const { toast } = useToast();
   const [currentTime, setCurrentTime] = useState(new Date());
   const [lastUpdated, setLastUpdated] = useState<Date | null>(null);
-  const [showDashboard, setShowDashboard] = useState(false);
   const [multiColorMode, setMultiColorMode] = useState(true);
   const [defaultTheme, setDefaultTheme] = useState('Ink Charcoal');
+  const [dragActive, setDragActive] = useState(false);
   
-  // Category color mapping
+  // Category color mapping with darker shades
   const categoryColors = {
-    'All': { hex: '#4B4E52', name: 'Ink Charcoal' },
-    'Spirituality': { hex: '#A89DA5', name: 'Dusty Lavender' },
-    'Biography': { hex: '#6B7A8F', name: 'Slate Blue' },
-    'Inspiration': { hex: '#A8B5A2', name: 'Sage Green' },
-    'Memoir': { hex: '#B9A39B', name: 'Warm Taupe' },
-    'Parenting': { hex: '#D8C1B2', name: 'Powder Blush' },
-    'Children': { hex: '#A7BFD6', name: 'Soft Cornflower' },
-    'Family': { hex: '#D6A77A', name: 'Muted Coral' },
-    'History': { hex: '#B5B39E', name: 'Olive Mist' },
-    'Theology': { hex: '#6B645E', name: 'Warm Graphite' }
+    'All': { hex: '#4B4E52', name: 'Ink Charcoal', dark: '#2A2D30' },
+    'Spirituality': { hex: '#A89DA5', name: 'Dusty Lavender', dark: '#6B5F65' },
+    'Biography': { hex: '#6B7A8F', name: 'Slate Blue', dark: '#3E4A5C' },
+    'Inspiration': { hex: '#A8B5A2', name: 'Sage Green', dark: '#6B7862' },
+    'Memoir': { hex: '#B9A39B', name: 'Warm Taupe', dark: '#7C655B' },
+    'Parenting': { hex: '#D8C1B2', name: 'Powder Blush', dark: '#9B8472' },
+    'Children': { hex: '#A7BFD6', name: 'Soft Cornflower', dark: '#6A7F96' },
+    'Family': { hex: '#D6A77A', name: 'Muted Coral', dark: '#996E3A' },
+    'History': { hex: '#B5B39E', name: 'Olive Mist', dark: '#78765E' },
+    'Theology': { hex: '#6B645E', name: 'Warm Graphite', dark: '#3E3A36' }
   };
 
-  // Book management state
   const [books, setBooks] = useState<Book[]>([
     {
     id: 1,
@@ -184,16 +183,14 @@ const AdminPanel = () => {
     category: ''
   });
 
-  // Store info state
   const [storeInfo, setStoreInfo] = useState<StoreInfo>({
-    name: 'Al Kahaf Bookshop',
+    name: 'Al Kahaf Bookstore',
     address: 'Chilimbulu Rd, Lusaka, Zambia',
     phone: '+260 XXX XXX XXX',
     email: 'info@alkahafbooks.zm',
     description: 'Your trusted source for authentic Islamic books and educational materials in Zambia.'
   });
 
-  // Discount codes state
   const [discountCodes, setDiscountCodes] = useState<DiscountCode[]>([]);
   const [newDiscount, setNewDiscount] = useState({
     code: '',
@@ -203,27 +200,6 @@ const AdminPanel = () => {
     expiryDate: ''
   });
 
-  // Dashboard data
-  const categoryData = Object.entries(
-    books.reduce((acc, book) => {
-      acc[book.category] = (acc[book.category] || 0) + 1;
-      return acc;
-    }, {} as Record<string, number>)
-  ).map(([category, count]) => ({
-    name: category,
-    books: count,
-    color: categoryColors[category as keyof typeof categoryColors]?.hex || '#6B7280'
-  }));
-
-  const salesData = [
-    { month: 'Jan', sales: 65, views: 120 },
-    { month: 'Feb', sales: 59, views: 110 },
-    { month: 'Mar', sales: 80, views: 140 },
-    { month: 'Apr', sales: 81, views: 160 },
-    { month: 'May', sales: 56, views: 130 },
-    { month: 'Jun', sales: 55, views: 125 }
-  ];
-
   // Update time every second
   useEffect(() => {
     const timer = setInterval(() => {
@@ -231,6 +207,53 @@ const AdminPanel = () => {
     }, 1000);
     return () => clearInterval(timer);
   }, []);
+
+  // Image upload handlers
+  const handleDrag = useCallback((e: React.DragEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (e.type === "dragenter" || e.type === "dragover") {
+      setDragActive(true);
+    } else if (e.type === "dragleave") {
+      setDragActive(false);
+    }
+  }, []);
+
+  const handleDrop = useCallback((e: React.DragEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setDragActive(false);
+
+    if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+      const file = e.dataTransfer.files[0];
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        const imageUrl = event.target?.result as string;
+        setNewBook({...newBook, image: imageUrl});
+      };
+      reader.readAsDataURL(file);
+      toast({
+        title: "Image Added",
+        description: "Image has been uploaded successfully",
+      });
+    }
+  }, [newBook, toast]);
+
+  const handleFileInput = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (e.target.files && e.target.files[0]) {
+      const file = e.target.files[0];
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        const imageUrl = event.target?.result as string;
+        setNewBook({...newBook, image: imageUrl});
+      };
+      reader.readAsDataURL(file);
+      toast({
+        title: "Image Added",
+        description: "Image has been uploaded successfully",
+      });
+    }
+  };
 
   const handleSaveBook = () => {
     if (editingBook) {
@@ -314,9 +337,29 @@ const AdminPanel = () => {
     return categoryColors[category as keyof typeof categoryColors] || categoryColors['All'];
   };
 
+  const categoryData = Object.entries(
+    books.reduce((acc, book) => {
+      acc[book.category] = (acc[book.category] || 0) + 1;
+      return acc;
+    }, {} as Record<string, number>)
+  ).map(([category, count]) => ({
+    name: category,
+    books: count,
+    color: categoryColors[category as keyof typeof categoryColors]?.hex || '#6B7280'
+  }));
+
+  const salesData = [
+    { month: 'Jan', sales: 65, views: 120 },
+    { month: 'Feb', sales: 59, views: 110 },
+    { month: 'Mar', sales: 80, views: 140 },
+    { month: 'Apr', sales: 81, views: 160 },
+    { month: 'May', sales: 56, views: 130 },
+    { month: 'Jun', sales: 55, views: 125 }
+  ];
+
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-blue-50 p-4" style={{ fontFamily: "'Poppins', sans-serif" }}>
-      <div className="max-w-7xl mx-auto">
+    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-blue-50 font-poppins" style={{ fontFamily: "'Poppins', sans-serif" }}>
+      <div className="max-w-7xl mx-auto p-4">
         {/* Header */}
         <div className="bg-white rounded-2xl shadow-lg p-6 mb-6">
           <div className="flex items-center justify-between">
@@ -333,24 +376,28 @@ const AdminPanel = () => {
                 />
                 <div>
                   <h1 className="text-2xl font-bold text-gray-800">Admin Panel</h1>
-                  <p className="text-gray-600">Al Kahaf Bookshop Management</p>
+                  <p className="text-gray-600">Al Kahaf Bookstore Management</p>
                 </div>
               </div>
             </div>
             
-            {/* Smart Time Block */}
-            <div className="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-xl p-4 border border-blue-100">
-              <div className="flex items-center gap-2 mb-1">
-                <Clock className="w-4 h-4 text-blue-600" />
-                <span className="text-sm font-medium text-blue-800">Current Time</span>
+            {/* Enhanced Smart Time Block */}
+            <div className="bg-gradient-to-br from-indigo-50 via-blue-50 to-purple-50 rounded-2xl p-6 border border-indigo-100 shadow-md">
+              <div className="flex items-center gap-2 mb-2">
+                <Clock className="w-5 h-5 text-indigo-600" />
+                <span className="text-sm font-semibold text-indigo-800 tracking-wide">Current Time</span>
               </div>
-              <div className="text-2xl font-mono font-bold text-blue-900">{formatTime(currentTime)}</div>
-              <div className="text-xs text-blue-600">{currentTime.toLocaleDateString('en-GB', { 
-                weekday: 'short', 
-                day: 'numeric', 
-                month: 'short', 
-                year: 'numeric' 
-              })}</div>
+              <div className="text-3xl font-mono font-black text-indigo-900 tracking-tight leading-none mb-1">
+                {formatTime(currentTime)}
+              </div>
+              <div className="text-xs text-indigo-600 font-medium tracking-wide">
+                {currentTime.toLocaleDateString('en-GB', { 
+                  weekday: 'short', 
+                  day: 'numeric', 
+                  month: 'short', 
+                  year: 'numeric' 
+                })}
+              </div>
             </div>
           </div>
         </div>
@@ -448,15 +495,61 @@ const AdminPanel = () => {
                         className="rounded-xl"
                       />
                     </div>
-                    <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">Image URL</label>
-                      <Input
-                        placeholder="https://example.com/image.jpg"
-                        value={newBook.image}
-                        onChange={(e) => setNewBook({...newBook, image: e.target.value})}
-                        className="rounded-xl"
-                      />
+                    
+                    {/* Enhanced Image Upload Section */}
+                    <div className="md:col-span-2">
+                      <label className="block text-sm font-medium text-gray-700 mb-2">Book Image</label>
+                      <div className="flex gap-4">
+                        <div className="flex-1">
+                          <Input
+                            placeholder="https://example.com/image.jpg"
+                            value={newBook.image}
+                            onChange={(e) => setNewBook({...newBook, image: e.target.value})}
+                            className="rounded-xl"
+                          />
+                        </div>
+                        <div className="flex gap-2">
+                          <input
+                            type="file"
+                            accept="image/*"
+                            onChange={handleFileInput}
+                            className="hidden"
+                            id="file-upload"
+                          />
+                          <Button
+                            type="button"
+                            variant="outline"
+                            onClick={() => document.getElementById('file-upload')?.click()}
+                            className="rounded-xl"
+                          >
+                            <Upload className="w-4 h-4 mr-2" />
+                            Browse
+                          </Button>
+                        </div>
+                      </div>
+                      
+                      {/* Drag and Drop Zone */}
+                      <div
+                        className={`mt-3 border-2 border-dashed rounded-xl p-6 text-center transition-colors ${
+                          dragActive 
+                            ? 'border-blue-400 bg-blue-50' 
+                            : 'border-gray-300 hover:border-gray-400'
+                        }`}
+                        onDragEnter={handleDrag}
+                        onDragLeave={handleDrag}
+                        onDragOver={handleDrag}
+                        onDrop={handleDrop}
+                      >
+                        <Image className="w-8 h-8 mx-auto mb-2 text-gray-400" />
+                        <p className="text-sm text-gray-600">
+                          Drag and drop an image here, or click browse to select
+                        </p>
+                        <p className="text-xs text-gray-500 mt-1">
+                          Supports: JPG, PNG, GIF up to 10MB
+                        </p>
+                      </div>
                     </div>
+                    
                     <div className="md:col-span-2">
                       <label className="block text-sm font-medium text-gray-700 mb-1">Book Description</label>
                       <Textarea
@@ -488,9 +581,9 @@ const AdminPanel = () => {
                     {books.map((book) => (
                       <div 
                         key={book.id} 
-                        className="border rounded-xl p-4"
+                        className="border-2 rounded-xl p-4"
                         style={{
-                          borderColor: `${getThemeColorForCategory(book.category).hex}30`,
+                          borderColor: `${getThemeColorForCategory(book.category).dark}80`,
                           backgroundColor: `${getThemeColorForCategory(book.category).hex}05`
                         }}
                       >
@@ -571,7 +664,8 @@ const AdminPanel = () => {
                                       variant="secondary"
                                       style={{
                                         backgroundColor: `${getThemeColorForCategory(book.category).hex}20`,
-                                        color: getThemeColorForCategory(book.category).hex
+                                        color: getThemeColorForCategory(book.category).dark,
+                                        borderColor: `${getThemeColorForCategory(book.category).hex}40`
                                       }}
                                     >
                                       {book.category}
@@ -600,7 +694,6 @@ const AdminPanel = () => {
             </div>
           </TabsContent>
 
-          {/* Store Info */}
           <TabsContent value="store">
             <Card className="shadow-lg border-0 bg-white rounded-2xl">
               <CardHeader className="bg-gradient-to-r from-purple-50 to-pink-50 rounded-t-2xl">
@@ -665,7 +758,6 @@ const AdminPanel = () => {
             </Card>
           </TabsContent>
 
-          {/* Discount Codes */}
           <TabsContent value="discounts">
             <div className="grid gap-6">
               <Card className="shadow-lg border-0 bg-white rounded-2xl">
@@ -759,7 +851,6 @@ const AdminPanel = () => {
             </div>
           </TabsContent>
 
-          {/* Color Mode Management */}
           <TabsContent value="colors">
             <Card className="shadow-lg border-0 bg-white rounded-2xl">
               <CardHeader className="bg-gradient-to-r from-indigo-50 to-purple-50 rounded-t-2xl">
@@ -818,10 +909,8 @@ const AdminPanel = () => {
             </Card>
           </TabsContent>
 
-          {/* Dashboard */}
           <TabsContent value="dashboard">
             <div className="grid gap-6">
-              {/* Key Metrics Cards */}
               <div className="grid md:grid-cols-4 gap-4">
                 <Card className="shadow-lg border-0 bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl">
                   <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
@@ -964,6 +1053,15 @@ const AdminPanel = () => {
           </TabsContent>
         </Tabs>
       </div>
+      
+      {/* Admin Panel Footer */}
+      <footer className="bg-gray-900 text-white py-8 mt-16">
+        <div className="max-w-7xl mx-auto px-4">
+          <div className="text-center text-sm text-gray-400">
+            <p>&copy; 2025 Al Kahaf Bookstore. Admin Panel.</p>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 };
