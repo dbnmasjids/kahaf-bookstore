@@ -34,23 +34,7 @@ export const BookCard = ({
 }: BookCardProps) => {
   const formatPrice = (price: number) => `ZMW ${price.toLocaleString()}`;
 
-  // Category color mapping for darker shades in list view
-  const categoryColors = {
-    'All': '#2A2D30',
-    'Spirituality': '#54495A',
-    'Biography': '#3A4455',
-    'Inspiration': '#545A51',
-    'Memoir': '#5A5049',
-    'Parenting': '#6B564A',
-    'Children': '#52687B',
-    'Family': '#6B5239',
-    'History': '#5A594E',
-    'Theology': '#3A352F'
-  };
-
   if (viewType === 'list') {
-    const darkColor = categoryColors[book.category as keyof typeof categoryColors] || categoryColors['All'];
-    
     return (
       <div 
         className="bg-white/95 backdrop-blur-sm rounded-2xl p-4 sm:p-6 shadow-lg hover:shadow-xl transition-all duration-300"
@@ -66,11 +50,7 @@ export const BookCard = ({
               <Badge 
                 variant="secondary" 
                 className="self-start sm:ml-2 text-xs border"
-                style={{
-                  backgroundColor: `${darkColor}15`,
-                  color: darkColor,
-                  borderColor: `${darkColor}30`
-                }}
+                style={badgeStyle}
               >
                 {book.category}
               </Badge>

@@ -147,7 +147,7 @@ const Index = () => {
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const { toast } = useToast();
 
-  // Category color mapping with full colors
+  // Category color mapping
   const categoryColors = {
     'All': { hex: '#4B4E52', name: 'Ink Charcoal' },
     'Spirituality': { hex: '#A89DA5', name: 'Dusty Lavender' },
@@ -253,7 +253,7 @@ const Index = () => {
     const categoryColor = categoryColors[category as keyof typeof categoryColors];
     return {
       backgroundColor: `${categoryColor.hex}20`,
-      color: `${categoryColor.hex}DD`,
+      color: categoryColor.hex,
       borderColor: `${categoryColor.hex}40`
     };
   };
@@ -294,7 +294,7 @@ const Index = () => {
                   className="h-10 sm:h-12 w-auto"
                 />
                 <div>
-                  <h1 className="text-lg sm:text-2xl font-bold text-gray-800">Al Kahaf Bookstore</h1>
+                  <h1 className="text-lg sm:text-2xl font-bold text-gray-800">Al Kahaf Bookshop</h1>
                   <p className="text-xs sm:text-sm text-gray-600">Islamic Books & Publications</p>
                 </div>
               </div>
@@ -361,12 +361,12 @@ const Index = () => {
                   className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 border-2 ${
                     selectedCategory === category 
                       ? 'text-white shadow-lg scale-105' 
-                      : 'text-white hover:scale-105 hover:shadow-md'
+                      : 'text-gray-700 hover:scale-105 bg-white/80 backdrop-blur-sm'
                   }`}
                   style={{
-                    backgroundColor: categoryColor.hex,
+                    backgroundColor: selectedCategory === category ? categoryColor.hex : 'rgba(255,255,255,0.8)',
                     borderColor: categoryColor.hex,
-                    opacity: selectedCategory === category ? 1 : 0.8
+                    color: selectedCategory === category ? 'white' : categoryColor.hex
                   }}
                 >
                   {category}
@@ -419,7 +419,7 @@ const Index = () => {
                     className="h-8 sm:h-10 w-auto"
                   />
                   <div>
-                    <h3 className="font-bold text-base sm:text-lg">Al Kahaf Bookstore</h3>
+                    <h3 className="font-bold text-base sm:text-lg">Al Kahaf Bookshop</h3>
                     <p className="text-xs sm:text-sm text-gray-400">Islamic Books & Publications</p>
                   </div>
                 </div>
@@ -459,7 +459,7 @@ const Index = () => {
             </div>
             
             <div className="border-t border-gray-800 mt-8 pt-8 text-center text-sm text-gray-400">
-              <p>&copy; 2025 Al Kahaf Bookstore. All rights reserved.</p>
+              <p>&copy; 2025 Al Kahaf Publications. All rights reserved.</p>
             </div>
           </div>
         </footer>
