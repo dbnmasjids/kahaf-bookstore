@@ -25,9 +25,9 @@ export const CartSidebar = ({ cartItems, onUpdateQuantity, onRemoveItem, onCheck
 
   const formatPrice = (price: number) => `ZMW ${price.toLocaleString()}`;
 
-  // Mature blue color to match the site theme
-  const matureBlue = '#4A5C7A';
-  const matureBlueHover = '#5A6B89';
+  // Dark Navy Blue to match Premium Glass Badge
+  const darkNavyBlue = '#1A252F';
+  const darkNavyBlueHover = '#2C3E50';
 
   return (
     <Sheet>
@@ -35,14 +35,14 @@ export const CartSidebar = ({ cartItems, onUpdateQuantity, onRemoveItem, onCheck
         <Button 
           className="fixed top-6 right-6 z-50 rounded-full shadow-lg"
           style={{
-            backgroundColor: matureBlue,
+            backgroundColor: darkNavyBlue,
             color: 'white'
           }}
           onMouseEnter={(e) => {
-            e.currentTarget.style.backgroundColor = matureBlueHover;
+            e.currentTarget.style.backgroundColor = darkNavyBlueHover;
           }}
           onMouseLeave={(e) => {
-            e.currentTarget.style.backgroundColor = matureBlue;
+            e.currentTarget.style.backgroundColor = darkNavyBlue;
           }}
         >
           <ShoppingCart className="w-5 h-5 mr-2" />
@@ -53,7 +53,7 @@ export const CartSidebar = ({ cartItems, onUpdateQuantity, onRemoveItem, onCheck
               className="ml-2"
               style={{
                 backgroundColor: 'white',
-                color: matureBlue
+                color: darkNavyBlue
               }}
             >
               {itemCount}
@@ -83,7 +83,7 @@ export const CartSidebar = ({ cartItems, onUpdateQuantity, onRemoveItem, onCheck
                 </div>
                 <div className="flex-1">
                   <h4 className="font-medium text-gray-800 mb-1 text-sm">{item.title}</h4>
-                  <p className="font-semibold mb-2" style={{ color: matureBlue }}>{formatPrice(item.price)}</p>
+                  <p className="font-semibold mb-2" style={{ color: darkNavyBlue }}>{formatPrice(item.price)}</p>
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
                       <Button
@@ -123,7 +123,7 @@ export const CartSidebar = ({ cartItems, onUpdateQuantity, onRemoveItem, onCheck
           <div className="mt-6 pt-6 border-t">
             <div 
               className="rounded-2xl p-4 mb-4"
-              style={{ backgroundColor: `${matureBlue}10` }}
+              style={{ backgroundColor: `${darkNavyBlue}10` }}
             >
               <div className="flex justify-between items-center mb-2">
                 <span className="text-gray-600">Subtotal:</span>
@@ -139,7 +139,7 @@ export const CartSidebar = ({ cartItems, onUpdateQuantity, onRemoveItem, onCheck
                 <span className="text-lg font-bold">Total:</span>
                 <span 
                   className="text-xl font-bold"
-                  style={{ color: matureBlue }}
+                  style={{ color: darkNavyBlue }}
                 >
                   {formatPrice(total + (total >= 500 ? 0 : 50))}
                 </span>
@@ -151,13 +151,13 @@ export const CartSidebar = ({ cartItems, onUpdateQuantity, onRemoveItem, onCheck
               className="w-full rounded-2xl text-white py-4 text-lg font-medium"
               size="lg"
               style={{
-                backgroundColor: matureBlue
+                backgroundColor: darkNavyBlue
               }}
               onMouseEnter={(e) => {
-                e.currentTarget.style.backgroundColor = matureBlueHover;
+                e.currentTarget.style.backgroundColor = darkNavyBlueHover;
               }}
               onMouseLeave={(e) => {
-                e.currentTarget.style.backgroundColor = matureBlue;
+                e.currentTarget.style.backgroundColor = darkNavyBlue;
               }}
             >
               Proceed to Checkout
