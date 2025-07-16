@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { BookCard } from '@/components/BookCard';
@@ -149,9 +148,9 @@ const Index = () => {
   const [showQuickLinksModal, setShowQuickLinksModal] = useState<string | null>(null);
   const { toast } = useToast();
 
-  // Enhanced color schemes with blue-900 theme
+  // Enhanced color schemes with navy blue theme
   const categoryColors = {
-    'All': { hex: '#172554', name: 'Blue 900', dark: '#1e3a8a', darker: '#172554' },
+    'All': { hex: '#1E3A8A', name: 'Navy Blue', dark: '#1E40AF', darker: '#1D4ED8' },
     'Spirituality': { hex: '#5A4A6B', name: 'Deep Lavender', dark: '#4A3A5B', darker: '#3A2A4B' },
     'Biography': { hex: '#3D4B5E', name: 'Dark Slate', dark: '#2D3B4E', darker: '#1D2B3E' },
     'Inspiration': { hex: '#4A5B3F', name: 'Forest Green', dark: '#3A4B2F', darker: '#2A3B1F' },
@@ -363,7 +362,7 @@ All books are carefully packaged to ensure they arrive in perfect condition, wit
 These terms are governed by the laws of the Republic of Zambia.
 
 **Contact:**
-For questions about these terms, contact us at alkahafpublications@gmail.com`
+For questions about these terms, contact us at info@alkahafbooks.zm`
       }
     };
     return content[link as keyof typeof content] || { title: link, content: 'Information coming soon.' };
@@ -405,10 +404,16 @@ For questions about these terms, contact us at alkahafpublications@gmail.com`
                 </div>
               </div>
               
-              <div className="hidden lg:flex items-center gap-4 text-sm text-gray-600">
-                <div className="flex items-center gap-1">
-                  <Phone className="w-4 h-4" />
-                  <span>+260 97 3343733</span>
+              <div className="flex items-center gap-2 sm:gap-4">
+                <div className="hidden lg:flex items-center gap-3 text-sm text-gray-600">
+                  <div className="flex items-center gap-1">
+                    <MapPin className="w-4 h-4" />
+                    <span>Chilimbulu Rd, Lusaka</span>
+                  </div>
+                  <div className="flex items-center gap-1">
+                    <Phone className="w-4 h-4" />
+                    <span>+260 97 3343733</span>
+                  </div>
                 </div>
               </div>
             </div>
@@ -417,11 +422,16 @@ For questions about these terms, contact us at alkahafpublications@gmail.com`
 
         <div className="container mx-auto px-4 sm:px-6 py-6 sm:py-8">
           <div className="flex flex-col lg:flex-row gap-6 items-start lg:items-center justify-between mb-8">
-            <div className="flex flex-wrap gap-3 justify-center lg:justify-start w-full lg:w-auto">
+            <div className="flex flex-wrap gap-3 justify-center sm:justify-start w-full lg:w-auto">
               <Button
                 variant={viewType === 'glass' ? 'default' : 'outline'}
                 onClick={() => setViewType('glass')}
-                className="rounded-full font-medium bg-blue-900 hover:bg-blue-800 text-white border-blue-900"
+                className="rounded-full font-medium"
+                style={{
+                  backgroundColor: viewType === 'glass' ? '#1E3A8A' : 'transparent',
+                  borderColor: '#1E3A8A',
+                  color: viewType === 'glass' ? 'white' : '#1E3A8A'
+                }}
               >
                 <Sparkles className="w-4 h-4 mr-2" />
                 Premium Glass
@@ -429,7 +439,12 @@ For questions about these terms, contact us at alkahafpublications@gmail.com`
               <Button
                 variant={viewType === 'list' ? 'default' : 'outline'}
                 onClick={() => setViewType('list')}
-                className="rounded-full font-medium bg-blue-900 hover:bg-blue-800 text-white border-blue-900"
+                className="rounded-full font-medium"
+                style={{
+                  backgroundColor: viewType === 'list' ? '#1E3A8A' : 'transparent',
+                  borderColor: '#1E3A8A',
+                  color: viewType === 'list' ? 'white' : '#1E3A8A'
+                }}
               >
                 <List className="w-4 h-4 mr-2" />
                 Elegant List
@@ -449,7 +464,7 @@ For questions about these terms, contact us at alkahafpublications@gmail.com`
             </div>
           </div>
 
-          <div className="flex flex-wrap gap-3 mb-8 justify-center lg:justify-start">
+          <div className="flex flex-wrap gap-3 mb-8 justify-center md:justify-start">
             {categories.map(category => {
               const categoryColor = categoryColors[category as keyof typeof categoryColors];
               const isSelected = selectedCategory === category;
@@ -539,6 +554,10 @@ For questions about these terms, contact us at alkahafpublications@gmail.com`
               <div>
                 <h4 className="font-semibold mb-4">Contact Information</h4>
                 <div className="space-y-2 text-sm text-gray-400">
+                  <div className="flex items-center gap-2">
+                    <MapPin className="w-4 h-4" />
+                    <span>Chilimbulu Rd, Lusaka, Zambia</span>
+                  </div>
                   <div className="flex items-center gap-2">
                     <Phone className="w-4 h-4" />
                     <span>+260 97 3343733</span>
