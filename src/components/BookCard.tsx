@@ -40,10 +40,10 @@ export const BookCard = ({
 }: BookCardProps) => {
   const formatPrice = (price: number) => `ZMW ${price.toLocaleString()}`;
 
-  // Mature blue color for list view and default elements
-  const matureBlue = '#4A5C7A'; // More muted, sophisticated blue
-  const matureBlueHover = '#5A6B89';
-  const matureBlueLight = '#6B7A98';
+  // Enhanced mature blue color for list view with stronger contrast
+  const matureBlue = '#2A3A5A'; // Much darker, more professional blue
+  const matureBlueHover = '#3A4A6A';
+  const matureBlueLight = '#4A5A7A';
 
   if (viewType === 'list') {
     return (
@@ -53,7 +53,8 @@ export const BookCard = ({
           ...listCardStyle,
           borderColor: matureBlue,
           borderWidth: '2px',
-          borderStyle: 'solid'
+          borderStyle: 'solid',
+          backgroundColor: `${matureBlue}05` // Very light tint background
         }}
       >
         <div className="flex gap-4 sm:gap-6">
@@ -67,30 +68,31 @@ export const BookCard = ({
                 variant="secondary" 
                 className="self-start sm:ml-2 text-xs border font-medium"
                 style={{
-                  backgroundColor: `${matureBlue}20`,
-                  color: matureBlue,
-                  borderColor: `${matureBlue}60`
+                  backgroundColor: matureBlue,
+                  color: 'white',
+                  borderColor: matureBlue
                 }}
               >
                 {book.category}
               </Badge>
             </div>
-            <p className="text-sm mb-4 line-clamp-2" style={{ color: matureBlueLight }}>{book.description}</p>
+            <p className="text-sm mb-4 line-clamp-2" style={{ color: matureBlue }}>{book.description}</p>
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
               <div className="flex items-center gap-4">
                 <span className="text-xl sm:text-2xl font-bold" style={{ color: matureBlue }}>{formatPrice(book.price)}</span>
-                <span className="text-sm" style={{ color: matureBlueLight }}>Stock: {book.qty}</span>
+                <span className="text-sm font-medium" style={{ color: matureBlue }}>Stock: {book.qty}</span>
               </div>
               <div className="flex gap-2">
                 <Button
                   variant="outline"
                   size="sm"
                   onClick={() => onViewDetails(book)}
-                  className="rounded-full flex-1 sm:flex-none hover:text-white"
+                  className="rounded-full flex-1 sm:flex-none hover:text-white font-medium"
                   style={{
                     borderColor: matureBlue,
                     color: matureBlue,
-                    backgroundColor: 'transparent'
+                    backgroundColor: 'transparent',
+                    borderWidth: '2px'
                   }}
                   onMouseEnter={(e) => {
                     e.currentTarget.style.backgroundColor = matureBlue;
@@ -106,17 +108,21 @@ export const BookCard = ({
                 </Button>
                 <Button
                   onClick={() => onAddToCart(book)}
-                  className="rounded-full flex-1 sm:flex-none"
+                  className="rounded-full flex-1 sm:flex-none font-medium"
                   size="sm"
                   style={{
                     backgroundColor: matureBlue,
-                    color: 'white'
+                    color: 'white',
+                    borderWidth: '2px',
+                    borderColor: matureBlue
                   }}
                   onMouseEnter={(e) => {
                     e.currentTarget.style.backgroundColor = matureBlueHover;
+                    e.currentTarget.style.borderColor = matureBlueHover;
                   }}
                   onMouseLeave={(e) => {
                     e.currentTarget.style.backgroundColor = matureBlue;
+                    e.currentTarget.style.borderColor = matureBlue;
                   }}
                 >
                   <ShoppingCart className="w-4 h-4 mr-1" />
@@ -130,14 +136,18 @@ export const BookCard = ({
     );
   }
 
-  // Glass view with theme-based styling
-  const cardColor = categoryColor || { hex: matureBlue, dark: matureBlue, darker: '#3A4C6A' };
+  // Glass view with enhanced theme-based styling and darker colors
+  const cardColor = categoryColor || { hex: matureBlue, dark: matureBlue, darker: '#1A2A4A' };
   
   return (
     <div className="group relative">
       <div 
         className="backdrop-blur-md rounded-3xl p-4 sm:p-6 shadow-2xl hover:shadow-3xl transition-all duration-500 hover:scale-105"
-        style={glassCardStyle}
+        style={{
+          ...glassCardStyle,
+          backgroundColor: `${cardColor.hex}15`, // Light background tint
+          border: `2px solid ${cardColor.hex}`
+        }}
       >
         <div className="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent rounded-3xl" />
         <div className="relative z-10">
@@ -148,36 +158,37 @@ export const BookCard = ({
             variant="secondary" 
             className="mb-2 text-xs backdrop-blur-sm font-medium"
             style={{
-              backgroundColor: `${cardColor.hex}30`,
-              color: cardColor.darker,
+              backgroundColor: cardColor.hex,
+              color: 'white',
               borderColor: cardColor.hex,
-              border: `1px solid ${cardColor.hex}`
+              border: `2px solid ${cardColor.hex}`
             }}
           >
             {book.category}
           </Badge>
-          <h3 className="text-base sm:text-lg font-semibold mb-2 drop-shadow-lg line-clamp-1" style={{ color: cardColor.darker }}>{book.title}</h3>
-          <p className="text-sm mb-4 line-clamp-2 drop-shadow" style={{ color: cardColor.dark }}>{book.description}</p>
+          <h3 className="text-base sm:text-lg font-semibold mb-2 drop-shadow-lg line-clamp-1" style={{ color: cardColor.hex }}>{book.title}</h3>
+          <p className="text-sm mb-4 line-clamp-2 drop-shadow" style={{ color: cardColor.hex }}>{book.description}</p>
           <div className="flex items-center justify-between mb-4">
-            <span className="text-lg sm:text-2xl font-bold drop-shadow-lg" style={{ color: cardColor.darker }}>{formatPrice(book.price)}</span>
-            <span className="text-sm drop-shadow" style={{ color: cardColor.dark }}>Stock: {book.qty}</span>
+            <span className="text-lg sm:text-2xl font-bold drop-shadow-lg" style={{ color: cardColor.hex }}>{formatPrice(book.price)}</span>
+            <span className="text-sm drop-shadow font-medium" style={{ color: cardColor.hex }}>Stock: {book.qty}</span>
           </div>
           <div className="flex gap-2">
             <Button
               variant="outline"
               size="sm"
               onClick={() => onViewDetails(book)}
-              className="rounded-full flex-1 text-xs sm:text-sm"
+              className="rounded-full flex-1 text-xs sm:text-sm font-medium"
               style={{
-                backgroundColor: `${cardColor.hex}20`,
+                backgroundColor: 'white',
                 borderColor: cardColor.hex,
-                color: cardColor.darker
+                color: cardColor.hex,
+                borderWidth: '2px'
               }}
               onMouseEnter={(e) => {
-                e.currentTarget.style.backgroundColor = `${cardColor.hex}40`;
+                e.currentTarget.style.backgroundColor = `${cardColor.hex}20`;
               }}
               onMouseLeave={(e) => {
-                e.currentTarget.style.backgroundColor = `${cardColor.hex}20`;
+                e.currentTarget.style.backgroundColor = 'white';
               }}
             >
               <Eye className="w-4 h-4 mr-1" />
@@ -185,18 +196,20 @@ export const BookCard = ({
             </Button>
             <Button
               onClick={() => onAddToCart(book)}
-              className="rounded-full flex-1 text-xs sm:text-sm"
+              className="rounded-full flex-1 text-xs sm:text-sm font-medium"
               size="sm"
               style={{
                 backgroundColor: cardColor.hex,
                 color: 'white',
-                border: `1px solid ${cardColor.hex}`
+                border: `2px solid ${cardColor.hex}`
               }}
               onMouseEnter={(e) => {
                 e.currentTarget.style.backgroundColor = cardColor.dark;
+                e.currentTarget.style.borderColor = cardColor.dark;
               }}
               onMouseLeave={(e) => {
                 e.currentTarget.style.backgroundColor = cardColor.hex;
+                e.currentTarget.style.borderColor = cardColor.hex;
               }}
             >
               <ShoppingCart className="w-4 h-4 mr-1" />

@@ -34,7 +34,7 @@ const books: Book[] = [
     description: "A practical handbook focusing on how to both deliver and receive spiritual prophecy in a grounded, humble manner. Emphasizes character, moderation, and maturity over flashy spiritual displays.",
     price: 100,
     qty: 10,
-    image: "https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=400&h=600&fit=crop",
+    image: "/lovable-uploads/a53af9ae-3179-4259-86c7-c4a57cba0da5.png",
     category: "Spirituality"
   },
   {
@@ -43,7 +43,7 @@ const books: Book[] = [
     description: "A condensed biography collection of the Prophet Muhammad's companions, highlighting their lives, virtues, and key contributions. Great for readers seeking a quick yet meaningful introduction to early Islamic figures.",
     price: 100,
     qty: 10,
-    image: "https://images.unsplash.com/photo-1509021436665-8f07dbf5bf1d?w=400&h=600&fit=crop",
+    image: "/lovable-uploads/3bed07b1-70b7-45af-82d6-925545d8ad4b.png",
     category: "Biography"
   },
   {
@@ -52,7 +52,7 @@ const books: Book[] = [
     description: "Narrates personal journeys of courage, faith, and struggle—first-person accounts of confronting danger. Ideal for inspirational reading around resilience and spiritual growth.",
     price: 100,
     qty: 10,
-    image: "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=400&h=600&fit=crop",
+    image: "/lovable-uploads/0b178039-c529-465b-a9db-b96c7ddbfb03.png",
     category: "Inspiration"
   },
   {
@@ -61,7 +61,7 @@ const books: Book[] = [
     description: "Documents a spiritual journey and conversion story—from Western settings to pilgrimage in Mecca. Explores intercultural religious experience and personal transformation.",
     price: 100,
     qty: 10,
-    image: "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=400&h=600&fit=crop",
+    image: "/lovable-uploads/c42707fe-bae7-4918-b061-b5500c32d165.png",
     category: "Memoir"
   },
   {
@@ -70,7 +70,7 @@ const books: Book[] = [
     description: "An uplifting reflection on parenting, disability, and divine wisdom. Shares how raising a child with special needs can bring unexpected joy, spiritual growth, and deeper compassion.",
     price: 100,
     qty: 10,
-    image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=600&fit=crop",
+    image: "/lovable-uploads/227e2e96-e4f5-4e9a-affa-47ff6f73aa5a.png",
     category: "Parenting"
   },
   {
@@ -79,7 +79,7 @@ const books: Book[] = [
     description: "A children's story about empathy, perseverance, and unexpected helpers. The camel's tears symbolize struggle and emotional expression in a beautifully illustrated tale.",
     price: 100,
     qty: 10,
-    image: "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=400&h=600&fit=crop",
+    image: "/lovable-uploads/d4664fad-ae98-4eb4-814f-3384c5aadea2.png",
     category: "Children"
   },
   {
@@ -88,7 +88,7 @@ const books: Book[] = [
     description: "A children's tale featuring magical realism—a fantastical creature that flies, used as a metaphor for dreams, transformation, and overcoming fears.",
     price: 100,
     qty: 10,
-    image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=600&fit=crop",
+    image: "/lovable-uploads/b64960c9-82bc-466c-a260-0107f412406a.png",
     category: "Children"
   },
   {
@@ -97,7 +97,7 @@ const books: Book[] = [
     description: "A whimsical children's book about an unusual elephant exploring themes like uniqueness, acceptance, and friendship through colorful storytelling.",
     price: 100,
     qty: 10,
-    image: "https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=400&h=600&fit=crop",
+    image: "/lovable-uploads/227e2e96-e4f5-4e9a-affa-47ff6f73aa5a.png",
     category: "Children"
   },
   {
@@ -106,7 +106,7 @@ const books: Book[] = [
     description: "A motivational text about courage—real examples of valor, moral strength, and spiritual bravery that inspire readers to face their own challenges.",
     price: 100,
     qty: 10,
-    image: "https://images.unsplash.com/photo-1509021436665-8f07dbf5bf1d?w=400&h=600&fit=crop",
+    image: "/lovable-uploads/a1fd4827-7a33-4e26-9ada-15bec8c9c08e.png",
     category: "Inspiration"
   },
   {
@@ -115,7 +115,7 @@ const books: Book[] = [
     description: "A practical guidebook for Muslim families wanting to structure their day according to the Prophet Muhammad's traditions (Sunnah). Covers routines, meals, prayer, and conduct in an accessible format.",
     price: 100,
     qty: 10,
-    image: "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=400&h=600&fit=crop",
+    image: "/lovable-uploads/227e2e96-e4f5-4e9a-affa-47ff6f73aa5a.png",
     category: "Family"
   },
   {
@@ -124,7 +124,7 @@ const books: Book[] = [
     description: "A historical overview covering the Ottoman Empire, Turkish culture, and Turkey's modern rise. Aimed at readers seeking concise history and cultural insight into Turkish civilization.",
     price: 100,
     qty: 10,
-    image: "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=400&h=600&fit=crop",
+    image: "/lovable-uploads/4eb2d891-db66-41c7-ae3e-ffd18f374fea.png",
     category: "History"
   },
   {
@@ -133,7 +133,7 @@ const books: Book[] = [
     description: "An Islamic eschatological work focusing on the Dajjal (Antichrist). Explains prophecy, signs of the end-times, and guidance for recognition and spiritual readiness.",
     price: 100,
     qty: 10,
-    image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=600&fit=crop",
+    image: "/lovable-uploads/840ff649-0c0f-4cf7-ac34-e950cc9395fe.png",
     category: "Theology"
   }
 ];
@@ -148,17 +148,18 @@ const Index = () => {
   const [showQuickLinksModal, setShowQuickLinksModal] = useState<string | null>(null);
   const { toast } = useToast();
 
+  // Enhanced color schemes with darker, more readable colors
   const categoryColors = {
-    'All': { hex: '#4A5C7A', name: 'Mature Steel', dark: '#3A4C6A', darker: '#2A3C5A' },
-    'Spirituality': { hex: '#8B7C93', name: 'Muted Lavender', dark: '#6B5C73', darker: '#4B3C53' },
-    'Biography': { hex: '#5D6B7E', name: 'Sophisticated Slate', dark: '#4D5B6E', darker: '#3D4B5E' },
-    'Inspiration': { hex: '#7A8B6F', name: 'Refined Sage', dark: '#6A7B5F', darker: '#5A6B4F' },
-    'Memoir': { hex: '#9B8079', name: 'Warm Stone', dark: '#8B7069', darker: '#7B6059' },
-    'Parenting': { hex: '#C4A590', name: 'Soft Camel', dark: '#B49580', darker: '#A48570' },
-    'Children': { hex: '#8BA4C4', name: 'Gentle Blue', dark: '#7B94B4', darker: '#6B84A4' },
-    'Family': { hex: '#B8956B', name: 'Earthy Gold', dark: '#A8855B', darker: '#98754B' },
-    'History': { hex: '#999580', name: 'Muted Olive', dark: '#898570', darker: '#797560' },
-    'Theology': { hex: '#6B645E', name: 'Warm Graphite', dark: '#5B5450', darker: '#4B4440' }
+    'All': { hex: '#2A3A5A', name: 'Deep Navy', dark: '#1E2B47', darker: '#152135' },
+    'Spirituality': { hex: '#5A4A6B', name: 'Deep Lavender', dark: '#4A3A5B', darker: '#3A2A4B' },
+    'Biography': { hex: '#3D4B5E', name: 'Dark Slate', dark: '#2D3B4E', darker: '#1D2B3E' },
+    'Inspiration': { hex: '#4A5B3F', name: 'Forest Green', dark: '#3A4B2F', darker: '#2A3B1F' },
+    'Memoir': { hex: '#6B5049', name: 'Earth Brown', dark: '#5B4039', darker: '#4B3029' },
+    'Parenting': { hex: '#8B6B50', name: 'Rich Camel', dark: '#7B5B40', darker: '#6B4B30' },
+    'Children': { hex: '#4A6B8B', name: 'Deep Sky Blue', dark: '#3A5B7B', darker: '#2A4B6B' },
+    'Family': { hex: '#7B653B', name: 'Golden Brown', dark: '#6B552B', darker: '#5B451B' },
+    'History': { hex: '#5A5A40', name: 'Deep Olive', dark: '#4A4A30', darker: '#3A3A20' },
+    'Theology': { hex: '#4B3B35', name: 'Dark Walnut', dark: '#3B2B25', darker: '#2B1B15' }
   };
 
   const categories = ['All', ...Array.from(new Set(books.map(book => book.category)))];
@@ -223,7 +224,7 @@ const Index = () => {
     if (viewType === 'glass') {
       const selectedColor = categoryColors[selectedCategory as keyof typeof categoryColors];
       return {
-        background: `linear-gradient(135deg, ${selectedColor.darker}60, ${selectedColor.darker}80, ${selectedColor.hex}40)`,
+        background: `linear-gradient(135deg, ${selectedColor.darker}80, ${selectedColor.dark}60, ${selectedColor.hex}40)`,
         minHeight: '100vh'
       };
     }
@@ -234,31 +235,13 @@ const Index = () => {
     if (viewType === 'glass') {
       const selectedColor = categoryColors[selectedCategory as keyof typeof categoryColors];
       return {
-        backgroundColor: `${selectedColor.hex}15`,
+        backgroundColor: `${selectedColor.hex}20`,
         backdropFilter: 'blur(20px)',
         border: `2px solid ${selectedColor.hex}`,
-        color: selectedColor.dark
+        color: selectedColor.darker
       };
     }
     return {};
-  };
-
-  const getListCardStyle = (category: string) => {
-    const categoryColor = categoryColors[category as keyof typeof categoryColors];
-    return {
-      border: `2px solid ${categoryColor.hex}`,
-      backgroundColor: `${categoryColor.hex}08`
-    };
-  };
-
-  const getBadgeStyle = (category: string) => {
-    const categoryColor = categoryColors[category as keyof typeof categoryColors];
-    return {
-      backgroundColor: `${categoryColor.hex}20`,
-      color: categoryColor.darker,
-      borderColor: `${categoryColor.hex}60`,
-      border: `1px solid ${categoryColor.hex}60`
-    };
   };
 
   const handleAdminAccess = () => {
@@ -313,6 +296,7 @@ All books are carefully packaged to ensure they arrive in perfect condition, wit
 
 **Refunds:**
 - Full refund issued within 5-7 business days after inspection
+- Return shipping costs are customer's responsibility unless item was damaged/defective
 - Return shipping costs are customer's responsibility unless item was damaged/defective
 - Refunds processed to original payment method
 
@@ -443,6 +427,11 @@ For questions about these terms, contact us at info@alkahafbooks.zm`
                 variant={viewType === 'glass' ? 'default' : 'outline'}
                 onClick={() => setViewType('glass')}
                 className="rounded-full"
+                style={{
+                  backgroundColor: viewType === 'glass' ? '#2A3A5A' : 'transparent',
+                  borderColor: '#2A3A5A',
+                  color: viewType === 'glass' ? 'white' : '#2A3A5A'
+                }}
               >
                 <Sparkles className="w-4 h-4 mr-2" />
                 Premium Glass
@@ -451,6 +440,11 @@ For questions about these terms, contact us at info@alkahafbooks.zm`
                 variant={viewType === 'list' ? 'default' : 'outline'}
                 onClick={() => setViewType('list')}
                 className="rounded-full"
+                style={{
+                  backgroundColor: viewType === 'list' ? '#2A3A5A' : 'transparent',
+                  borderColor: '#2A3A5A',
+                  color: viewType === 'list' ? 'white' : '#2A3A5A'
+                }}
               >
                 <List className="w-4 h-4 mr-2" />
                 Elegant List
@@ -484,18 +478,18 @@ For questions about these terms, contact us at info@alkahafbooks.zm`
                       : 'shadow-md hover:shadow-lg'
                   }`}
                   style={{
-                    backgroundColor: isSelected ? 'white' : categoryColor.dark,
+                    backgroundColor: isSelected ? 'white' : categoryColor.hex,
                     borderColor: categoryColor.hex,
-                    color: isSelected ? categoryColor.dark : 'white',
+                    color: isSelected ? categoryColor.hex : 'white',
                   }}
                   onMouseEnter={(e) => {
                     if (!isSelected) {
-                      e.currentTarget.style.backgroundColor = `${categoryColor.hex}60`;
+                      e.currentTarget.style.backgroundColor = categoryColor.dark;
                     }
                   }}
                   onMouseLeave={(e) => {
                     if (!isSelected) {
-                      e.currentTarget.style.backgroundColor = categoryColor.dark;
+                      e.currentTarget.style.backgroundColor = categoryColor.hex;
                     }
                   }}
                 >
