@@ -207,24 +207,10 @@ const AdminPanel = () => {
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-50 to-blue-50">
       {/* Admin API Panel Modal */}
-      {showApiPanel && (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-2xl w-full max-w-4xl max-h-[90vh] overflow-hidden">
-            <div className="p-4 border-b flex justify-between items-center">
-              <h2 className="text-2xl font-bold text-gray-800">API Testing Panel</h2>
-              <button
-                onClick={() => setShowApiPanel(false)}
-                className="text-gray-500 hover:text-gray-700 text-2xl"
-              >
-                ×
-              </button>
-            </div>
-            <div className="overflow-y-auto max-h-[calc(90vh-80px)]">
-              <AdminApiPanel />
-            </div>
-          </div>
-        </div>
-      )}
+      <AdminApiPanel 
+        isOpen={showApiPanel}
+        onClose={() => setShowApiPanel(false)}
+      />
 
       <header 
         className="bg-white shadow-sm border-b sticky top-0 z-40"
