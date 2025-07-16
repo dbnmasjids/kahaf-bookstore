@@ -148,9 +148,9 @@ const Index = () => {
   const [showQuickLinksModal, setShowQuickLinksModal] = useState<string | null>(null);
   const { toast } = useToast();
 
-  // Enhanced color schemes with darker, more readable colors
+  // Enhanced color schemes with navy blue theme
   const categoryColors = {
-    'All': { hex: '#2A3A5A', name: 'Deep Navy', dark: '#1E2B47', darker: '#152135' },
+    'All': { hex: '#1E3A8A', name: 'Navy Blue', dark: '#1E40AF', darker: '#1D4ED8' },
     'Spirituality': { hex: '#5A4A6B', name: 'Deep Lavender', dark: '#4A3A5B', darker: '#3A2A4B' },
     'Biography': { hex: '#3D4B5E', name: 'Dark Slate', dark: '#2D3B4E', darker: '#1D2B3E' },
     'Inspiration': { hex: '#4A5B3F', name: 'Forest Green', dark: '#3A4B2F', darker: '#2A3B1F' },
@@ -394,7 +394,7 @@ For questions about these terms, contact us at info@alkahafbooks.zm`
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3 sm:gap-4">
                 <img 
-                  src="/lovable-uploads/b224ad6e-41a1-4608-bd55-02ab3fa3bf60.png" 
+                  src="/lovable-uploads/4a3a736b-822b-4e6e-975c-2b75a79fd226.png" 
                   alt="Al Kahaf Publications" 
                   className="h-10 sm:h-12 w-auto"
                 />
@@ -412,7 +412,7 @@ For questions about these terms, contact us at info@alkahafbooks.zm`
                   </div>
                   <div className="flex items-center gap-1">
                     <Phone className="w-4 h-4" />
-                    <span>+260 XXX XXX XXX</span>
+                    <span>+260 97 3343733</span>
                   </div>
                 </div>
               </div>
@@ -422,15 +422,15 @@ For questions about these terms, contact us at info@alkahafbooks.zm`
 
         <div className="container mx-auto px-4 sm:px-6 py-6 sm:py-8">
           <div className="flex flex-col lg:flex-row gap-6 items-start lg:items-center justify-between mb-8">
-            <div className="flex flex-wrap gap-3">
+            <div className="flex flex-wrap gap-3 justify-center sm:justify-start w-full lg:w-auto">
               <Button
                 variant={viewType === 'glass' ? 'default' : 'outline'}
                 onClick={() => setViewType('glass')}
-                className="rounded-full"
+                className="rounded-full font-medium"
                 style={{
-                  backgroundColor: viewType === 'glass' ? '#2A3A5A' : 'transparent',
-                  borderColor: '#2A3A5A',
-                  color: viewType === 'glass' ? 'white' : '#2A3A5A'
+                  backgroundColor: viewType === 'glass' ? '#1E3A8A' : 'transparent',
+                  borderColor: '#1E3A8A',
+                  color: viewType === 'glass' ? 'white' : '#1E3A8A'
                 }}
               >
                 <Sparkles className="w-4 h-4 mr-2" />
@@ -439,11 +439,11 @@ For questions about these terms, contact us at info@alkahafbooks.zm`
               <Button
                 variant={viewType === 'list' ? 'default' : 'outline'}
                 onClick={() => setViewType('list')}
-                className="rounded-full"
+                className="rounded-full font-medium"
                 style={{
-                  backgroundColor: viewType === 'list' ? '#2A3A5A' : 'transparent',
-                  borderColor: '#2A3A5A',
-                  color: viewType === 'list' ? 'white' : '#2A3A5A'
+                  backgroundColor: viewType === 'list' ? '#1E3A8A' : 'transparent',
+                  borderColor: '#1E3A8A',
+                  color: viewType === 'list' ? 'white' : '#1E3A8A'
                 }}
               >
                 <List className="w-4 h-4 mr-2" />
@@ -464,7 +464,7 @@ For questions about these terms, contact us at info@alkahafbooks.zm`
             </div>
           </div>
 
-          <div className="flex flex-wrap gap-3 mb-8">
+          <div className="flex flex-wrap gap-3 mb-8 justify-center md:justify-start">
             {categories.map(category => {
               const categoryColor = categoryColors[category as keyof typeof categoryColors];
               const isSelected = selectedCategory === category;
@@ -537,7 +537,7 @@ For questions about these terms, contact us at info@alkahafbooks.zm`
               <div>
                 <div className="flex items-center gap-3 mb-4">
                   <img 
-                    src="/lovable-uploads/b224ad6e-41a1-4608-bd55-02ab3fa3bf60.png" 
+                    src="/lovable-uploads/4a3a736b-822b-4e6e-975c-2b75a79fd226.png" 
                     alt="Al Kahaf Publications" 
                     className="h-8 sm:h-10 w-auto"
                   />
@@ -560,11 +560,11 @@ For questions about these terms, contact us at info@alkahafbooks.zm`
                   </div>
                   <div className="flex items-center gap-2">
                     <Phone className="w-4 h-4" />
-                    <span>+260 XXX XXX XXX</span>
+                    <span>+260 97 3343733</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <Mail className="w-4 h-4" />
-                    <span>info@alkahafbooks.zm</span>
+                    <span>alkahafpublications@gmail.com</span>
                   </div>
                 </div>
               </div>
