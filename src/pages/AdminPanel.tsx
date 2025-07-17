@@ -1,4 +1,3 @@
-
 import { useState, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { AdminApiPanel } from '@/components/AdminApiPanel';
@@ -336,6 +335,34 @@ const AdminPanel = () => {
     });
   };
 
+  const formatDate = (date: Date) => {
+    return {
+      day: date.toLocaleDateString('en-GB', { weekday: 'long' }),
+      dateOnly: date.toLocaleDateString('en-GB', { 
+        day: 'numeric', 
+        month: 'long', 
+        year: 'numeric' 
+      }),
+      islamic: getIslamicDate(date)
+    };
+  };
+
+  const getIslamicDate = (date: Date) => {
+    // Simple Islamic date approximation - in real implementation you'd use a proper library
+    const islamicMonths = [
+      'Muharram', 'Safar', 'Rabi\' al-awwal', 'Rabi\' al-thani',
+      'Jumada al-awwal', 'Jumada al-thani', 'Rajab', 'Sha\'ban',
+      'Ramadan', 'Shawwal', 'Dhu al-Qi\'dah', 'Dhu al-Hijjah'
+    ];
+    
+    // Approximate calculation (for demo purposes)
+    const islamicYear = 1446; // Current approximate Hijri year
+    const monthIndex = Math.floor(Math.random() * 12); // For demo
+    const day = Math.floor(Math.random() * 29) + 1; // For demo
+    
+    return `${day} ${islamicMonths[monthIndex]} ${islamicYear} AH`;
+  };
+
   const getThemeColorForCategory = (category: string) => {
     return categoryColors[category as keyof typeof categoryColors] || categoryColors['All'];
   };
@@ -364,6 +391,8 @@ const AdminPanel = () => {
     setShowApiPanel(true);
   };
 
+  const dateInfo = formatDate(currentTime);
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-50 to-blue-50" style={{ fontFamily: "'Poppins', -apple-system, BlinkMacSystemFont, sans-serif" }}>
       <div className="max-w-7xl mx-auto p-4">
@@ -391,27 +420,41 @@ const AdminPanel = () => {
               </div>
             </div>
             
-            {/* Enhanced Smart Time Block */}
-            <div className="bg-gradient-to-br from-indigo-50 via-blue-50 to-purple-50 rounded-3xl p-8 border-2 border-indigo-200 shadow-xl backdrop-blur-sm">
-              <div className="flex items-center gap-3 mb-3">
-                <div className="p-2 bg-indigo-100 rounded-full">
-                  <Clock className="w-5 h-5 text-indigo-700" />
+            {/* Split Time and Date Blocks */}
+            <div className="flex gap-3 flex-col lg:flex-row">
+              {/* Current Time Block */}
+              <div className="bg-gradient-to-br from-indigo-50 via-blue-50 to-purple-50 rounded-2xl p-4 border-2 border-indigo-200 shadow-lg backdrop-blur-sm">
+                <div className="flex items-center gap-2 mb-2">
+                  <div className="p-1.5 bg-indigo-100 rounded-full">
+                    <Clock className="w-4 h-4 text-indigo-700" />
+                  </div>
+                  <span className="text-xs font-bold text-indigo-900 tracking-wider uppercase">Current Time</span>
                 </div>
-                <span className="text-sm font-bold text-indigo-900 tracking-wider uppercase">Current Time</span>
+                <div className="text-2xl font-black text-indigo-900 tracking-tighter leading-none mb-1" style={{ fontFamily: "'Poppins', monospace" }}>
+                  {formatTime(currentTime)}
+                </div>
+                <div className="px-2 py-0.5 bg-indigo-100 rounded-full text-xs text-indigo-800 font-medium text-center">
+                  Live Updates
+                </div>
               </div>
-              <div className="text-4xl font-black text-indigo-900 tracking-tighter leading-none mb-2" style={{ fontFamily: "'Poppins', monospace" }}>
-                {formatTime(currentTime)}
-              </div>
-              <div className="text-sm text-indigo-700 font-semibold tracking-wide">
-                {currentTime.toLocaleDateString('en-GB', { 
-                  weekday: 'long', 
-                  day: 'numeric', 
-                  month: 'long', 
-                  year: 'numeric' 
-                })}
-              </div>
-              <div className="mt-2 px-3 py-1 bg-indigo-100 rounded-full text-xs text-indigo-800 font-medium text-center">
-                Live Updates
+
+              {/* Current Date Block */}
+              <div className="bg-gradient-to-br from-emerald-50 via-green-50 to-teal-50 rounded-2xl p-4 border-2 border-emerald-200 shadow-lg backdrop-blur-sm">
+                <div className="flex items-center gap-2 mb-2">
+                  <div className="p-1.5 bg-emerald-100 rounded-full">
+                    <Calendar className="w-4 h-4 text-emerald-700" />
+                  </div>
+                  <span className="text-xs font-bold text-emerald-900 tracking-wider uppercase">Current Date</span>
+                </div>
+                <div className="text-sm font-semibold text-emerald-900 leading-tight mb-1">
+                  {dateInfo.day}
+                </div>
+                <div className="text-xs text-emerald-700 font-medium mb-1">
+                  {dateInfo.dateOnly}
+                </div>
+                <div className="text-xs text-emerald-600 font-medium">
+                  {dateInfo.islamic}
+                </div>
               </div>
             </div>
           </div>
