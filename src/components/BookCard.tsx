@@ -1,3 +1,4 @@
+
 import { ShoppingCart, Eye } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -39,13 +40,13 @@ export const BookCard = ({
 }: BookCardProps) => {
   const formatPrice = (price: number) => `ZMW ${price.toLocaleString()}`;
 
-  // Blue-900 theme for consistency
+  // Blue-900 theme for list view consistency
   const blueTheme = '#172554'; // blue-900
 
   if (viewType === 'list') {
     return (
       <div 
-        className="bg-white/95 backdrop-blur-sm rounded-2xl p-4 sm:p-6 shadow-lg hover:shadow-xl transition-all duration-300 border-2"
+        className="rounded-2xl p-4 sm:p-6 shadow-lg hover:shadow-xl transition-all duration-300 border-2"
         style={{
           borderColor: blueTheme,
           backgroundColor: `${blueTheme}05`

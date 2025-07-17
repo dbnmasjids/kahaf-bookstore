@@ -150,7 +150,7 @@ const Index = () => {
 
   // Enhanced color schemes with navy blue theme
   const categoryColors = {
-    'All': { hex: '#1E3A8A', name: 'Navy Blue', dark: '#1E40AF', darker: '#1D4ED8' },
+    'All': { hex: '#172554', name: 'Navy Blue', dark: '#1E40AF', darker: '#1D4ED8' },
     'Spirituality': { hex: '#5A4A6B', name: 'Deep Lavender', dark: '#4A3A5B', darker: '#3A2A4B' },
     'Biography': { hex: '#3D4B5E', name: 'Dark Slate', dark: '#2D3B4E', darker: '#1D2B3E' },
     'Inspiration': { hex: '#4A5B3F', name: 'Forest Green', dark: '#3A4B2F', darker: '#2A3B1F' },
@@ -403,19 +403,6 @@ For questions about these terms, contact us at info@alkahafbooks.zm`
                   <p className="text-xs sm:text-sm text-gray-600">Islamic Books & Publications</p>
                 </div>
               </div>
-              
-              <div className="flex items-center gap-2 sm:gap-4">
-                <div className="hidden lg:flex items-center gap-3 text-sm text-gray-600">
-                  <div className="flex items-center gap-1">
-                    <MapPin className="w-4 h-4" />
-                    <span>Chilimbulu Rd, Lusaka</span>
-                  </div>
-                  <div className="flex items-center gap-1">
-                    <Phone className="w-4 h-4" />
-                    <span>+260 97 3343733</span>
-                  </div>
-                </div>
-              </div>
             </div>
           </div>
         </header>
@@ -426,10 +413,10 @@ For questions about these terms, contact us at info@alkahafbooks.zm`
               <Button
                 variant="outline"
                 onClick={() => setViewType('glass')}
-                className={`rounded-full font-medium border-2 border-blue-900 ${
+                className={`rounded-full font-medium border-2 ${
                   viewType === 'glass' 
-                    ? 'bg-blue-900 text-white' 
-                    : 'bg-white text-blue-900 hover:bg-blue-50'
+                    ? 'bg-blue-900 text-white border-blue-900' 
+                    : 'bg-white text-blue-900 hover:bg-blue-50 border-blue-900'
                 }`}
               >
                 <Sparkles className="w-4 h-4 mr-2" />
@@ -438,10 +425,10 @@ For questions about these terms, contact us at info@alkahafbooks.zm`
               <Button
                 variant="outline"
                 onClick={() => setViewType('list')}
-                className={`rounded-full font-medium border-2 border-blue-900 ${
+                className={`rounded-full font-medium border-2 ${
                   viewType === 'list' 
-                    ? 'bg-blue-900 text-white' 
-                    : 'bg-white text-blue-900 hover:bg-blue-50'
+                    ? 'bg-blue-900 text-white border-blue-900' 
+                    : 'bg-white text-blue-900 hover:bg-blue-50 border-blue-900'
                 }`}
               >
                 <List className="w-4 h-4 mr-2" />
