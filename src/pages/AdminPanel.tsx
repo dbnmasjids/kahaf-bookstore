@@ -153,6 +153,7 @@ const AdminPanel = () => {
   });
 
   const [activeTab, setActiveTab] = useState<'books' | 'store' | 'api'>('books');
+  const [isApiPanelOpen, setIsApiPanelOpen] = useState(false);
 
   const handleAddBook = () => {
     if (!newBook.title || !newBook.description || !newBook.category) {
@@ -261,7 +262,7 @@ const AdminPanel = () => {
           </Button>
           <Button
             variant={activeTab === 'api' ? 'default' : 'outline'}
-            onClick={() => setActiveTab('api')}
+            onClick={() => setIsApiPanelOpen(true)}
           >
             API Configuration
           </Button>
@@ -498,6 +499,10 @@ const AdminPanel = () => {
         )}
 
         {activeTab === 'api' && <AdminApiPanel />}
+        <AdminApiPanel 
+          isOpen={isApiPanelOpen} 
+          onClose={() => setIsApiPanelOpen(false)} 
+        />
       </div>
     </div>
   );
