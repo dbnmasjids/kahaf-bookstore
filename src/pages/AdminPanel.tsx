@@ -1,3 +1,4 @@
+
 import { useState, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { AdminApiPanel } from '@/components/AdminApiPanel';
@@ -67,113 +68,113 @@ const AdminPanel = () => {
 
   const [books, setBooks] = useState<Book[]>([
     {
-    id: 1,
-    title: "Prophetic Etiquettes",
-    description: "A practical handbook focusing on how to both deliver and receive spiritual prophecy in a grounded, humble manner. Emphasizes character, moderation, and maturity over flashy spiritual displays.",
-    price: 100,
-    qty: 10,
-    image: "https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=400&h=600&fit=crop",
-    category: "Spirituality"
-  },
-  {
-    id: 2,
-    title: "Abridged Hayat Us Sahaba",
-    description: "A condensed biography collection of the Prophet Muhammad's companions, highlighting their lives, virtues, and key contributions. Great for readers seeking a quick yet meaningful introduction to early Islamic figures.",
-    price: 100,
-    qty: 10,
-    image: "https://images.unsplash.com/photo-1509021436665-8f07dbf5bf1d?w=400&h=600&fit=crop",
-    category: "Biography"
-  },
-  {
-    id: 3,
-    title: "Facing the Spear",
-    description: "Narrates personal journeys of courage, faith, and struggle—first-person accounts of confronting danger. Ideal for inspirational reading around resilience and spiritual growth.",
-    price: 100,
-    qty: 10,
-    image: "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=400&h=600&fit=crop",
-    category: "Inspiration"
-  },
-  {
-    id: 4,
-    title: "From Europe to Makkah",
-    description: "Documents a spiritual journey and conversion story—from Western settings to pilgrimage in Mecca. Explores intercultural religious experience and personal transformation.",
-    price: 100,
-    qty: 10,
-    image: "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=400&h=600&fit=crop",
-    category: "Memoir"
-  },
-  {
-    id: 5,
-    title: "The Blessings of a Disabled Child",
-    description: "An uplifting reflection on parenting, disability, and divine wisdom. Shares how raising a child with special needs can bring unexpected joy, spiritual growth, and deeper compassion.",
-    price: 100,
-    qty: 10,
-    image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=600&fit=crop",
-    category: "Parenting"
-  },
-  {
-    id: 6,
-    title: "The Crying Camel",
-    description: "A children's story about empathy, perseverance, and unexpected helpers. The camel's tears symbolize struggle and emotional expression in a beautifully illustrated tale.",
-    price: 100,
-    qty: 10,
-    image: "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=400&h=600&fit=crop",
-    category: "Children"
-  },
-  {
-    id: 7,
-    title: "The Flying Snake",
-    description: "A children's tale featuring magical realism—a fantastical creature that flies, used as a metaphor for dreams, transformation, and overcoming fears.",
-    price: 100,
-    qty: 10,
-    image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=600&fit=crop",
-    category: "Children"
-  },
-  {
-    id: 8,
-    title: "The Little Blue Elephant",
-    description: "A whimsical children's book about an unusual elephant exploring themes like uniqueness, acceptance, and friendship through colorful storytelling.",
-    price: 100,
-    qty: 10,
-    image: "https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=400&h=600&fit=crop",
-    category: "Children"
-  },
-  {
-    id: 9,
-    title: "The Brave Man",
-    description: "A motivational text about courage—real examples of valor, moral strength, and spiritual bravery that inspire readers to face their own challenges.",
-    price: 100,
-    qty: 10,
-    image: "https://images.unsplash.com/photo-1509021436665-8f07dbf5bf1d?w=400&h=600&fit=crop",
-    category: "Inspiration"
-  },
-  {
-    id: 10,
-    title: "A Family's Day Spent in the Sunnah Way",
-    description: "A practical guidebook for Muslim families wanting to structure their day according to the Prophet Muhammad's traditions (Sunnah). Covers routines, meals, prayer, and conduct in an accessible format.",
-    price: 100,
-    qty: 10,
-    image: "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=400&h=600&fit=crop",
-    category: "Family"
-  },
-  {
-    id: 11,
-    title: "The Turks",
-    description: "A historical overview covering the Ottoman Empire, Turkish culture, and Turkey's modern rise. Aimed at readers seeking concise history and cultural insight into Turkish civilization.",
-    price: 100,
-    qty: 10,
-    image: "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=400&h=600&fit=crop",
-    category: "History"
-  },
-  {
-    id: 12,
-    title: "Dajjal",
-    description: "An Islamic eschatological work focusing on the Dajjal (Antichrist). Explains prophecy, signs of the end-times, and guidance for recognition and spiritual readiness.",
-    price: 100,
-    qty: 10,
-    image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=600&fit=crop",
-    category: "Theology"
-  }
+      id: 1,
+      title: "Prophetic Etiquettes",
+      description: "A practical handbook focusing on how to both deliver and receive spiritual prophecy in a grounded, humble manner. Emphasizes character, moderation, and maturity over flashy spiritual displays.",
+      price: 100,
+      qty: 10,
+      image: "/lovable-uploads/b224ad6e-41a1-4608-bd55-02ab3fa3bf60.png",
+      category: "Spirituality"
+    },
+    {
+      id: 2,
+      title: "Abridged Hayat Us Sahaba",
+      description: "A condensed biography collection of the Prophet Muhammad's companions, highlighting their lives, virtues, and key contributions. Great for readers seeking a quick yet meaningful introduction to early Islamic figures.",
+      price: 100,
+      qty: 10,
+      image: "/lovable-uploads/227e2e96-e4f5-4e9a-affa-47ff6f73aa5a.png",
+      category: "Biography"
+    },
+    {
+      id: 3,
+      title: "Facing the Spear",
+      description: "Narrates personal journeys of courage, faith, and struggle—first-person accounts of confronting danger. Ideal for inspirational reading around resilience and spiritual growth.",
+      price: 100,
+      qty: 10,
+      image: "/lovable-uploads/246547cb-e4be-48ef-9930-05804ffea222.png",
+      category: "Inspiration"
+    },
+    {
+      id: 4,
+      title: "From Europe to Makkah",
+      description: "Documents a spiritual journey and conversion story—from Western settings to pilgrimage in Mecca. Explores intercultural religious experience and personal transformation.",
+      price: 100,
+      qty: 10,
+      image: "/lovable-uploads/3bed07b1-70b7-45af-82d6-925545d8ad4b.png",
+      category: "Memoir"
+    },
+    {
+      id: 5,
+      title: "The Blessings of a Disabled Child",
+      description: "An uplifting reflection on parenting, disability, and divine wisdom. Shares how raising a child with special needs can bring unexpected joy, spiritual growth, and deeper compassion.",
+      price: 100,
+      qty: 10,
+      image: "/lovable-uploads/4a3a736b-822b-4e6e-975c-2b75a79fd226.png",
+      category: "Parenting"
+    },
+    {
+      id: 6,
+      title: "The Crying Camel",
+      description: "A children's story about empathy, perseverance, and unexpected helpers. The camel's tears symbolize struggle and emotional expression in a beautifully illustrated tale.",
+      price: 100,
+      qty: 10,
+      image: "/lovable-uploads/4eb2d891-db66-41c7-ae3e-ffd18f374fea.png",
+      category: "Children"
+    },
+    {
+      id: 7,
+      title: "The Flying Snake",
+      description: "A children's tale featuring magical realism—a fantastical creature that flies, used as a metaphor for dreams, transformation, and overcoming fears.",
+      price: 100,
+      qty: 10,
+      image: "/lovable-uploads/840ff649-0c0f-4cf7-ac34-e950cc9395fe.png",
+      category: "Children"
+    },
+    {
+      id: 8,
+      title: "The Little Blue Elephant",
+      description: "A whimsical children's book about an unusual elephant exploring themes like uniqueness, acceptance, and friendship through colorful storytelling.",
+      price: 100,
+      qty: 10,
+      image: "/lovable-uploads/a1fd4827-7a33-4e26-9ada-15bec8c9c08e.png",
+      category: "Children"
+    },
+    {
+      id: 9,
+      title: "The Brave Man",
+      description: "A motivational text about courage—real examples of valor, moral strength, and spiritual bravery that inspire readers to face their own challenges.",
+      price: 100,
+      qty: 10,
+      image: "/lovable-uploads/a53af9ae-3179-4259-86c7-c4a57cba0da5.png",
+      category: "Inspiration"
+    },
+    {
+      id: 10,
+      title: "A Family's Day Spent in the Sunnah Way",
+      description: "A practical guidebook for Muslim families wanting to structure their day according to the Prophet Muhammad's traditions (Sunnah). Covers routines, meals, prayer, and conduct in an accessible format.",
+      price: 100,
+      qty: 10,
+      image: "/lovable-uploads/b64960c9-82bc-466c-a260-0107f412406a.png",
+      category: "Family"
+    },
+    {
+      id: 11,
+      title: "The Turks",
+      description: "A historical overview covering the Ottoman Empire, Turkish culture, and Turkey's modern rise. Aimed at readers seeking concise history and cultural insight into Turkish civilization.",
+      price: 100,
+      qty: 10,
+      image: "/lovable-uploads/c42707fe-bae7-4918-b061-b5500c32d165.png",
+      category: "History"
+    },
+    {
+      id: 12,
+      title: "Dajjal",
+      description: "An Islamic eschatological work focusing on the Dajjal (Antichrist). Explains prophecy, signs of the end-times, and guidance for recognition and spiritual readiness.",
+      price: 100,
+      qty: 10,
+      image: "/lovable-uploads/d4664fad-ae98-4eb4-814f-3384c5aadea2.png",
+      category: "Theology"
+    }
   ]);
   const [editingBook, setEditingBook] = useState<Book | null>(null);
   const [newBook, setNewBook] = useState<Partial<Book>>({
@@ -188,8 +189,8 @@ const AdminPanel = () => {
   const [storeInfo, setStoreInfo] = useState<StoreInfo>({
     name: 'Al Kahaf Bookstore',
     address: 'Chilimbulu Rd, Lusaka, Zambia',
-    phone: '+260 XXX XXX XXX',
-    email: 'info@alkahafbooks.zm',
+    phone: '+260 97 3343733',
+    email: 'alkahafpublications@gmail.com',
     description: 'Your trusted source for authentic Islamic books and educational materials in Zambia.'
   });
 
