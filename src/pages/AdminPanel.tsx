@@ -498,7 +498,6 @@ const AdminPanel = () => {
           </Card>
         )}
 
-        {activeTab === 'api' && <AdminApiPanel />}
         <AdminApiPanel 
           isOpen={isApiPanelOpen} 
           onClose={() => setIsApiPanelOpen(false)} 
