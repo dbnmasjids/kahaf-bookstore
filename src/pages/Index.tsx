@@ -422,29 +422,27 @@ For questions about these terms, contact us at info@alkahafbooks.zm`
 
         <div className="container mx-auto px-4 sm:px-6 py-6 sm:py-8">
           <div className="flex flex-col lg:flex-row gap-6 items-start lg:items-center justify-between mb-8">
-            <div className="flex flex-wrap gap-3 justify-center sm:justify-start w-full lg:w-auto">
+            <div className="flex flex-wrap gap-3 justify-center lg:justify-start w-full lg:w-auto">
               <Button
-                variant={viewType === 'glass' ? 'default' : 'outline'}
+                variant="outline"
                 onClick={() => setViewType('glass')}
-                className="rounded-full font-medium"
-                style={{
-                  backgroundColor: viewType === 'glass' ? '#1E3A8A' : 'transparent',
-                  borderColor: '#1E3A8A',
-                  color: viewType === 'glass' ? 'white' : '#1E3A8A'
-                }}
+                className={`rounded-full font-medium border-2 border-blue-900 ${
+                  viewType === 'glass' 
+                    ? 'bg-blue-900 text-white' 
+                    : 'bg-white text-blue-900 hover:bg-blue-50'
+                }`}
               >
                 <Sparkles className="w-4 h-4 mr-2" />
                 Premium Glass
               </Button>
               <Button
-                variant={viewType === 'list' ? 'default' : 'outline'}
+                variant="outline"
                 onClick={() => setViewType('list')}
-                className="rounded-full font-medium"
-                style={{
-                  backgroundColor: viewType === 'list' ? '#1E3A8A' : 'transparent',
-                  borderColor: '#1E3A8A',
-                  color: viewType === 'list' ? 'white' : '#1E3A8A'
-                }}
+                className={`rounded-full font-medium border-2 border-blue-900 ${
+                  viewType === 'list' 
+                    ? 'bg-blue-900 text-white' 
+                    : 'bg-white text-blue-900 hover:bg-blue-50'
+                }`}
               >
                 <List className="w-4 h-4 mr-2" />
                 Elegant List

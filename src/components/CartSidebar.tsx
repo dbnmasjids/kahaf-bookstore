@@ -1,4 +1,3 @@
-
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import { Button } from '@/components/ui/button';
 import { ShoppingCart, Plus, Minus, Trash2 } from 'lucide-react';
@@ -33,34 +32,14 @@ export const CartSidebar = ({ cartItems, onUpdateQuantity, onRemoveItem, onCheck
     <Sheet>
       <SheetTrigger asChild>
         <Button 
-          className="fixed top-6 right-6 z-50 rounded-full shadow-lg font-medium"
-          style={{
-            backgroundColor: navyBlue,
-            color: 'white',
-            borderWidth: '2px',
-            borderColor: navyBlue
-          }}
-          onMouseEnter={(e) => {
-            e.currentTarget.style.backgroundColor = navyBlueHover;
-            e.currentTarget.style.borderColor = navyBlueHover;
-          }}
-          onMouseLeave={(e) => {
-            e.currentTarget.style.backgroundColor = navyBlue;
-            e.currentTarget.style.borderColor = navyBlue;
-          }}
+          className="fixed top-6 right-6 z-50 rounded-full shadow-lg font-medium bg-blue-900 hover:bg-blue-800 text-white border-2 border-blue-900"
         >
           <ShoppingCart className="w-5 h-5 mr-2" />
           Cart
           {itemCount > 0 && (
             <Badge 
               variant="secondary" 
-              className="ml-2 font-medium"
-              style={{
-                backgroundColor: 'white',
-                color: navyBlue,
-                borderColor: navyBlue,
-                border: `1px solid ${navyBlue}`
-              }}
+              className="ml-2 font-medium bg-blue-900 text-white border border-blue-900"
             >
               {itemCount}
             </Badge>

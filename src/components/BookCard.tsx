@@ -1,4 +1,3 @@
-
 import { ShoppingCart, Eye } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -40,21 +39,16 @@ export const BookCard = ({
 }: BookCardProps) => {
   const formatPrice = (price: number) => `ZMW ${price.toLocaleString()}`;
 
-  // Navy blue theme for consistency
-  const navyBlue = '#1E3A8A';
-  const navyBlueHover = '#1E40AF';
-  const navyBlueLight = '#3B82F6';
+  // Blue-900 theme for consistency
+  const blueTheme = '#172554'; // blue-900
 
   if (viewType === 'list') {
     return (
       <div 
-        className="bg-white/95 backdrop-blur-sm rounded-2xl p-4 sm:p-6 shadow-lg hover:shadow-xl transition-all duration-300"
+        className="bg-white/95 backdrop-blur-sm rounded-2xl p-4 sm:p-6 shadow-lg hover:shadow-xl transition-all duration-300 border-2"
         style={{
-          ...listCardStyle,
-          borderColor: navyBlue,
-          borderWidth: '2px',
-          borderStyle: 'solid',
-          backgroundColor: `${navyBlue}05`
+          borderColor: blueTheme,
+          backgroundColor: `${blueTheme}05`
         }}
       >
         <div className="flex gap-4 sm:gap-6">
@@ -63,44 +57,63 @@ export const BookCard = ({
           </div>
           <div className="flex-1 min-w-0">
             <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start mb-2">
-              <h3 className="text-lg sm:text-xl font-semibold mb-2 truncate" style={{ color: navyBlue }}>{book.title}</h3>
+              <h3 
+                className="text-lg sm:text-xl font-semibold mb-2 truncate"
+                style={{ color: blueTheme }}
+              >
+                {book.title}
+              </h3>
               <Badge 
                 variant="secondary" 
                 className="self-start sm:ml-2 text-xs border font-medium"
                 style={{
-                  backgroundColor: navyBlue,
+                  backgroundColor: blueTheme,
                   color: 'white',
-                  borderColor: navyBlue
+                  borderColor: blueTheme
                 }}
               >
                 {book.category}
               </Badge>
             </div>
-            <p className="text-sm mb-4 line-clamp-2" style={{ color: navyBlue }}>{book.description}</p>
+            <p 
+              className="text-sm mb-4 line-clamp-2"
+              style={{ color: blueTheme }}
+            >
+              {book.description}
+            </p>
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
               <div className="flex items-center gap-4">
-                <span className="text-xl sm:text-2xl font-bold" style={{ color: navyBlue }}>{formatPrice(book.price)}</span>
-                <span className="text-sm font-medium" style={{ color: navyBlue }}>Stock: {book.qty}</span>
+                <span 
+                  className="text-xl sm:text-2xl font-bold"
+                  style={{ color: blueTheme }}
+                >
+                  {formatPrice(book.price)}
+                </span>
+                <span 
+                  className="text-sm font-medium"
+                  style={{ color: blueTheme }}
+                >
+                  Stock: {book.qty}
+                </span>
               </div>
               <div className="flex gap-2">
                 <Button
                   variant="outline"
                   size="sm"
                   onClick={() => onViewDetails(book)}
-                  className="rounded-full flex-1 sm:flex-none hover:text-white font-medium"
+                  className="rounded-full flex-1 sm:flex-none hover:text-white font-medium border-2"
                   style={{
-                    borderColor: navyBlue,
-                    color: navyBlue,
-                    backgroundColor: 'transparent',
-                    borderWidth: '2px'
+                    borderColor: blueTheme,
+                    color: blueTheme,
+                    backgroundColor: 'transparent'
                   }}
                   onMouseEnter={(e) => {
-                    e.currentTarget.style.backgroundColor = navyBlue;
+                    e.currentTarget.style.backgroundColor = blueTheme;
                     e.currentTarget.style.color = 'white';
                   }}
                   onMouseLeave={(e) => {
                     e.currentTarget.style.backgroundColor = 'transparent';
-                    e.currentTarget.style.color = navyBlue;
+                    e.currentTarget.style.color = blueTheme;
                   }}
                 >
                   <Eye className="w-4 h-4 mr-1" />
@@ -108,21 +121,20 @@ export const BookCard = ({
                 </Button>
                 <Button
                   onClick={() => onAddToCart(book)}
-                  className="rounded-full flex-1 sm:flex-none font-medium"
+                  className="rounded-full flex-1 sm:flex-none font-medium border-2"
                   size="sm"
                   style={{
-                    backgroundColor: navyBlue,
+                    backgroundColor: blueTheme,
                     color: 'white',
-                    borderWidth: '2px',
-                    borderColor: navyBlue
+                    borderColor: blueTheme
                   }}
                   onMouseEnter={(e) => {
-                    e.currentTarget.style.backgroundColor = navyBlueHover;
-                    e.currentTarget.style.borderColor = navyBlueHover;
+                    e.currentTarget.style.backgroundColor = '#1e40af'; // blue-800
+                    e.currentTarget.style.borderColor = '#1e40af';
                   }}
                   onMouseLeave={(e) => {
-                    e.currentTarget.style.backgroundColor = navyBlue;
-                    e.currentTarget.style.borderColor = navyBlue;
+                    e.currentTarget.style.backgroundColor = blueTheme;
+                    e.currentTarget.style.borderColor = blueTheme;
                   }}
                 >
                   <ShoppingCart className="w-4 h-4 mr-1" />
@@ -137,7 +149,7 @@ export const BookCard = ({
   }
 
   // Glass view with improved image handling and darker colors
-  const cardColor = categoryColor || { hex: navyBlue, dark: navyBlue, darker: '#1D4ED8' };
+  const cardColor = categoryColor || { hex: '#1E3A8A', dark: '#1E40AF', darker: '#1D4ED8' };
   
   return (
     <div className="group relative">
