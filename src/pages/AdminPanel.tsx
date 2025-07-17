@@ -348,19 +348,43 @@ const AdminPanel = () => {
   };
 
   const getIslamicDate = (date: Date) => {
-    // Simple Islamic date approximation - in real implementation you'd use a proper library
     const islamicMonths = [
       'Muharram', 'Safar', 'Rabi\' al-awwal', 'Rabi\' al-thani',
       'Jumada al-awwal', 'Jumada al-thani', 'Rajab', 'Sha\'ban',
       'Ramadan', 'Shawwal', 'Dhu al-Qi\'dah', 'Dhu al-Hijjah'
     ];
     
-    // Approximate calculation (for demo purposes)
-    const islamicYear = 1446; // Current approximate Hijri year
-    const monthIndex = Math.floor(Math.random() * 12); // For demo
-    const day = Math.floor(Math.random() * 29) + 1; // For demo
+    const baseDate = new Date(2025, 6, 17); // July 17, 2025
+    const baseDayInHijri = 22;
+    const baseMonthIndex = 0; // Muharram
+    const baseYear = 1447;
     
-    return `${day} ${islamicMonths[monthIndex]} ${islamicYear} AH`;
+    const diffTime = date.getTime() - baseDate.getTime();
+    const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+    
+    let hijriDay = baseDayInHijri + diffDays;
+    let hijriMonth = baseMonthIndex;
+    let hijriYear = baseYear;
+    
+    while (hijriDay > 30) {
+      hijriDay -= 30;
+      hijriMonth++;
+      if (hijriMonth >= 12) {
+        hijriMonth = 0;
+        hijriYear++;
+      }
+    }
+    
+    while (hijriDay <= 0) {
+      hijriMonth--;
+      if (hijriMonth < 0) {
+        hijriMonth = 11;
+        hijriYear--;
+      }
+      hijriDay += 30;
+    }
+    
+    return `${hijriDay} ${islamicMonths[hijriMonth]} ${hijriYear} AH`;
   };
 
   const getThemeColorForCategory = (category: string) => {
@@ -398,7 +422,7 @@ const AdminPanel = () => {
       <div className="max-w-7xl mx-auto p-4">
         {/* Header */}
         <div className="bg-white rounded-2xl shadow-lg p-6 mb-6">
-          <div className="flex items-center justify-between">
+          <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
             <div className="flex items-center gap-4">
               <Button onClick={() => navigate('/')} variant="outline" size="sm" className="rounded-full">
                 <ArrowLeft className="w-4 h-4 mr-2" />
@@ -420,40 +444,46 @@ const AdminPanel = () => {
               </div>
             </div>
             
-            {/* Split Time and Date Blocks */}
-            <div className="flex gap-3 flex-col lg:flex-row">
+            {/* Time and Date Blocks - Responsive Layout */}
+            <div className="flex flex-col sm:flex-row gap-3 w-full lg:w-auto">
               {/* Current Time Block */}
-              <div className="bg-gradient-to-br from-indigo-50 via-blue-50 to-purple-50 rounded-2xl p-4 border-2 border-indigo-200 shadow-lg backdrop-blur-sm">
-                <div className="flex items-center gap-2 mb-2">
+              <div className="bg-gradient-to-br from-indigo-50 via-blue-50 to-purple-50 rounded-2xl p-4 border-2 border-indigo-200 shadow-lg backdrop-blur-sm flex-1 lg:flex-none lg:w-48">
+                <div className="flex items-center justify-center gap-2 mb-2">
                   <div className="p-1.5 bg-indigo-100 rounded-full">
                     <Clock className="w-4 h-4 text-indigo-700" />
                   </div>
                   <span className="text-xs font-bold text-indigo-900 tracking-wider uppercase">Current Time</span>
                 </div>
-                <div className="text-2xl font-black text-indigo-900 tracking-tighter leading-none mb-1" style={{ fontFamily: "'Poppins', monospace" }}>
-                  {formatTime(currentTime)}
-                </div>
-                <div className="px-2 py-0.5 bg-indigo-100 rounded-full text-xs text-indigo-800 font-medium text-center">
-                  Live Updates
+                <div className="text-center">
+                  <div className="text-2xl font-black text-indigo-900 tracking-tighter leading-none mb-1" style={{ fontFamily: "'Poppins', monospace" }}>
+                    {formatTime(currentTime)}
+                  </div>
+                  <div className="flex justify-center">
+                    <div className="px-2 py-0.5 bg-indigo-100 rounded-full text-xs text-indigo-800 font-medium">
+                      Live Updates
+                    </div>
+                  </div>
                 </div>
               </div>
 
               {/* Current Date Block */}
-              <div className="bg-gradient-to-br from-emerald-50 via-green-50 to-teal-50 rounded-2xl p-4 border-2 border-emerald-200 shadow-lg backdrop-blur-sm">
-                <div className="flex items-center gap-2 mb-2">
+              <div className="bg-gradient-to-br from-emerald-50 via-green-50 to-teal-50 rounded-2xl p-4 border-2 border-emerald-200 shadow-lg backdrop-blur-sm flex-1 lg:flex-none lg:w-48">
+                <div className="flex items-center justify-center gap-2 mb-2">
                   <div className="p-1.5 bg-emerald-100 rounded-full">
                     <Calendar className="w-4 h-4 text-emerald-700" />
                   </div>
                   <span className="text-xs font-bold text-emerald-900 tracking-wider uppercase">Current Date</span>
                 </div>
-                <div className="text-sm font-semibold text-emerald-900 leading-tight mb-1">
-                  {dateInfo.day}
-                </div>
-                <div className="text-xs text-emerald-700 font-medium mb-1">
-                  {dateInfo.dateOnly}
-                </div>
-                <div className="text-xs text-emerald-600 font-medium">
-                  {dateInfo.islamic}
+                <div className="text-center">
+                  <div className="text-sm font-semibold text-emerald-900 leading-tight mb-1">
+                    {dateInfo.day}
+                  </div>
+                  <div className="text-xs text-emerald-700 font-medium mb-1">
+                    {dateInfo.dateOnly}
+                  </div>
+                  <div className="text-xs text-emerald-600 font-medium">
+                    {dateInfo.islamic}
+                  </div>
                 </div>
               </div>
             </div>
@@ -472,13 +502,15 @@ const AdminPanel = () => {
         )}
 
         <Tabs defaultValue="books" className="space-y-6">
-          <TabsList className="grid w-full grid-cols-5 lg:w-fit bg-white rounded-xl shadow-sm border">
-            <TabsTrigger value="books" className="rounded-lg">Books</TabsTrigger>
-            <TabsTrigger value="store" className="rounded-lg">Store Info</TabsTrigger>
-            <TabsTrigger value="discounts" className="rounded-lg">Discounts</TabsTrigger>
-            <TabsTrigger value="colors" className="rounded-lg">Color Mode</TabsTrigger>
-            <TabsTrigger value="dashboard" className="rounded-lg">Dashboard</TabsTrigger>
-          </TabsList>
+          <div className="bg-white rounded-xl shadow-sm border p-1">
+            <TabsList className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 w-full gap-1 bg-transparent">
+              <TabsTrigger value="books" className="rounded-lg text-xs sm:text-sm">Books</TabsTrigger>
+              <TabsTrigger value="store" className="rounded-lg text-xs sm:text-sm">Store Info</TabsTrigger>
+              <TabsTrigger value="discounts" className="rounded-lg text-xs sm:text-sm">Discounts</TabsTrigger>
+              <TabsTrigger value="colors" className="rounded-lg text-xs sm:text-sm">Color Mode</TabsTrigger>
+              <TabsTrigger value="dashboard" className="rounded-lg text-xs sm:text-sm">Dashboard</TabsTrigger>
+            </TabsList>
+          </div>
 
           {/* Books Management */}
           <TabsContent value="books">
