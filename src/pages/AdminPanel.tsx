@@ -354,7 +354,8 @@ const AdminPanel = () => {
       'Ramadan', 'Shawwal', 'Dhu al-Qi\'dah', 'Dhu al-Hijjah'
     ];
     
-    const baseDate = new Date(2025, 6, 17); // July 17, 2025
+    // Base date: July 18, 2025 = 22 Muharram 1447 AH
+    const baseDate = new Date(2025, 6, 18); // July 18, 2025
     const baseDayInHijri = 22;
     const baseMonthIndex = 0; // Muharram
     const baseYear = 1447;
@@ -422,14 +423,19 @@ const AdminPanel = () => {
       <div className="max-w-7xl mx-auto p-4">
         {/* Header */}
         <div className="bg-white rounded-2xl shadow-lg p-6 mb-6">
-          <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
-            <div className="flex items-center gap-4">
+          <div className="flex flex-col gap-4">
+            {/* Back to Home Button */}
+            <div className="flex justify-start">
               <Button onClick={() => navigate('/')} variant="outline" size="sm" className="rounded-full">
                 <ArrowLeft className="w-4 h-4 mr-2" />
                 Back to Home
               </Button>
+            </div>
+            
+            {/* Admin Panel Title and Logo - Mobile Responsive */}
+            <div className="flex flex-col lg:flex-row items-center lg:items-start lg:justify-between gap-4">
               <div 
-                className="flex items-center gap-3 cursor-pointer"
+                className="flex flex-col sm:flex-row items-center gap-3 cursor-pointer"
                 onDoubleClick={handleHeaderDoubleClick}
               >
                 <img 
@@ -437,52 +443,52 @@ const AdminPanel = () => {
                   alt="Al Kahaf Publications" 
                   className="h-10 w-auto"
                 />
-                <div>
+                <div className="text-center sm:text-left">
                   <h1 className="text-2xl font-bold text-gray-800">Admin Panel</h1>
                   <p className="text-gray-600">Al Kahaf Bookstore Management</p>
                 </div>
               </div>
-            </div>
-            
-            {/* Time and Date Blocks - Responsive Layout */}
-            <div className="flex flex-col sm:flex-row gap-3 w-full lg:w-auto">
-              {/* Current Time Block */}
-              <div className="bg-gradient-to-br from-indigo-50 via-blue-50 to-purple-50 rounded-2xl p-4 border-2 border-indigo-200 shadow-lg backdrop-blur-sm flex-1 lg:flex-none lg:w-48">
-                <div className="flex items-center justify-center gap-2 mb-2">
-                  <div className="p-1.5 bg-indigo-100 rounded-full">
-                    <Clock className="w-4 h-4 text-indigo-700" />
+              
+              {/* Time and Date Blocks - Mobile Responsive */}
+              <div className="flex flex-row gap-3 w-full lg:w-auto justify-center lg:justify-end">
+                {/* Current Time Block */}
+                <div className="bg-gradient-to-br from-indigo-50 via-blue-50 to-purple-50 rounded-2xl p-3 sm:p-4 border-2 border-indigo-200 shadow-lg backdrop-blur-sm flex-1 lg:flex-none lg:w-44">
+                  <div className="flex items-center justify-center gap-2 mb-2">
+                    <div className="p-1.5 bg-indigo-100 rounded-full">
+                      <Clock className="w-3 h-3 sm:w-4 sm:h-4 text-indigo-700" />
+                    </div>
+                    <span className="text-xs font-bold text-indigo-900 tracking-wider uppercase text-center">Current Time</span>
                   </div>
-                  <span className="text-xs font-bold text-indigo-900 tracking-wider uppercase">Current Time</span>
-                </div>
-                <div className="text-center">
-                  <div className="text-2xl font-black text-indigo-900 tracking-tighter leading-none mb-1" style={{ fontFamily: "'Poppins', monospace" }}>
-                    {formatTime(currentTime)}
-                  </div>
-                  <div className="flex justify-center">
-                    <div className="px-2 py-0.5 bg-indigo-100 rounded-full text-xs text-indigo-800 font-medium">
-                      Live Updates
+                  <div className="text-center">
+                    <div className="text-lg sm:text-2xl font-black text-indigo-900 tracking-tighter leading-none mb-1" style={{ fontFamily: "'Poppins', monospace" }}>
+                      {formatTime(currentTime)}
+                    </div>
+                    <div className="flex justify-center">
+                      <div className="px-2 py-0.5 bg-indigo-100 rounded-full text-xs text-indigo-800 font-medium">
+                        Live Updates
+                      </div>
                     </div>
                   </div>
                 </div>
-              </div>
 
-              {/* Current Date Block */}
-              <div className="bg-gradient-to-br from-emerald-50 via-green-50 to-teal-50 rounded-2xl p-4 border-2 border-emerald-200 shadow-lg backdrop-blur-sm flex-1 lg:flex-none lg:w-48">
-                <div className="flex items-center justify-center gap-2 mb-2">
-                  <div className="p-1.5 bg-emerald-100 rounded-full">
-                    <Calendar className="w-4 h-4 text-emerald-700" />
+                {/* Current Date Block */}
+                <div className="bg-gradient-to-br from-emerald-50 via-green-50 to-teal-50 rounded-2xl p-3 sm:p-4 border-2 border-emerald-200 shadow-lg backdrop-blur-sm flex-1 lg:flex-none lg:w-44">
+                  <div className="flex items-center justify-center gap-2 mb-2">
+                    <div className="p-1.5 bg-emerald-100 rounded-full">
+                      <Calendar className="w-3 h-3 sm:w-4 sm:h-4 text-emerald-700" />
+                    </div>
+                    <span className="text-xs font-bold text-emerald-900 tracking-wider uppercase text-center">Current Date</span>
                   </div>
-                  <span className="text-xs font-bold text-emerald-900 tracking-wider uppercase">Current Date</span>
-                </div>
-                <div className="text-center">
-                  <div className="text-sm font-semibold text-emerald-900 leading-tight mb-1">
-                    {dateInfo.day}
-                  </div>
-                  <div className="text-xs text-emerald-700 font-medium mb-1">
-                    {dateInfo.dateOnly}
-                  </div>
-                  <div className="text-xs text-emerald-600 font-medium">
-                    {dateInfo.islamic}
+                  <div className="text-center">
+                    <div className="text-xs sm:text-sm font-semibold text-emerald-900 leading-tight mb-1">
+                      {dateInfo.day}
+                    </div>
+                    <div className="text-xs text-emerald-700 font-medium mb-1">
+                      {dateInfo.dateOnly}
+                    </div>
+                    <div className="text-xs text-emerald-600 font-medium">
+                      {dateInfo.islamic}
+                    </div>
                   </div>
                 </div>
               </div>
@@ -503,12 +509,27 @@ const AdminPanel = () => {
 
         <Tabs defaultValue="books" className="space-y-6">
           <div className="bg-white rounded-xl shadow-sm border p-1">
-            <TabsList className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 w-full gap-1 bg-transparent">
-              <TabsTrigger value="books" className="rounded-lg text-xs sm:text-sm">Books</TabsTrigger>
-              <TabsTrigger value="store" className="rounded-lg text-xs sm:text-sm">Store Info</TabsTrigger>
-              <TabsTrigger value="discounts" className="rounded-lg text-xs sm:text-sm">Discounts</TabsTrigger>
-              <TabsTrigger value="colors" className="rounded-lg text-xs sm:text-sm">Color Mode</TabsTrigger>
-              <TabsTrigger value="dashboard" className="rounded-lg text-xs sm:text-sm">Dashboard</TabsTrigger>
+            <TabsList className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 w-full gap-1 bg-transparent h-auto">
+              <TabsTrigger value="books" className="rounded-lg text-xs sm:text-sm py-2 px-2 sm:px-3">
+                <span className="hidden sm:inline">Books</span>
+                <span className="sm:hidden">Books</span>
+              </TabsTrigger>
+              <TabsTrigger value="store" className="rounded-lg text-xs sm:text-sm py-2 px-2 sm:px-3">
+                <span className="hidden sm:inline">Store Info</span>
+                <span className="sm:hidden">Store</span>
+              </TabsTrigger>
+              <TabsTrigger value="discounts" className="rounded-lg text-xs sm:text-sm py-2 px-2 sm:px-3">
+                <span className="hidden sm:inline">Discounts</span>
+                <span className="sm:hidden">Disc.</span>
+              </TabsTrigger>
+              <TabsTrigger value="colors" className="rounded-lg text-xs sm:text-sm py-2 px-2 sm:px-3">
+                <span className="hidden sm:inline">Color Mode</span>
+                <span className="sm:hidden">Colors</span>
+              </TabsTrigger>
+              <TabsTrigger value="dashboard" className="rounded-lg text-xs sm:text-sm py-2 px-2 sm:px-3 col-span-2 sm:col-span-1">
+                <span className="hidden sm:inline">Dashboard</span>
+                <span className="sm:hidden">Dashboard</span>
+              </TabsTrigger>
             </TabsList>
           </div>
 
